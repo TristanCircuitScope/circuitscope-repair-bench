@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "Multimeter";
+    bool signedIn = true;
+}
+<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<style>
+  .mt-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 1rem; align-items: start; }
+  @@media (max-width: 1050px) { .mt-wrap { grid-template-columns: 1fr; } }
+  @@media (max-width: 1050px) { .mt-side { display: contents; } .mt-side > .tq-card { order: 5; } .mt-side > .tq-card:first-child, #mtKeysCard { order: -1; } }
+  .mt-disp { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+  .mt-val { font: 700 clamp(2.6rem, 8vw, 4.6rem)/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: -.02em; color: var(--text); }
+  .mt-val.held { color: #f59e0b; }
+  .mt-unit { font-size: 1.6rem; font-weight: 600; color: var(--text2); }
+  .mt-flags { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .35rem; min-height: 1.4rem; }
+  .mt-flag { font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; background: var(--bg4); color: var(--text2); }
+  .mt-flag.on { background: rgba(22,163,74,.16); color: #22c55e; }
+  .mt-flag.warn { background: rgba(217,119,6,.16); color: #f59e0b; }
+  .mt-flag.bad { background: rgba(220,38,38,.16); color: #ef4444; }
+  .mt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .5rem; margin-top: .8rem; }
+  .mt-stats div { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: .4rem .55rem; }
+  .mt-stats span { display: block; font-size: .7rem; color: var(--text3); }
+  .mt-stats b { font: 600 .95rem ui-monospace, monospace; }
+  .mt-graph { width: 100%; height: 220px; display: block; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; }
+  .mt-side label { font-size: .78rem; color: var(--text3); display: block; margin: .5rem 0 .15rem; }
+  .mt-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .35rem; }
+  .mt-table { width: 100%; font-size: .84rem; border-collapse: collapse; }
+  .mt-table th { font-size: .72rem; color: var(--text3); font-weight: 600; text-align: left; padding: .3rem .4rem; border-bottom: 1px solid var(--border); }
+  .mt-table td { padding: .35rem .4rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .mt-table td.v { font-family: ui-monospace, monospace; white-space: nowrap; }
+  .mt-table tr.new td { background: rgba(67,97,238,.08); }
+  .mt-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--bg4); margin-right: .3rem; vertical-align: middle; }
+  .mt-dot.on { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+  .mt-row { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .mt-modes { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .8rem; }
+  .mt-mode { border: 1px solid var(--border); background: var(--bg2); color: var(--text2); border-radius: 9px; padding: .35rem .65rem; font-size: .85rem; font-weight: 600; cursor: pointer; display: inline-flex; gap: .35rem; align-items: center; }
+  .mt-mode b { font: 700 .95rem ui-monospace, monospace; color: var(--text); }
+  .mt-mode:hover { border-color: var(--cs-primary, #4361ee); }
+  .mt-mode.on { background: rgba(67,97,238,.16); border-color: var(--cs-primary, #4361ee); color: var(--text); box-shadow: 0 0 0 2px rgba(67,97,238,.2); }
+  .mt-mode.busy { opacity: .6; }
+  .mt-modetip { font-size: .84rem; color: var(--text2); margin-top: .45rem; padding: .45rem .6rem; border-left: 3px solid var(--cs-primary, #4361ee); background: var(--bg2); border-radius: 0 8px 8px 0; }
+  .mt-modetip .how { display: block; color: var(--text3); font-size: .78rem; margin-top: .2rem; }
+  .mt-msg { font-size: .82rem; color: var(--text3); min-height: 1.2em; margin-top: .4rem; }
+  body.cs-embed .mt-wrap { grid-template-columns: 1fr; }
+</style>
+
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-gauge-high"></i> Multimeter</h1>
+      <p class="page-subtitle">Connect your multimeter — Bluetooth, USB or serial, or any meter through a camera pointed at its screen — to see the reading big, graph it, and log readings as you test: volts, resistance, continuity, diode mode, capacitance, frequency and current (amps).</p>
+    </div>
+  </div>
+  @Html.AntiForgeryToken()
+
+  <div class="mt-wrap">
+    <div>
+      <div class="tq-card">
+        <div class="mt-disp"><span class="mt-val" id="mtVal">—</span><span class="mt-unit" id="mtUnit"></span></div>
+        <div class="mt-flags" id="mtFlags"><span class="mt-flag">Not connected</span></div>
+        <div class="mt-modes" id="mtModes" role="group" aria-label="Function — what the meter measures"></div>
+        <div class="mt-modetip" id="mtModeTip">Pick what you're measuring — volts, resistance, diode mode, continuity, amps… The page shows the function your meter is on.</div>
+        <div class="mt-stats">
+          <div><span>Min</span><b id="mtMin">—</b></div>
+          <div><span>Max</span><b id="mtMax">—</b></div>
+          <div><span>Average</span><b id="mtAvg">—</b></div>
+          <div><span>Readings</span><b id="mtN">0</b></div>
+        </div>
+        <div class="mt-row" style="margin-top:.8rem;">
+          <button type="button" class="btn btn-sm btn-secondary" id="mtHold" title="Freeze the reading on screen (H)"><i class="fas fa-pause"></i> Hold</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="mtRel" title="Show the difference from the reading now (R)"><i class="fas fa-arrows-left-right-to-line"></i> Relative Δ</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="mtReset" title="Start Min / Max / Average again"><i class="fas fa-rotate-left"></i> Reset stats</button>
+          <label class="mt-row" style="margin:0;font-size:.85rem;"><input type="checkbox" id="mtBeep" /> Beep on continuity</label>
+          <span id="mtSounds"></span>
+        </div>
+        <div class="mt-row" style="margin-top:.5rem;font-size:.85rem;">
+          <span>Alarm outside</span>
+          <input class="form-control form-control-sm" id="mtLo" placeholder="low" style="width:6rem;" title="e.g. 3.2 or 3.2V or 450m" />
+          <span>to</span>
+          <input class="form-control form-control-sm" id="mtHi" placeholder="high" style="width:6rem;" title="e.g. 3.4" />
+          <span class="text-muted" id="mtAlarmTxt"></span>
+        </div>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-chart-line"></i> Graph
+          <select class="form-select form-select-sm" id="mtWin" aria-label="Time shown on the graph" style="width:auto;margin-left:auto;"><option value="30">30 s</option><option value="120" selected>2 min</option><option value="600">10 min</option></select>
+          <button type="button" class="btn btn-sm btn-secondary" id="mtPause" title="Pause the graph"><i class="fas fa-pause"></i></button>
+          <button type="button" class="btn btn-sm btn-secondary" id="mtCsv" title="Download everything the meter sent as a CSV file"><i class="fas fa-file-csv"></i></button>
+        </h2>
+        <canvas class="mt-graph" id="mtGraph"></canvas>
+        <p class="tq-note" data-guide>Changing the function (V, Ω, A…) starts the graph again. To watch the current a whole board draws, especially as it starts up, the <a href="/tools/power">power supply tool</a> captures it.</p>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-list-check"></i> Logged readings <small id="mtLogN"></small></h2>
+        <div class="mt-row">
+          <input class="form-control form-control-sm" id="mtLabel" placeholder="What you're measuring — e.g. C412 or PP3V3 rail" style="flex:1;min-width:12rem;" maxlength="120" />
+          <button type="button" class="btn btn-primary btn-sm" id="mtLog" disabled title="Log the reading now (Space)"><i class="fas fa-plus"></i> Log reading</button>
+        </div>
+        <div class="mt-row" style="margin-top:.5rem;font-size:.85rem;">
+          <label class="mt-row" style="margin:0;"><input type="checkbox" id="mtAuto" /> Log by itself once steady for</label>
+          <select class="form-select form-select-sm" id="mtSteady" aria-label="Seconds held steady" style="width:auto;"><option value="1">1 s</option><option value="2" selected>2 s</option><option value="3">3 s</option></select>
+          <span class="text-muted" data-guide>— then waits for you to move the probes (a reading of about 0 V counts as probes off; log a dead rail by hand)</span>
+        </div>
+        <div class="mt-row" style="margin-top:.35rem;font-size:.85rem;">
+          <label class="mt-row" style="margin:0;"><input type="checkbox" id="mtRec" /> Record a reading every</label>
+          <select class="form-select form-select-sm" id="mtRecEvery" aria-label="Record a reading every" style="width:auto;"><option value="0.5">0.5 s</option><option value="1" selected>1 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="60">1 min</option></select>
+          <span class="text-muted" data-guide>(current draw over time, a battery draining, a part warming up…)</span>
+        </div>
+        <div style="overflow:auto;max-height:22rem;margin-top:.6rem;">
+          <table class="mt-table"><thead><tr><th>Time</th><th>What</th><th>Reading</th><th>Note</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="mtRows"><tr><td colspan="5" class="text-muted">Nothing logged yet.</td></tr></tbody></table>
+        </div>
+        <div class="mt-row" style="margin-top:.6rem;" id="mtSaveRow">
+          @if (signedIn)
+          {
+            <input class="form-control form-control-sm" id="mtDev" placeholder="Device or board (optional)" style="flex:1;min-width:10rem;" maxlength="150" />
+            <button type="button" class="btn btn-sm btn-success" id="mtSave" disabled><i class="fas fa-floppy-disk"></i> Save to the repair</button>
+          }
+          <button type="button" class="btn btn-sm btn-secondary" id="mtLogCsv" disabled><i class="fas fa-file-csv"></i> Download</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="mtClear" disabled>Clear</button>
+        </div>
+        <div class="mt-msg" id="mtSaved">
+          @if (!signedIn) { <text>To save your readings to a repair log, <a href="/account/register?returnUrl=%2Ftools%2Fmeter">register</a> or <a href="/account/login?returnUrl=%2Ftools%2Fmeter">sign in</a> — it's free. Until then, download them before you leave the page.</text> }
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-side">
+      <div class="tq-card">
+        <h2><i class="fas fa-plug"></i> Meter <span class="mt-dot" id="mtDot" data-app-dot style="margin-left:auto;"></span></h2>
+        <label for="mtKind">Connection</label>
+        <select class="form-select form-select-sm" id="mtKind"></select>
+        <div id="mtKindHint" class="tq-note" style="margin-top:.3rem;"></div>
+        <div id="mtSerialOpts" hidden>
+          <label for="mtBaud">Speed (baud)</label>
+          <select class="form-select form-select-sm" id="mtBaud"><option>2400</option><option selected>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select>
+          <div id="mtScpiOpts" hidden><label for="mtCmd">Reading command</label><input class="form-control form-control-sm" id="mtCmd" value="MEAS?" /></div>
+        </div>
+        <div class="mt-row" style="margin-top:.7rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="mtConnect"><i class="fas fa-link"></i> Connect</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="mtDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="mtDemo" title="Try the page with a pretend meter">Try a demo</button>
+        </div>
+        <div class="mt-msg" id="mtStatus" data-app-status></div>
+      </div>
+
+      <div class="tq-card" id="mtKeysCard" hidden>
+        <h2><i class="fas fa-hand-pointer"></i> The meter's buttons</h2>
+        <div class="mt-keys" id="mtKeys"></div>
+        <p class="tq-note" data-guide>Presses the button on the meter for you.</p>
+      </div>
+
+      <div class="tq-card" data-guide>
+        <h2><i class="fas fa-circle-info"></i> Which meters work</h2>
+        <ul class="tq-steps">
+          <li><b>Bluetooth:</b> OWON B35T / B41T / OW18B, ZOYI, Aneng, BSIDE and other "Bluetooth DMM" meters.</li>
+          <li><b>USB:</b> UNI-T UT61E+, UT61B+, UT61D+, UT161 (its own USB cable — buttons work from here too) and the older UT61E.</li>
+          <li><b>Serial:</b> Fluke 287 / 289, SCPI bench meters (Owon XDM, Rigol, Siglent — functions switch from here), and any meter that sends text.</li>
+          <li><b>Any other meter:</b> point a webcam, USB microscope or any camera at its screen — the site reads the digits.</li>
+        </ul>
+        <p class="tq-note">Bluetooth, USB and serial need Chrome or Edge on a computer (Bluetooth also works in Chrome on Android). The camera works in any modern browser. Readings stay in your browser unless you save them.</p>
+        <p class="tq-note">Streaming? Turn on the live reading box on the <a href="/stream">Stream</a> page to show this in OBS.</p>
+      </div>
+    </div>
+  </div>
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <ul>
+      <li>OWON B35T / B41T / OW18B over Bluetooth: <a href="https://github.com/DeanCording/owonb35" target="_blank" rel="noopener">DeanCording/owonb35</a> and <a href="https://github.com/inflex/owon-b35" target="_blank" rel="noopener">inflex/owon-b35</a>.</li>
+      <li>ZOYI, Aneng, BSIDE and other "Bluetooth DMM" meters: <a href="https://github.com/ludwich66/Bluetooth-DMM" target="_blank" rel="noopener">ludwich66/Bluetooth-DMM</a> and <a href="https://gist.github.com/bendtherules/4500b2c02ef6bc2f236828ed22af8844" target="_blank" rel="noopener">bendtherules' decoder</a>.</li>
+      <li>UNI-T UT61E+ / UT61B+ / UT61D+ / UT161: <a href="https://github.com/mwuertinger/ut61ep" target="_blank" rel="noopener">mwuertinger/ut61ep</a>; the button commands from <a href="https://github.com/ljakob/unit_ut61eplus" target="_blank" rel="noopener">ljakob/unit_ut61eplus</a> (GPL-3.0).</li>
+      <li>UNI-T UT61E: <a href="https://sigrok.org/wiki/UNI-T_UT61E" target="_blank" rel="noopener">sigrok — UNI-T UT61E</a> and <a href="https://github.com/Bo-M/ut61e_py" target="_blank" rel="noopener">Bo-M/ut61e_py</a>.</li>
+      <li>Reading a meter's screen with a camera works the same way as <a href="https://www.unix-ag.uni-kl.de/~auerswal/ssocr/" target="_blank" rel="noopener">ssocr by Erik Auerswald</a> — by which of the seven segments are lit.</li>
+      <li>Talking to meters: the browser's <a href="https://webbluetoothcg.github.io/web-bluetooth/" target="_blank" rel="noopener">Web Bluetooth</a>, <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial</a> and <a href="https://wicg.github.io/webhid/" target="_blank" rel="noopener">WebHID</a> APIs.</li>
+    </ul>
+    <p>This tool is original code, built on what these people and projects worked out and published — thank you.</p>
+  </section>
+</div>
+
+@section Scripts {
+  <script src="~/js/bench.js?v=1"></script>
+  <script src="~/js/cs-sounds.js?v=1"></script>
+  <script src="~/js/meter-camera.js?v=2"></script>
+  <script src="~/js/live-relay.js?v=1"></script>
+  <script src="~/js/meters.js?v=5"></script>
+  <script src="~/js/tool-meter.js?v=2" defer></script>
+}

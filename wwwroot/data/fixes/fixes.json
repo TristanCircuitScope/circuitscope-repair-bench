@@ -1,0 +1,231 @@
+[
+  {
+    "key": "uart-southbridge",
+    "title": "Re-read the error log after a cold start",
+    "what": "The syscon couldn't read the error log from the southbridge, so this entry isn't a fault in itself.",
+    "steps": [
+      "Unplug the console for a few minutes, reconnect the UART adapter (3.3 V logic, 115200 baud) and read the log again.",
+      "Check TX, RX and ground are connected properly.",
+      "If it keeps happening, check the southbridge's power rails and look for corrosion or damage around it."
+    ]
+  },
+  {
+    "key": "uart-powercut",
+    "title": "Clear the log and check for repeat power loss",
+    "what": "Logged when the console lost power or didn't shut down cleanly, for example when the plug was pulled.",
+    "steps": [
+      "On its own this is usually harmless: clear the error log and test the console.",
+      "If it keeps coming back, check the mains lead, the power supply unit and its connector to the board.",
+      "Look for a power supply that cuts out under load (burnt smell, damaged capacitors)."
+    ]
+  },
+  {
+    "key": "uart-overheat",
+    "title": "Check the cooling and the APU power-up",
+    "what": "The APU overheated or failed to start up.",
+    "steps": [
+      "Check the fan spins and the heatsink and its screws are seated correctly.",
+      "Inspect the APU's thermal interface. Early models use liquid metal: if it has moved or dried out, clean it up and re-apply it with the seal in place.",
+      "Clean dust out of the heatsink fins.",
+      "If it fails straight away from cold, measure the APU power rails for a short before suspecting the APU itself."
+    ]
+  },
+  {
+    "key": "uart-vrm",
+    "title": "Check the APU VRM (MOSFETs, chokes and capacitors)",
+    "what": "A fault in the power stage that feeds the APU.",
+    "steps": [
+      "With the console unplugged, measure the APU core rails to ground. A near-zero reading means a shorted MOSFET or capacitor.",
+      "Inspect the VRM MOSFETs, chokes and the capacitors around the APU for burns or cracks.",
+      "Find the shorted part with voltage injection or a thermal camera, replace it and re-test the rail.",
+      "If the rails measure normally, check the VRM controller's supply and enable signals."
+    ]
+  },
+  {
+    "key": "uart-pwm",
+    "title": "Trace the power failure rail by rail",
+    "what": "A power failure that the syscon couldn't pin to a single rail.",
+    "steps": [
+      "Measure every main rail (12 V, 5 V, 3.3 V and the APU and GDDR6 rails) to ground for shorts.",
+      "Check the fuses near the power input.",
+      "Power up on a bench supply with current limiting and watch for a rail that pulls current or doesn't come up.",
+      "Replace the shorted part, then clear the log and test."
+    ]
+  },
+  {
+    "key": "uart-short",
+    "title": "Find the short on the power line",
+    "what": "A power line reported a short or a failure.",
+    "steps": [
+      "Measure the main rails to ground with the console unplugged.",
+      "Use voltage injection (low voltage, current-limited) or a thermal camera to find the part that heats up.",
+      "Replace the shorted part (often a capacitor) and re-test the rail.",
+      "Clear the log and check the code doesn't come back."
+    ]
+  },
+  {
+    "key": "uart-5v",
+    "title": "Check the 5 V line around fuse F7002",
+    "what": "A short on the 5 V line (the source names fuse F7002).",
+    "steps": [
+      "Check fuse F7002 for continuity.",
+      "Measure the 5 V line to ground and find what's shorting it (often a capacitor) before replacing the fuse.",
+      "Replace the shorted part and the fuse, then re-test the rail."
+    ]
+  },
+  {
+    "key": "uart-gpf",
+    "title": "Check for a general power failure",
+    "what": "A general power failure. The source lists the periphery, GDDR6, APU or a shorted data line as causes.",
+    "steps": [
+      "Measure the GDDR6, APU and peripheral rails to ground.",
+      "Inspect the board for liquid damage, corrosion or knocked-off parts, especially around the GDDR6 and APU.",
+      "Check data lines in diode mode against a known-good board for shorts.",
+      "Fix the short, clear the log and test."
+    ]
+  },
+  {
+    "key": "uart-kernel",
+    "title": "Reinstall the system software, then check the APU",
+    "what": "The system crashed (kernel panic).",
+    "steps": [
+      "Start in Safe Mode (hold the power button until the second beep) and run Clear Cache and Rebuild Database.",
+      "If it still crashes, reinstall the system software from USB in Safe Mode. This erases the console.",
+      "Look for SSD or GDDR6 codes in the same log: a panic is often a symptom of those.",
+      "If it carries on with no other codes, suspect the APU's solder joints (reflow/reball is specialist work)."
+    ]
+  },
+  {
+    "key": "uart-kernel-reball",
+    "title": "Reball the APU",
+    "what": "A kernel panic that the source says needs the APU reballed.",
+    "steps": [
+      "Rule out software first: Safe Mode, Rebuild Database, then reinstall the system software.",
+      "Check there are no GDDR6 or SSD codes in the log that explain the crash.",
+      "Reballing the APU is specialist work: remove it, clean the pads, reball with the right stencil and reflow profile, then refit and re-apply the thermal interface."
+    ]
+  },
+  {
+    "key": "uart-tpm",
+    "title": "Check the TPM chip and its power",
+    "what": "A fault with the TPM 2.0 security chip or its supply.",
+    "steps": [
+      "Measure the TPM's supply rail and check it for shorts.",
+      "Inspect the TPM and the parts around it for damage or corrosion.",
+      "The TPM is paired with its board: reflow or repair the original chip. A TPM from another board won't work (see 8080001A)."
+    ]
+  },
+  {
+    "key": "uart-tpm-swap",
+    "title": "Refit the board's original TPM chip",
+    "what": "The TPM 2.0 chip isn't the one that came with this board (detected after the APU starts).",
+    "steps": [
+      "Find out whether the TPM has been swapped, for example from a donor board.",
+      "Refit the board's original TPM chip: it's paired with the console.",
+      "If the original chip is lost, there's no simple fix. Ask in the forums with the full UART log."
+    ]
+  },
+  {
+    "key": "uart-ssd",
+    "title": "Check the SSD controller, NAND and DDR4",
+    "what": "A storage fault: the SSD controller, the NAND banks, the DDR4 cache or the data lines between them.",
+    "steps": [
+      "Measure the SSD controller, NAND and DDR4 supply rails for shorts.",
+      "Inspect the NAND chips, SSD controller and DDR4 for damage, corrosion or lifted pins.",
+      "Check the data lines between the controller and the APU/syscon in diode mode against a good board, and repair broken traces with a jumper wire.",
+      "The NAND's data is encrypted for this console, so replacing NAND is advanced work. Reflow first if a chip is suspect."
+    ]
+  },
+  {
+    "key": "uart-gddr6",
+    "title": "Check the GDDR6 data lines and replace the faulty chip",
+    "what": "The APU froze, or the console shut down, because of a GDDR6 data-line problem.",
+    "steps": [
+      "Read the whole log: the DDR6 codes (80801101 to 808011FF) say which chips are damaged.",
+      "Inspect the GDDR6 chips and the area around them for damage or corrosion.",
+      "Measure the GDDR6 data lines in diode mode and compare chip to chip.",
+      "Replace (or reball) the faulty GDDR6 chip and test again."
+    ]
+  },
+  {
+    "key": "uart-loader",
+    "title": "Check the firmware (NOR) and the GDDR6",
+    "what": "The boot stopped at, or just after, the secure loader.",
+    "steps": [
+      "Back up the NOR flash before anything else.",
+      "Check the NOR dump is valid (for example with PS5 NOR Modifier) and repair it if it's corrupt.",
+      "Look for GDDR6 or APU codes in the same log: loader errors often follow memory faults.",
+      "Check the NOR chip's supply and solder joints."
+    ]
+  },
+  {
+    "key": "uart-wifi",
+    "title": "Check the Wi-Fi / Bluetooth module",
+    "what": "A fault with the Wi-Fi/Bluetooth module or a power failure on its supply.",
+    "steps": [
+      "Check the module's connector and antenna leads are seated.",
+      "Measure the module's supply rail for a short.",
+      "Try a known-good module if it's removable; if it's on the board, inspect and reflow it."
+    ]
+  },
+  {
+    "key": "uart-nor",
+    "title": "Repair (regenerate) the NOR flash",
+    "what": "The NOR flash contents are corrupt.",
+    "steps": [
+      "Read and save a backup of the NOR before changing anything.",
+      "Regenerate or repair the NOR with a PS5 NOR tool (the source suggests BwE's PS5 NOR tool).",
+      "Write it back. If it corrupts again, check the chip's supply and solder joints."
+    ]
+  },
+  {
+    "key": "uart-apu",
+    "title": "Find out why the APU isn't responding",
+    "what": "The syscon tried to start the APU and got no response (the number is the attempt).",
+    "steps": [
+      "Check the APU power rails come up (VRM codes in the same log point here).",
+      "Check for GDDR6 codes: memory faults can stop the APU responding.",
+      "Inspect around the APU for damage and check the liquid metal hasn't escaped.",
+      "If the rails and memory are good, suspect the APU's solder joints (reball)."
+    ]
+  },
+  {
+    "key": "uart-hdmi",
+    "title": "Check the HDMI port and the HDMI IC",
+    "what": "A fault with the HDMI IC, its power, or the lines between it and the APU.",
+    "steps": [
+      "Inspect the HDMI port for bent, missing or shorted pins, and replace the port if it's damaged.",
+      "Measure the HDMI IC's supply rails for shorts.",
+      "Check the data lines between the port, the HDMI IC and the APU.",
+      "Replace the HDMI IC if the rails and the port are good."
+    ]
+  },
+  {
+    "key": "uart-unknown",
+    "title": "Investigate and report what you find",
+    "what": "This code is in the database but its cause isn't confirmed yet.",
+    "steps": [
+      "Read the whole log: other codes alongside it often show the real fault.",
+      "Start with the area named in the title (power, SSD, TPM, HDMI and so on) and do the usual checks there.",
+      "When you find the cause, add a fix here so the next person benefits."
+    ]
+  },
+  {
+    "key": "uart-rare",
+    "title": "Rare code: investigate and report it",
+    "what": "A rare code whose cause isn't confirmed yet. Reports are especially useful.",
+    "steps": [
+      "Save the full UART log and a photo of the board.",
+      "Do the standard checks: main rails to ground, GDDR6, SSD and APU power.",
+      "Post what you find (and the fix) here so it can be confirmed."
+    ]
+  },
+  {
+    "key": "uart-noerror",
+    "title": "No fault recorded",
+    "what": "This entry means no error was recorded.",
+    "steps": [
+      "Nothing to fix from this entry: check the other entries in the log."
+    ]
+  }
+]

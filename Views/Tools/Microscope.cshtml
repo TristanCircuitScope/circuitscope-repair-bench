@@ -1,0 +1,113 @@
+@{
+    ViewData["Title"] = "USB microscope viewer";
+}
+<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<style>
+  .ms-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1rem; align-items: start; }
+  @@media (max-width: 1000px) { .ms-wrap { grid-template-columns: 1fr; } }
+  .ms-view { display: grid; grid-template-columns: minmax(0, 1fr) 14px; grid-template-rows: auto 14px; }
+  .ms-stage { position: relative; background: #000; border-radius: 10px 0 0 0; overflow: hidden; height: clamp(240px, calc(100vh - 260px), 56.25vw); touch-action: none; user-select: none; }
+  .ms-stage:fullscreen { height: 100vh !important; border-radius: 0; }
+  .ms-grip, .ms-vgrip, .ms-corner { background: var(--bg4, #333); display: flex; align-items: center; justify-content: center; touch-action: none; user-select: none; }
+  .ms-grip { border-radius: 0 0 0 10px; cursor: ns-resize; }
+  .ms-vgrip { border-radius: 0 10px 0 0; cursor: ew-resize; }
+  .ms-corner { border-radius: 0 0 10px 0; cursor: nwse-resize; }
+  .ms-grip::before, .ms-vgrip::before { content: ""; border-radius: 2px; background: var(--text3, #888); opacity: .7; }
+  .ms-grip::before { width: 44px; height: 4px; }
+  .ms-vgrip::before { width: 4px; height: 44px; }
+  .ms-corner::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--text3, #888); border-bottom: 2px solid var(--text3, #888); opacity: .7; }
+  .ms-grip:hover::before, .ms-vgrip:hover::before, .ms-corner:hover::before { opacity: 1; }
+  .ms-wrap.sized { grid-template-columns: var(--ms-w) 300px; justify-content: start; }
+  .ms-wrap.full { grid-template-columns: minmax(0, 1fr); }
+  .ms-wrap.full .ms-side { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 1rem; align-items: start; }
+  @@media (max-width: 1000px) { .ms-wrap.sized { grid-template-columns: minmax(0, 1fr); } .ms-wrap.sized .ms-view { width: min(var(--ms-w), 100%); } }
+  @@media (max-width: 600px) { .ms-view { grid-template-columns: minmax(0, 1fr); } .ms-vgrip, .ms-corner { display: none; } .ms-stage { border-radius: 10px 10px 0 0; } .ms-grip { border-radius: 0 0 10px 10px; } }
+  @@media (min-width: 1001px) { .ms-wrap:not(.full) .ms-side { position: sticky; top: calc(var(--cs-nav-h, 56px) + 12px); } }
+  .ms-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  .ms-stage canvas.measuring { cursor: crosshair; }
+  .ms-stage video { display: none; }
+  .ms-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #cbd5e1; gap: .6rem; text-align: center; padding: 1rem; }
+  .ms-bar { position: absolute; left: .5rem; right: .5rem; bottom: .5rem; display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; pointer-events: none; }
+  .ms-bar > * { pointer-events: auto; }
+  .ms-bar .btn { background: rgba(15,23,42,.72); color: #fff; border: 1px solid rgba(255,255,255,.2); }
+  .ms-bar .btn.on { background: var(--cs-primary, #4361ee); }
+  .ms-side label { font-size: .78rem; color: var(--text3); display: block; margin: .5rem 0 .15rem; }
+  .ms-shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; }
+  .ms-shots img { width: 100%; border-radius: 6px; cursor: pointer; border: 1px solid var(--border); }
+  .ms-read { font-family: var(--mono, ui-monospace, monospace); font-size: .85rem; }
+</style>
+
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-microscope"></i> USB microscope viewer</h1>
+      <p class="page-subtitle">Use a USB microscope or webcam in your browser: zoom, freeze, grid and crosshair, measure parts in millimetres and save snapshots.</p>
+    </div>
+  </div>
+
+  <div class="ms-wrap">
+    <div>
+     <div class="ms-view" id="msView">
+      <div class="ms-stage" id="msStage">
+        <video id="msVideo" playsinline muted></video>
+        <canvas id="msCanvas"></canvas>
+        <div class="ms-empty" id="msEmpty"><i class="fas fa-microscope fa-3x"></i><div>Plug in a USB microscope (or use any camera), then</div><button type="button" class="btn btn-primary" id="msStart"><i class="fas fa-video"></i> Start the camera</button><small id="msErr" style="color:#fca5a5;"></small></div>
+        <div class="ms-bar" id="msBar" hidden>
+          <button type="button" class="btn btn-sm" id="msFreeze" title="Freeze (Space)"><i class="fas fa-pause"></i> Freeze</button>
+          <button type="button" class="btn btn-sm" id="msSnap" title="Snapshot (S)"><i class="fas fa-camera"></i> Snapshot</button>
+          <button type="button" class="btn btn-sm" id="msMeasure" title="Measure (M)"><i class="fas fa-ruler"></i> Measure</button>
+          <button type="button" class="btn btn-sm" id="msGrid" title="Grid (G)"><i class="fas fa-border-all"></i></button>
+          <button type="button" class="btn btn-sm" id="msCross" title="Crosshair (C)"><i class="fas fa-crosshairs"></i></button>
+          <button type="button" class="btn btn-sm" id="msFit" title="Reset zoom (0)"><i class="fas fa-expand"></i> Fit</button>
+          <button type="button" class="btn btn-sm" id="msFull" title="Full screen (F)"><i class="fas fa-maximize"></i></button>
+        </div>
+      </div>
+      <div class="ms-vgrip" id="msVGrip" title="Drag to make the picture wider or narrower — right to the edge puts the settings underneath (double-click to reset)" role="separator" aria-orientation="vertical"></div>
+      <div class="ms-grip" id="msGrip" title="Drag to make the picture taller or shorter (double-click to reset)" role="separator" aria-orientation="horizontal"></div>
+      <div class="ms-corner" id="msCorner" title="Drag to resize the picture (double-click to reset)"></div>
+     </div>
+      <p class="tq-note" data-guide>Scroll or pinch to zoom, drag to move. Drag the bars beside and under the picture (or its corner) to resize it — double-click one to reset. Keys: Space freeze · S snapshot · M measure · G grid · C crosshair · 0 fit · F full screen. Nothing is uploaded — snapshots download to your computer.</p>
+    </div>
+
+    <div class="ms-side">
+      <div class="tq-card">
+        <h2><i class="fas fa-sliders"></i> Camera</h2>
+        <label for="msCam">Camera</label><select class="form-select form-select-sm" id="msCam" disabled><option>—</option></select>
+        <label for="msRes">Resolution</label>
+        <select class="form-select form-select-sm" id="msRes"><option value="3840x2160">4K (if the camera has it)</option><option value="2592x1944">5 MP</option><option value="1920x1080" selected>1080p</option><option value="1280x720">720p</option><option value="640x480">640 × 480</option></select>
+        <label>Picture</label>
+        <div class="tq-btns"><button type="button" class="btn btn-sm btn-secondary" id="msFlipH" title="Mirror left–right"><i class="fas fa-left-right"></i></button><button type="button" class="btn btn-sm btn-secondary" id="msFlipV" title="Flip upside down"><i class="fas fa-up-down"></i></button><button type="button" class="btn btn-sm btn-secondary" id="msRot" title="Turn 90°"><i class="fas fa-rotate-right"></i></button></div>
+        <label for="msBright">Brightness</label><input type="range" class="form-range" id="msBright" min="50" max="200" value="100" />
+        <label for="msContrast">Contrast</label><input type="range" class="form-range" id="msContrast" min="50" max="250" value="100" />
+        <label for="msSharp"><input type="checkbox" id="msSharp" /> Sharpen</label>
+        <div class="ms-read" id="msInfo" style="margin-top:.4rem;color:var(--text3);"></div>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-ruler-combined"></i> Measure</h2>
+        <p style="font-size:.85rem;color:var(--text2);margin:0 0 .4rem;">Set the scale once for each microscope zoom or focus setting (zooming on screen keeps it): press <b>Measure</b>, drag across something of known size, then type its size below.</p>
+        <div style="display:flex;gap:.4rem;align-items:center;">
+          <input class="form-control form-control-sm" id="msKnown" placeholder="Size" inputmode="decimal" style="width:5.5rem;" />
+          <span style="font-size:.8rem;">mm</span>
+          <select class="form-select form-select-sm" id="msPreset" aria-label="Known size" style="flex:1;">
+            <option value="">or a part…</option><option value="1.0">0402 (1.0 mm)</option><option value="1.6">0603 (1.6 mm)</option><option value="2.0">0805 (2.0 mm)</option><option value="3.2">1206 (3.2 mm)</option><option value="0.5">0.5 mm pin pitch</option><option value="0.65">0.65 mm pin pitch</option><option value="1.27">1.27 mm pin pitch (SOIC)</option><option value="2.54">2.54 mm (0.1″) header</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" id="msSetScale" style="margin-top:.4rem;" disabled>Use the last line as the scale</button>
+        <div class="ms-read" id="msMeasureOut" style="margin-top:.5rem;">No scale yet.</div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="msClearLines" style="margin-top:.4rem;">Clear lines</button>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-images"></i> Snapshots <small id="msShotN"></small></h2>
+        <div class="ms-shots" id="msShots"><span class="text-muted" style="font-size:.82rem;grid-column:1/-1;">Snapshots appear here (with the grid and measurements drawn on). Click one to download it.</span></div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/js/tool-microscope.js?v=4" defer></script>
+}

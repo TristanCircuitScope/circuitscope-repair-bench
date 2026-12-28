@@ -1,0 +1,99 @@
+@{
+    ViewData["Title"] = "UART serial monitor";
+    var board = ViewBag.Board as RepairBench.BoardPick;
+}
+@await Html.PartialAsync("~/Views/Tools/_UartStyles.cshtml")
+
+<div class="page-container" style="width:100%;">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-terminal"></i> UART serial monitor</h1>
+      <p class="page-subtitle">Watch what a console or board prints over UART — Switch, routers, anything — and spot its error codes as they appear.</p>
+    </div>
+  </div>
+  @Html.AntiForgeryToken()
+  @await Html.PartialAsync("~/Views/Tools/_UartNoSerial.cshtml")
+
+  <div class="ua-wrap" data-tool-area>
+    <div class="ua-main">
+      <section class="ua-wiring" id="uaWiring" data-guide-panel aria-label="Wiring">
+        <h3><i class="fas fa-plug-circle-bolt"></i> Wiring <span class="ua-help">wiring diagram and adapter voltage</span></h3>
+        <div class="ua-wgrid">
+          <div><img class="ua-wire" src="/images/uart/serial-monitor-wiring.svg?v=1" alt="Wiring diagram: the adapter's TXD goes to the board's RX, RXD to TX and GND to GND; the adapter's VCC isn't connected" width="760" height="440" loading="lazy" /></div>
+          <div>
+            <ol class="ua-steps">
+              <li>A <b>USB-to-TTL serial adapter</b> set to the board's voltage — usually <b>3.3 V</b> (some boards use 1.8 V: check first, 5 V can damage them).</li>
+              <li>Adapter <b>TX → board RX</b>, <b>RX → board TX</b>, <b>GND → GND</b>. Leave the adapter's power pin unconnected.</li>
+              <li>Connect, then power the board on: most print their start-up messages and errors straight away.</li>
+              <li>Unreadable characters? Try another speed.</li>
+            </ol>
+            <p class="ua-help" style="margin:0.5rem 0 0;"><b>Xbox One / Series:</b> use the <a href="/tools/uart/xbox">Xbox POST reader</a> with a Raspberry Pi Pico — it decodes the console's POST codes.</p>
+          </div>
+        </div>
+      </section>
+      <div class="ua-card ua-ctl">
+        @await Html.PartialAsync("~/Views/Tools/_UartTabs.cshtml", "monitor")
+        <div class="ua-ctl-row">
+          <label class="ua-field" for="uaFind">Board</label>
+          <div class="ua-find">
+            <input type="hidden" id="uaBoardId" value="@(board?.Id)" />
+            <input type="search" id="uaFind" class="form-control form-control-sm" placeholder="Search for the board, e.g. Xbox Series X" autocomplete="off" aria-label="Find a board" />
+            <div id="uaFindList"></div>
+          </div>
+          <span class="ua-help" id="uaBoardName">@(board == null ? "none chosen — codes won't be highlighted" : board.Name)</span>
+          <span class="ua-sp"></span>
+          <label class="ua-field" for="uaBaud">Speed</label>
+          <select id="uaBaud" class="form-select form-select-sm" style="width:auto;">
+            @foreach (var b in new[] { 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600, 1000000, 1500000 }) { <option value="@b" selected="@(b == 115200)">@b baud</option> }
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" id="uaConnect"><i class="fas fa-plug"></i> Connect adapter</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="uaClearLog"><i class="fas fa-eraser"></i> Clear</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="uaDownload"><i class="fas fa-file-arrow-down"></i> Download log</button>
+        </div>
+        <div class="ua-status" id="uaStatus" data-app-status aria-live="polite">Wire the adapter to the board (<b>Guide</b> shows how), choose the speed (115200 is most common), then press <b>Connect adapter</b>.</div>
+      </div>
+      <div class="ua-panes mon">
+        <section class="ua-card ua-pane term">
+          <h2><i class="fas fa-terminal"></i> Output</h2>
+          <div class="ua-pane-body">
+            <div class="ua-log" id="uaLog" role="log" aria-live="off"></div>
+        <form id="uaSendForm" class="ua-row" style="margin-top:0.6rem;">
+          <input id="uaCmd" class="form-control form-control-sm" style="flex:1;min-width:180px;font-family:var(--mono,monospace);" placeholder="Send text" autocomplete="off" aria-label="Text to send" />
+          <select id="uaEol" class="form-select form-select-sm" style="width:auto;" aria-label="Line ending"><option value="lf">LF</option><option value="crlf">CR LF</option><option value="cr">CR</option><option value="none">none</option></select>
+          <button class="btn btn-secondary btn-sm">Send</button>
+        </form>
+          </div>
+        </section>
+        <section class="ua-card ua-pane">
+          <h2><i class="fas fa-magnifying-glass"></i> Codes spotted <span class="ua-help" id="uaSpotCount"></span></h2>
+          <div class="ua-pane-body">
+            <div class="ua-rbar" id="uaResultsBar" hidden><button type="button" class="btn btn-outline-secondary btn-sm" data-ua="copy"><i class="fas fa-copy"></i> Copy codes</button><button type="button" class="btn btn-outline-secondary btn-sm" data-ua="download"><i class="fas fa-file-arrow-down"></i> Download (.txt)</button></div>
+        <div id="uaResults"><p class="ua-help" style="margin:0;">Any of the board's known error codes that appear in the output are highlighted and explained here.</p></div>
+          </div>
+        </section>
+      </div>
+      <div class="ua-card ua-savebox" id="uaSaveBox">
+        <h2><i class="fas fa-floppy-disk"></i> Save to the repair</h2>
+        <input id="uaDev" class="form-control form-control-sm" maxlength="150" placeholder="Device" aria-label="Device" />
+        <input id="uaSerial" class="form-control form-control-sm" maxlength="80" placeholder="Serial number (optional)" aria-label="Serial number" style="margin-top:0.4rem;" />
+        <textarea id="uaNotes" class="form-control form-control-sm" rows="2" maxlength="2000" placeholder="Notes" aria-label="Notes" style="margin-top:0.4rem;"></textarea>
+        <button type="button" class="btn btn-primary btn-sm" id="uaSave" style="margin-top:0.5rem;"><i class="fas fa-floppy-disk"></i> Save (last 1,500 lines)</button>
+        <div class="ua-help" id="uaSaved" style="margin-top:0.3rem;"></div>
+      </div>
+    </div>
+  </div>
+  <section class="cs-credits" aria-label="Sources">
+    <h2><i class="fas fa-book-open"></i> Sources</h2>
+    <ul>
+      <li>Talking to the adapter: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial API</a>.</li>
+      <li>Error codes come from each board's list in our database, with their own sources shown on each code.</li>
+    </ul>
+    <p>Reading a <a href="/tools/uart/ps5">PS5</a> or <a href="/tools/uart/ps4">PS4</a>? Use the PlayStation error reader — it asks the console for its error log.</p>
+  </section>
+</div>
+
+@section Scripts {
+<script>window.UART_CFG = { mode: 'monitor', board: @Html.Raw(board == null ? "null" : System.Text.Json.JsonSerializer.Serialize(new { id = board.Id, name = board.Name })) };</script>
+<script src="~/js/uart-tools.js?v=7"></script>
+}

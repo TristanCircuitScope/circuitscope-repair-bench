@@ -1,0 +1,8 @@
+@model string
+@{ var tabs = new[] { ("ps5", "/tools/uart/ps5", "PS5"), ("ps4", "/tools/uart/ps4", "PS4"), ("ps3", "/tools/uart/ps3", "PS3"), ("xbox", "/tools/uart/xbox", "Xbox One / Series"), ("x360", "/tools/uart/x360", "Xbox 360"), ("monitor", "/tools/uart", "Any device") }; }
+<nav class="ua-tabs" aria-label="Console">
+  @foreach (var (k, href, label) in tabs)
+  {
+    <a href="@href" class="@(k == Model ? "active" : "")">@label</a>
+  }
+</nav>

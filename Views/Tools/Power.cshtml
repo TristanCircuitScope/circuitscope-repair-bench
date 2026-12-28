@@ -1,0 +1,184 @@
+@{
+    ViewData["Title"] = "Power supply and current draw";
+    bool signedIn = true;
+    RepairBench.BoardPick? board = null;
+}
+<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<style>
+  .pw-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 1rem; align-items: start; }
+  @@media (max-width: 1050px) { .pw-wrap { grid-template-columns: 1fr; } }
+  @@media (max-width: 1050px) { .pw-side { display: contents; } .pw-side > .tq-card { order: 5; } .pw-side > .tq-card:first-child { order: -1; } }
+  .pw-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  @@media (max-width: 600px) { .pw-big { grid-template-columns: 1fr; } }
+  .pw-big div { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: .6rem .8rem; }
+  .pw-big span { display: block; font-size: .72rem; color: var(--text3); }
+  .pw-big b { font: 700 clamp(1.6rem, 4vw, 2.4rem)/1.1 ui-monospace, monospace; }
+  .pw-big .a b { color: #f59e0b; } .pw-big .v b { color: #4cc9f0; }
+  .pw-flags { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .5rem; min-height: 1.4rem; }
+  .pw-flag { font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; background: var(--bg4); color: var(--text2); }
+  .pw-flag.on { background: rgba(22,163,74,.16); color: #22c55e; } .pw-flag.warn { background: rgba(217,119,6,.16); color: #f59e0b; } .pw-flag.bad { background: rgba(220,38,38,.16); color: #ef4444; }
+  .pw-graph { width: 100%; height: 230px; display: block; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; }
+  .pw-cmp { width: 100%; height: 260px; display: block; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; }
+  .pw-row { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .pw-side label { font-size: .78rem; color: var(--text3); display: block; margin: .5rem 0 .15rem; }
+  .pw-out { font-size: 1rem; padding: .5rem 1rem; }
+  .pw-out.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .pw-list { display: grid; gap: .3rem; }
+  .pw-item { display: flex; gap: .5rem; align-items: center; font-size: .85rem; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; }
+  .pw-item i.sw { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; flex: 0 0 auto; }
+  .pw-item small { color: var(--text3); }
+  .pw-res { font-size: .9rem; }
+  .pw-res ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+  .pw-msg { font-size: .82rem; color: var(--text3); min-height: 1.2em; margin-top: .4rem; }
+  .pw-pick { position: relative; } .pw-pick .pw-sug { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; max-height: 15rem; overflow: auto; }
+  .pw-sug button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: .4rem .6rem; color: inherit; font-size: .85rem; }
+  .pw-sug button:hover { background: var(--bg4); }
+  body.cs-embed .pw-wrap { grid-template-columns: 1fr; }
+</style>
+
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-car-battery"></i> Power supply and current draw</h1>
+      <p class="page-subtitle">Connect your bench power supply, a USB tester, or your multimeter used as an ammeter to watch the current a board draws, capture what it does as it starts up, and compare it with a known-good board.</p>
+    </div>
+  </div>
+  @Html.AntiForgeryToken()
+
+  <div class="pw-wrap">
+    <div>
+      <div class="tq-card">
+        <div class="pw-big">
+          <div class="a"><span>Current</span><b id="pwI">—</b></div>
+          <div class="v"><span>Voltage</span><b id="pwV">—</b></div>
+          <div><span>Power</span><b id="pwP">—</b></div>
+        </div>
+        <div class="pw-flags" id="pwFlags"><span class="pw-flag">Not connected</span></div>
+        <div class="pw-row" id="pwCtl" style="margin-top:.7rem;" hidden>
+          <span>Set</span>
+          <input class="form-control form-control-sm" id="pwVset" style="width:6rem;" inputmode="decimal" title="Output voltage" /><span>V</span>
+          <input class="form-control form-control-sm" id="pwIset" style="width:6rem;" inputmode="decimal" title="Current limit" /><span>A limit</span>
+          <button type="button" class="btn btn-sm btn-secondary" id="pwApply">Set</button>
+          <button type="button" class="btn btn-outline-secondary pw-out" id="pwOut"><i class="fas fa-power-off"></i> Output off</button>
+        </div>
+        <p class="tq-note" id="pwSafety" hidden>Start with a low current limit (e.g. 0.5–1 A) and raise it slowly — a shorted board then just sits in current limit instead of heating up.</p>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-chart-line"></i> Current over time
+          <select class="form-select form-select-sm" id="pwWin" aria-label="Time shown on the graph" style="width:auto;margin-left:auto;"><option value="10">10 s</option><option value="30" selected>30 s</option><option value="120">2 min</option><option value="600">10 min</option></select>
+          <button type="button" class="btn btn-sm btn-secondary" id="pwCsv" title="Download everything as CSV"><i class="fas fa-file-csv"></i></button>
+        </h2>
+        <canvas class="pw-graph" id="pwGraph"></canvas>
+        <p class="tq-note">Orange: current (left scale) · blue: voltage (right scale).</p>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-play"></i> Start-up capture</h2>
+        <p class="tq-note" style="margin-top:0;" data-guide>Records the current the moment the board gets power — the inrush, standby, the power button, rails coming up, booting. A board that won't start usually draws differently from a working one, and where it stops tells you which stage failed.</p>
+        <div class="pw-row" style="margin-top:.5rem;">
+          <span>Record for</span>
+          <select class="form-select form-select-sm" id="pwDur" aria-label="Record for" style="width:auto;"><option value="5">5 s</option><option value="10" selected>10 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="60">1 min</option></select>
+          <label class="pw-row" style="margin:0;" id="pwAutoOnWrap" hidden><input type="checkbox" id="pwAutoOn" checked /> switch the output on to start</label>
+          <button type="button" class="btn btn-primary btn-sm" id="pwCap" disabled><i class="fas fa-circle"></i> Capture</button>
+          <span class="pw-msg" id="pwCapMsg" style="margin:0;"></span>
+        </div>
+        <div id="pwRes" class="pw-res" style="margin-top:.6rem;" hidden></div>
+        <canvas class="pw-cmp" id="pwCmp" style="margin-top:.6rem;" hidden></canvas>
+        <div class="pw-row" style="margin-top:.6rem;" id="pwResActs" hidden>
+          <input class="form-control form-control-sm" id="pwName" placeholder="Name it — e.g. 'no boot, after reflow'" style="flex:1;min-width:12rem;" maxlength="120" />
+          <button type="button" class="btn btn-sm btn-secondary" id="pwKeep"><i class="fas fa-bookmark"></i> Keep for comparing</button>
+          @if (signedIn) { <button type="button" class="btn btn-sm btn-success" id="pwSave"><i class="fas fa-floppy-disk"></i> Save to the repair</button> }
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="pwCapCsv"><i class="fas fa-file-csv"></i> CSV</button>
+        </div>
+        <div class="pw-msg" id="pwSaved">@if (!signedIn) { <text>To save captures to a repair log or share them, <a href="/account/register?returnUrl=%2Ftools%2Fpower">register</a> or <a href="/account/login?returnUrl=%2Ftools%2Fpower">sign in</a>. Captures you keep stay in this browser.</text> }</div>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-code-compare"></i> Compare</h2>
+        <div class="pw-row" hidden>
+          <div class="pw-pick" style="flex:1;min-width:14rem;">
+            <input class="form-control form-control-sm" id="pwBoardQ" placeholder="Board — type its name or model number" autocomplete="off" value="@(board?.Name)" />
+            <div class="pw-sug" id="pwBoardSug" hidden></div>
+          </div>
+        </div>
+        <div class="pw-msg" id="pwBoardMsg"></div>
+        <div class="pw-list" id="pwRefs" hidden><span class="text-muted" style="font-size:.85rem;">Pick a board to see them.</span></div>
+        <label style="font-size:.78rem;color:var(--text3);margin:.6rem 0 .2rem;display:block;">Captures you kept</label>
+        <div class="pw-list" id="pwMine"><span class="text-muted" style="font-size:.85rem;">None yet.</span></div>
+        <p class="tq-note" data-guide>Tick up to 4 to draw them on the capture graph above, time-aligned to the moment power arrived.</p>
+        @if (signedIn)
+        {
+          <details style="margin-top:.6rem;" id="pwShareBox" hidden>
+            <summary style="cursor:pointer;font-size:.88rem;"><i class="fas fa-share-nodes"></i> Share your capture as a known-good curve for this board</summary>
+            <div style="margin-top:.5rem;display:grid;gap:.4rem;max-width:560px;">
+              <input class="form-control form-control-sm" id="pwShTitle" placeholder="What it shows — e.g. 'Power button pressed, boots to the menu'" maxlength="120" />
+              <textarea class="form-control form-control-sm" id="pwShNotes" rows="2" placeholder="Notes (optional) — e.g. 12 V into the main connector, no disc" maxlength="500"></textarea>
+              <label style="font-size:.85rem;"><input type="checkbox" id="pwShWorks" /> This board works — it started and ran normally</label>
+              <button type="button" class="btn btn-sm btn-primary" id="pwShare" disabled style="justify-self:start;">Share the last capture</button>
+              <div class="pw-msg" id="pwShMsg">A moderator checks it before it shows to others.</div>
+            </div>
+          </details>
+        }
+      </div>
+    </div>
+
+    <div class="pw-side">
+      <div class="tq-card">
+        <h2><i class="fas fa-plug"></i> Supply or meter <span id="pwDot" data-app-dot style="margin-left:auto;" class="pw-flag">off</span></h2>
+        <label for="pwKind">Connection</label>
+        <select class="form-select form-select-sm" id="pwKind"></select>
+        <div class="tq-note" id="pwKindHint" style="margin-top:.3rem;"></div>
+        <div id="pwScpi" hidden>
+          <label for="pwProf">Commands</label><select class="form-select form-select-sm" id="pwProf"></select>
+          <div id="pwBaudWrap"><label for="pwBaud">Speed (baud)</label><select class="form-select form-select-sm" id="pwBaud"><option>9600</option><option>19200</option><option>38400</option><option selected>115200</option></select></div>
+        </div>
+        <div id="pwMeterOpts" hidden>
+          <label for="pwMeterKind">Meter</label><select class="form-select form-select-sm" id="pwMeterKind"></select>
+          <label for="pwSupplyV">Supply voltage (for watts)</label><input class="form-control form-control-sm" id="pwSupplyV" placeholder="e.g. 12" inputmode="decimal" />
+        </div>
+        <div class="pw-row" style="margin-top:.7rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="pwConnect"><i class="fas fa-link"></i> Connect</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="pwDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
+        </div>
+        <div class="pw-msg" id="pwStatus" data-app-status></div>
+      </div>
+      <div class="tq-card" data-guide>
+        <h2><i class="fas fa-circle-info"></i> What works</h2>
+        <ul class="tq-steps">
+          <li><b>Riden</b> RD6006, RD6006P, RD6012(P), RD6018, RD6024 — read and control.</li>
+          <li><b>Korad</b> KA3005P / KD3005P and clones (Tenma 72-2540, RND 320, Velleman PS3005D) — read and control.</li>
+          <li><b>SCPI supplies</b> — Rigol DP800, Siglent SPD, OWON SPE / ODP, Keysight E36xx — over USB or a serial port.</li>
+          <li><b>FNIRSI</b> FNB48, C1, FNB58, FNB48S USB testers (USB power meters) — for USB-powered devices and chargers.</li>
+          <li><b>Any multimeter used as an ammeter</b> — on its A or mA range, in series between the supply and the board — or a DC clamp meter, including one read with a camera.</li>
+        </ul>
+        <p class="tq-note">Needs Chrome or Edge on a computer (the camera-read meter works anywhere). Nothing about your supply is sent to the site unless you save or share a capture.</p>
+        <p class="tq-note">Streaming? Turn on the live reading box on the <a href="/stream">Stream</a> page to show this in OBS.</p>
+      </div>
+    </div>
+  </div>
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <ul>
+      <li>Riden RD6006 / RD6012 / RD6018 / RD6024: the register map from sigrok's <a href="https://github.com/sigrokproject/libsigrok/tree/master/src/hardware/rdtech-dps" target="_blank" rel="noopener">rdtech-dps driver</a> (GPL-3.0) and <a href="https://github.com/Baldanos/rd6006" target="_blank" rel="noopener">Baldanos/rd6006</a> (Apache-2.0).</li>
+      <li>Korad KA3005P and its twins (Tenma, RND, Velleman): sigrok's <a href="https://sigrok.org/wiki/Korad_KAxxxxP_series" target="_blank" rel="noopener">Korad KAxxxxP driver</a> (GPL-3.0).</li>
+      <li>FNIRSI FNB48 / C1 / FNB58 USB testers: <a href="https://github.com/baryluk/fnirsi-usb-power-data-logger" target="_blank" rel="noopener">baryluk/fnirsi-usb-power-data-logger</a> (MIT).</li>
+      <li>SCPI supplies (Rigol, Siglent, OWON, Keysight): the makers' programming manuals.</li>
+      <li>A multimeter used as an ammeter: the same protocols as the <a href="/tools/meter">multimeter</a> page, credited there.</li>
+      <li>Talking to supplies: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial</a>, <a href="https://wicg.github.io/webhid/" target="_blank" rel="noopener">WebHID</a> and <a href="https://wicg.github.io/webusb/" target="_blank" rel="noopener">WebUSB</a> APIs.</li>
+    </ul>
+    <p>This tool is original code, built on what these people and projects worked out and published — thank you.</p>
+  </section>
+</div>
+
+@section Scripts {
+  <script>window.CS_POWER = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { board = board == null ? null : new { id = board.Id, name = board.Name }, curve = Context.Request.Query["curve"].ToString() }));</script>
+  <script src="~/js/bench.js?v=1"></script>
+  <script src="~/js/meter-camera.js?v=2"></script>
+  <script src="~/js/live-relay.js?v=1"></script>
+  <script src="~/js/meters.js?v=5"></script>
+  <script src="~/js/usbtmc.js?v=1"></script>
+  <script src="~/js/power-devices.js?v=2"></script>
+  <script src="~/js/tool-power.js?v=1" defer></script>
+}

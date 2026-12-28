@@ -1,0 +1,18 @@
+Languages for CircuitScope OBS Repair Bench
+
+To correct a word in a language that is already there
+1. Make a text file here named after the language: fr.json, de.json, es.json, it.json, pt.json or pl.json.
+2. Put only the lines you want to change in it, like this:
+   {
+     "New repair": "Nouvelle réparation",
+     "Sure?": "Vraiment ?"
+   }
+3. Save it as UTF-8 and open Repair Bench again.
+
+To add a new language
+1. Copy "Blank language.txt" and rename the copy with the two-letter code of your language and .json, for example nl.json.
+2. Fill in the empty quotes on the right. Leave any you do not know: those stay in English.
+3. Put the name of the language in "_name". It then appears in Setup > Display and accessibility.
+
+Keep {0}, {1} and {number} exactly as they are. Repair Bench puts a name or a number there.
+Your files here are kept when Repair Bench is updated.

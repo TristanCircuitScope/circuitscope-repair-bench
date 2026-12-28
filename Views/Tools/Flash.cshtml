@@ -1,0 +1,191 @@
+@{
+    ViewData["Title"] = "Flash chip programmer";
+    bool signedIn = true;
+}
+<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<style>
+  .fl-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1rem; align-items: start; }
+  @@media (max-width: 1050px) { .fl-wrap { grid-template-columns: 1fr; } }
+  @@media (max-width: 1050px) { .fl-side { display: contents; } .fl-side > .tq-card { order: 5; } .fl-side > .tq-card:first-child { order: -1; } }
+  .fl-row { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .fl-side label, .fl-lab { font-size: .78rem; color: var(--text3); display: block; margin: .5rem 0 .15rem; }
+  .fl-msg { font-size: .82rem; color: var(--text3); min-height: 1.2em; margin-top: .4rem; }
+  .fl-msg.bad { color: #ef4444; } .fl-msg.ok { color: #22c55e; }
+  .fl-flag { font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; background: var(--bg4); color: var(--text2); }
+  .fl-flag.on { background: rgba(22,163,74,.16); color: #22c55e; } .fl-flag.warn { background: rgba(217,119,6,.16); color: #f59e0b; } .fl-flag.bad { background: rgba(220,38,38,.16); color: #ef4444; }
+  .fl-chip { display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; font-size: .9rem; margin-top: .5rem; }
+  .fl-chip dt { color: var(--text3); font-weight: 400; } .fl-chip dd { margin: 0; font-family: ui-monospace, monospace; }
+  .fl-bar { height: 10px; border-radius: 6px; background: var(--bg4); overflow: hidden; margin-top: .5rem; }
+  .fl-bar i { display: block; height: 100%; width: 0; background: var(--cs-primary, #4361ee); transition: width .15s; }
+  .fl-bufs { display: grid; gap: .35rem; margin-top: .5rem; }
+  .fl-buf { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; align-items: center; border: 1px solid var(--border); border-radius: 9px; padding: .45rem .6rem; font-size: .85rem; }
+  .fl-buf.main { border-color: var(--cs-primary, #4361ee); }
+  .fl-buf small { color: var(--text3); display: block; font-family: ui-monospace, monospace; font-size: .74rem; }
+  .fl-buf .v { font-size: .75rem; }
+  .fl-buf .v.bad { color: #ef4444; } .fl-buf .v.warn { color: #f59e0b; } .fl-buf .v.ok { color: #22c55e; }
+  .fl-hex { height: 420px; overflow: auto; position: relative; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace; outline: none; }
+  .fl-hex .sp { position: relative; }
+  .fl-hex .rows { position: absolute; left: 0; right: 0; white-space: pre; padding: 0 .5rem; }
+  .fl-hex .r { height: 20px; display: flex; gap: .9rem; }
+  .fl-hex .a { color: var(--text3); }
+  .fl-hex .b span { display: inline-block; width: 2.7ch; text-align: center; cursor: pointer; border-radius: 3px; }
+  .fl-hex .b span:nth-child(8) { margin-right: 1ch; }
+  .fl-hex .t span { cursor: pointer; }
+  .fl-hex span.ed { background: rgba(245,158,11,.28); color: #f59e0b; }
+  .fl-hex span.df { background: rgba(239,68,68,.25); color: #f87171; }
+  .fl-hex span.hit { background: rgba(250,204,21,.3); }
+  .fl-hex span.cur { outline: 2px solid var(--cs-primary, #4361ee); }
+  .fl-hex .ff { color: var(--text3); opacity: .6; }
+  .fl-checks { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .85rem; }
+  .fl-checks li.bad { color: #ef4444; } .fl-checks li.warn { color: #f59e0b; } .fl-checks li.ok { color: #22c55e; }
+  .fl-danger { border-color: rgba(220,38,38,.45) !important; }
+</style>
+
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-sd-card"></i> Flash chip programmer</h1>
+      <p class="page-subtitle">Read a BIOS or firmware chip (SPI flash) with a cheap USB programmer, check the read is good, save a backup, edit it, compare it — and write it back with erase, write and verify. Everything happens in your browser; nothing is uploaded.</p>
+    </div>
+  </div>
+  @Html.AntiForgeryToken()
+
+  <div class="fl-wrap">
+    <div>
+      <div class="tq-card">
+        <h2><i class="fas fa-microchip"></i> Chip</h2>
+        <div class="fl-row">
+          <button type="button" class="btn btn-sm btn-primary" id="flDetect" disabled><i class="fas fa-magnifying-glass"></i> Detect the chip</button>
+          <span class="fl-lab" style="margin:0 0 0 .4rem;">Size</span>
+          <select class="form-select form-select-sm" id="flSize" style="width:auto;" title="Normally found from the chip"><option value="0">Automatic</option></select>
+          <button type="button" class="btn btn-sm btn-outline-warning" id="flUnprot" hidden><i class="fas fa-lock-open"></i> Remove write protection</button>
+        </div>
+        <dl class="fl-chip" id="flChip" hidden></dl>
+        <div class="fl-msg" id="flChipMsg">Connect a programmer, clip or solder it to the chip, then press Detect.</div>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-download"></i> Read</h2>
+        <div class="fl-row">
+          <button type="button" class="btn btn-sm btn-primary" id="flRead" disabled><i class="fas fa-download"></i> Read the chip</button>
+          <label class="fl-row" style="margin:0;font-size:.85rem;"><input type="checkbox" id="flTwice" checked /> read twice and compare</label>
+          <button type="button" class="btn btn-sm btn-outline-danger" id="flStop" hidden><i class="fas fa-stop"></i> Stop</button>
+        </div>
+        <div class="fl-bar" id="flBarBox" hidden><i id="flBar"></i></div>
+        <div class="fl-msg" id="flProg"></div>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-file-lines"></i> Dumps <label class="btn btn-sm btn-secondary" style="margin:0 0 0 auto;"><i class="fas fa-folder-open"></i> Open a file<input type="file" id="flFile" multiple hidden /></label></h2>
+        <p class="tq-note" style="margin-top:0;" data-guide>Reads from the chip and files you open. The one marked <b>main</b> is in the editor and is what gets written.</p>
+        <div class="fl-bufs" id="flBufs"><span class="text-muted" style="font-size:.85rem;">Nothing yet — read the chip or open a .bin file.</span></div>
+        <div id="flCmp" class="fl-msg"></div>
+      </div>
+
+      <div class="tq-card" id="flEdCard" hidden>
+        <h2><i class="fas fa-pen-to-square"></i> Hex editor <span id="flEdName" style="font-weight:400;font-size:.85rem;color:var(--text3);margin-left:.4rem;"></span></h2>
+        <div class="fl-row">
+          <input class="form-control form-control-sm" id="flGo" placeholder="Go to 0x…" style="width:8rem;" />
+          <input class="form-control form-control-sm" id="flFind" placeholder="Find hex (DE AD) or text" style="width:13rem;" />
+          <button type="button" class="btn btn-sm btn-secondary" id="flFindBtn"><i class="fas fa-magnifying-glass"></i> Next</button>
+          <select class="form-select form-select-sm" id="flDiffWith" style="width:auto;" title="Show the bytes that differ from another dump"><option value="">No compare</option></select>
+          <button type="button" class="btn btn-sm btn-secondary" id="flDiffNext" disabled>Next difference</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="flUndo" disabled><i class="fas fa-rotate-left"></i> Undo</button>
+        </div>
+        <div class="fl-msg" id="flEdMsg"></div>
+        <div class="fl-hex" id="flHex" tabindex="0"><div class="sp"><div class="rows"></div></div></div>
+        <details style="margin-top:.6rem;" id="flRegionBox">
+          <summary style="cursor:pointer;font-size:.88rem;">Copy or fill a region</summary>
+          <div class="fl-row" style="margin-top:.5rem;">
+            <span style="font-size:.82rem;">Copy</span><input class="form-control form-control-sm" id="flRgLen" placeholder="length 0x…" style="width:7rem;" />
+            <span style="font-size:.82rem;">bytes from</span><select class="form-select form-select-sm" id="flRgSrc" style="width:auto;"></select>
+            <span style="font-size:.82rem;">at</span><input class="form-control form-control-sm" id="flRgFrom" placeholder="0x…" style="width:7rem;" />
+            <span style="font-size:.82rem;">to</span><input class="form-control form-control-sm" id="flRgTo" placeholder="0x…" style="width:7rem;" />
+            <button type="button" class="btn btn-sm btn-secondary" id="flRgCopy">Copy</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="flRgFill" title="Fill that length at 'to' with FF (blank)">Fill with FF</button>
+          </div>
+        </details>
+        <p class="tq-note" data-guide>Click a byte and type hex to change it; arrow keys move. Changed bytes are orange; with a compare picked, differences are red.</p>
+      </div>
+
+      <div class="tq-card fl-danger">
+        <h2><i class="fas fa-upload"></i> Write to the chip</h2>
+        <p class="tq-note" style="margin-top:0;">Writes the <b>main</b> dump: only the parts that differ are erased and written, and every block is read back and checked. Keep a backup of the original first.</p>
+        <label class="fl-row" style="font-size:.88rem;margin:.3rem 0;"><input type="checkbox" id="flBackupOk" /> I've saved a backup of what's on the chip now</label>
+        <div class="fl-row">
+          <button type="button" class="btn btn-sm btn-danger" id="flWrite" disabled><i class="fas fa-upload"></i> Write main to the chip</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="flVerify" disabled><i class="fas fa-check-double"></i> Verify only</button>
+          <button type="button" class="btn btn-sm btn-outline-danger" id="flErase" disabled><i class="fas fa-eraser"></i> Erase whole chip</button>
+        </div>
+        <div class="fl-msg" id="flWriteMsg"></div>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-floppy-disk"></i> Keep a note of it</h2>
+        <div class="fl-row" id="flActs">
+          <input class="form-control form-control-sm" id="flName" placeholder="e.g. 'Laptop BIOS, before reflash'" style="flex:1;min-width:12rem;" maxlength="120" />
+          @if (signedIn) { <button type="button" class="btn btn-sm btn-success" id="flSave" disabled><i class="fas fa-floppy-disk"></i> Save to the repair</button> }
+        </div>
+        <div class="fl-msg" id="flSaved">Use Save to repair next to a dump to keep the dump itself.@if (!signedIn) { <text> To save to a repair log, <a href="/account/register?returnUrl=%2Ftools%2Fflash">register</a> or <a href="/account/login?returnUrl=%2Ftools%2Fflash">sign in</a>.</text> }</div>
+      </div>
+    </div>
+
+    <div class="fl-side">
+      <div class="tq-card">
+        <h2><i class="fas fa-plug"></i> Programmer <span id="flDot" data-app-dot style="margin-left:auto;" class="fl-flag">off</span></h2>
+        <label for="flKind">Connection</label>
+        <select class="form-select form-select-sm" id="flKind"></select>
+        <div class="tq-note" id="flKindHint" style="margin-top:.3rem;"></div>
+        <div id="flSerOpts" hidden>
+          <label for="flFreq">SPI speed</label>
+          <select class="form-select form-select-sm" id="flFreq"><option value="1000000">1 MHz (long wires, clips)</option><option value="4000000">4 MHz</option><option value="8000000" selected>8 MHz</option><option value="16000000">16 MHz</option><option value="32000000">32 MHz (short wires)</option></select>
+          <label for="flBaud">Serial speed</label>
+          <select class="form-select form-select-sm" id="flBaud"><option value="115200" selected>115200 (USB boards ignore it)</option><option value="921600">921600</option><option value="2000000">2000000</option><option value="4000000">4000000</option></select>
+        </div>
+        <div class="fl-row" style="margin-top:.7rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="flConnect"><i class="fas fa-link"></i> Connect</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="flDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
+        </div>
+        <div class="fl-msg" id="flStatus" data-app-status></div>
+      </div>
+      <div class="tq-card">
+        <h2><i class="fas fa-triangle-exclamation"></i> Before you clip on</h2>
+        <ul class="tq-steps">
+          <li><b>Check the chip's voltage.</b> Most are 3.3 V; chips marked …W / U / LQ / 1.8 V need a 1.8 V adapter — 3.3 V can kill them.</li>
+          <li><b>Power the board off</b> and unplug its battery. Some boards only read reliably with the chip lifted or the board's 3.3 V disconnected.</li>
+          <li><b>Pin 1</b> (the dot on the chip) goes to the red wire / pin 1 of the clip.</li>
+          <li><b>Read twice</b> and only trust the dump when both reads match.</li>
+        </ul>
+      </div>
+      <div class="tq-card" data-guide>
+        <h2><i class="fas fa-circle-info"></i> What works</h2>
+        <ul class="tq-steps">
+          <li><b>Raspberry Pi Pico</b> (or another board) with <a href="https://github.com/stacksmashing/pico-serprog" target="_blank" rel="noopener">pico-serprog</a> — any serprog programmer.</li>
+          <li><b>CH341A</b> black or green programmer (beta).</li>
+          <li><b>25-series SPI flash</b> — Winbond, Macronix, GigaDevice, Micron, ISSI, Adesto, EON, XMC and more, up to 128 MB.</li>
+          <li>Needs Chrome or Edge on a computer.</li>
+          <li>Console dumps (PS3, PS4, PS5, Xbox 360) can be read, checked, saved and written back, but not edited here. Nothing is ever decrypted.</li>
+        </ul>
+        
+      </div>
+    </div>
+  </div>
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <ul>
+      <li><a href="https://github.com/flashrom/flashrom" target="_blank" rel="noopener">flashrom</a> (GPL-2.0): its serprog protocol specification, its CH341A driver (how the programmer is driven) and its chip list (chip names and sizes).</li>
+      <li>Raspberry Pi Pico programmer firmware: <a href="https://github.com/stacksmashing/pico-serprog" target="_blank" rel="noopener">pico-serprog by stacksmashing</a>.</li>
+      <li>Talking to programmers: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial</a> and <a href="https://wicg.github.io/webusb/" target="_blank" rel="noopener">WebUSB</a> APIs.</li>
+    </ul>
+    <p>This tool is original code, built on what these people and projects worked out and published — thank you.</p>
+  </section>
+</div>
+
+@section Scripts {
+  <script src="~/js/bench.js?v=1"></script>
+  <script src="~/js/tool-nor.js?v=1"></script>
+  <script src="~/js/flash-chips.js?v=1"></script>
+  <script src="~/js/flash-prog.js?v=1"></script>
+  <script src="~/js/tool-flash.js?v=1" defer></script>
+}

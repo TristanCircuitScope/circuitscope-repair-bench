@@ -1,0 +1,423 @@
+@{
+    ViewData["Title"] = "Controller tester";
+    ViewData["MetaDescription"] = "Free online controller tester: Xbox, PlayStation and Switch controllers, steering wheels and pedals, flight sticks, arcade sticks, Guitar Hero guitars and drums, Buzz! buzzers, dance mats and Wii Remotes. Test stick drift, buttons, pedals and more.";
+    bool signedIn = true;
+    bool canSave = true;
+}
+<style>
+  .ct-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 1rem; align-items: start; }
+  @@media (max-width: 1050px) { .ct-wrap { grid-template-columns: 1fr; } }
+  .ct-card { border: 1px solid var(--border); border-radius: var(--cs-radius, 12px); background: var(--surface); padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  .ct-card h2 { font-size: 1rem; margin: 0 0 0.75rem; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .ct-sub { font-weight: 400; font-size: 0.8rem; color: var(--text3); }
+  .ct-start { text-align: center; padding: 2.2rem 1rem; }
+  .ct-start > i { font-size: 3rem; color: var(--text3); margin-bottom: 0.75rem; animation: ctPulse 2s ease-in-out infinite; }
+  @@keyframes ctPulse { 50% { opacity: 0.4; } }
+  @@media (prefers-reduced-motion: reduce) { .ct-start > i { animation: none; } }
+  .ct-kinds { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin: 0.9rem auto 0; max-width: 760px; }
+  .ct-kinds span { font-size: 0.75rem; padding: 0.15rem 0.6rem; border-radius: 20px; background: var(--bg4); color: var(--text2); }
+  .ct-pads { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+  .ct-sticks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  @@media (max-width: 520px) { .ct-sticks { grid-template-columns: 1fr; } }
+  .ct-stick { text-align: center; }
+  .ct-stick canvas, .ct-fly canvas { width: 100%; max-width: 220px; aspect-ratio: 1; display: block; margin: 0 auto 0.4rem; }
+  .ct-read { font-family: var(--mono, ui-monospace, monospace); font-size: 0.78rem; color: var(--text2); }
+  .ct-verdict { font-size: 0.8rem; margin-top: 0.3rem; min-height: 1.2em; }
+  .ok { color: #16a34a; } .warn { color: #d97706; } .bad { color: #dc2626; } .muted { color: var(--text3); }
+  .ct-btns { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 0.4rem; }
+  .ct-b { position: relative; border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.3rem; text-align: center; font-size: 0.78rem; font-weight: 600; background: var(--bg3, transparent); user-select: none; }
+  .ct-b small { display: block; font-weight: 400; font-size: 0.66rem; color: var(--text3); }
+  .ct-b.done, .ct-hc.done, .ct-bzb.done { border-color: #16a34a; }
+  .ct-b.done::after, .ct-hc.done::after, .ct-bzb.done::after { content: "\2713"; position: absolute; top: 2px; right: 5px; font-size: 0.65rem; color: #16a34a; }
+  .ct-b.down, .ct-hc.down, .ct-pill.down { background: var(--cs-primary, #4361ee); color: #fff; border-color: var(--cs-primary, #4361ee); }
+  .ct-b.down small { color: rgba(255,255,255,.8); }
+  .ct-b.stuck { border-color: #dc2626; background: rgba(220,38,38,.12); }
+  .ct-trig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.9rem; }
+  .ct-bar { height: 16px; border-radius: 8px; background: var(--bg4); overflow: hidden; position: relative; flex: 1; }
+  .ct-bar > i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--cs-primary, #4361ee); }
+  .ct-bar > b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #16a34a; left: 0; }
+  .ct-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .ct-sum li { padding: 0.35rem 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; display: flex; gap: 0.5rem; }
+  .ct-sum li:last-child { border-bottom: 0; }
+  .ct-sum i { width: 1.1rem; text-align: center; margin-top: 0.2rem; }
+  .ct-links a { display: block; padding: 0.35rem 0; font-size: 0.86rem; border-bottom: 1px solid var(--border); }
+  .ct-links a:last-child { border-bottom: 0; }
+  .ct-links .ct-sub { display: block; font-size: 0.74rem; }
+  .ct-help { font-size: 0.8rem; color: var(--text3); }
+  .ct-raw { font-family: var(--mono, ui-monospace, monospace); font-size: 0.75rem; color: var(--text2); word-break: break-all; }
+  .ct-lbl { display: block; font-size: 0.8rem; margin-bottom: 0.25rem; }
+  .ct-cons { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.55rem 0 0.6rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+  .ct-cons[hidden] { display: none; }
+  .ct-con { border: 1px solid var(--border); border-radius: var(--cs-radius-sm, 8px); background: transparent; color: inherit; padding: 0.3rem 0.8rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s; }
+  .ct-con:hover { border-color: var(--cs-primary, #4361ee); }
+  .ct-con[aria-pressed="true"] { background: var(--cs-primary, #4361ee); border-color: var(--cs-primary, #4361ee); color: #fff; }
+  .ct-picklist { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ct-pk { display: inline-flex; align-items: center; gap: 0.4rem; text-align: left; border: 1px solid var(--border); border-radius: var(--cs-radius-sm, 8px); background: var(--surface); color: inherit; padding: 0.3rem 0.6rem; font-size: 0.8rem; line-height: 1.2; cursor: pointer; transition: border-color .15s, background .15s; }
+  .ct-pk:hover { border-color: var(--cs-primary, #4361ee); }
+  .ct-pk[aria-pressed="true"] { border-color: var(--cs-primary, #4361ee); background: color-mix(in srgb, var(--cs-primary, #4361ee) 14%, transparent); font-weight: 600; }
+  .ct-pk i { width: 1.1rem; text-align: center; color: var(--text3); }
+  .ct-pk[aria-pressed="true"] i { color: var(--cs-primary, #4361ee); }
+  .ct-pk small { display: inline; font-size: 0.7rem; color: var(--text3); font-weight: 400; }
+  .ct-waitrow { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; }
+  .ct-waittext { max-width: 620px; }
+  .ct-art.ct-art-big { flex: none; width: 100%; max-width: 420px; }
+  .ct-art { flex: 0 0 240px; max-width: 240px; }
+  .ct-rumble-custom { border-top: 1px dashed var(--border); margin-top: 0.7rem; padding-top: 0.6rem; display: grid; gap: 0.5rem; }
+  .ct-rumble-custom input[type=range] { width: 110px; }
+  .ct-connstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .ct-connstats > div { border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 0.7rem; }
+  .ct-connstats b { display: block; font-size: 1.25rem; }
+  .ct-connstats span { font-size: 0.75rem; color: var(--text3); }
+  .ct-log { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; font-size: 0.82rem; border: 1px solid var(--border); border-radius: 10px; }
+  .ct-log:empty::before { content: 'Press any button…'; display: block; padding: 0.5rem 0.7rem; color: var(--text3); }
+  .ct-log li { padding: 0.25rem 0.7rem; border-bottom: 1px dashed var(--border); }
+  .ct-log li:first-child { background: color-mix(in srgb, var(--cs-primary, #4361ee) 10%, transparent); }
+  .ct-log code { color: var(--text3); margin-right: 0.4rem; }
+  @@media (max-width: 520px) { .ct-connstats { grid-template-columns: 1fr; } }
+  .ct-art .hl > text { fill: var(--text2, var(--text3)); stroke: none; font-weight: 700; font-family: system-ui, sans-serif; pointer-events: none; }
+  .ct-art .hl > .a-gl { fill: none; stroke: var(--text2, var(--text3)); stroke-width: 1.3; }
+  .ct-art .hl.on > text { fill: #fff; }
+  .ct-art .hl.on > .a-gl { stroke: #fff; fill: none; }
+  .ct-live { max-width: 360px; margin: 0.2rem auto 0.9rem; }
+  .ct-live[hidden] { display: none; }
+  .ct-live .hl > * { animation: none !important; }
+  .ct-art .a-x > * { fill: var(--bg4, var(--surface)); stroke: var(--text3); stroke-width: 1.5; stroke-dasharray: 3 2; opacity: .75; }
+  .ct-art .a-x > [fill="none"] { fill: none; }
+  .ct-art .a-light { fill: none; stroke: var(--cs-primary, #4361ee); stroke-width: 3; stroke-linecap: round; opacity: .55; }
+  .ct-art rect.a-light { fill: var(--cs-primary, #4361ee); stroke: none; }
+  .ct-art .hl > .a-dot { fill: var(--text3); stroke: none; }
+  .ct-art .hl > .t-f { fill: var(--cs-primary, #4361ee); stroke: none; opacity: .85; }
+  .ct-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ct-art .a-body > * { fill: var(--bg3, var(--surface)); stroke: var(--text3); stroke-width: 2.5; stroke-linejoin: round; }
+  .ct-art .a-body > .a-ring { fill: none; }
+  .ct-art .a-body > .a-top { fill: var(--bg4, var(--surface)); }
+  .ct-art .a-parts > .a-well { fill: var(--bg4, var(--surface)); stroke: var(--border); stroke-width: 1.5; }
+  .ct-art .hl > * { fill: var(--bg4, var(--surface)); stroke: var(--text3); stroke-width: 2; }
+  .ct-art .hl .f-g { fill: #16a34a55; } .ct-art .hl .f-r { fill: #dc262655; } .ct-art .hl .f-y { fill: #eab30855; } .ct-art .hl .f-b { fill: #2563eb55; } .ct-art .hl .f-o { fill: #ea580c55; }
+.ct-art .hl.on > :not(.t-f):not(text):not(.a-gl), .ct-art .hl.on > .a-dot { fill: var(--cs-primary, #4361ee); stroke: var(--cs-primary, #4361ee); }
+  .ct-art .hl.on[data-t] > :not(.t-f):not(text) { fill: var(--bg4, var(--surface)); }
+  .ct-art .hl.on > .a-dot { fill: var(--surface, #fff); stroke: none; }
+  .ct-art .hl > :not(.t-f):not(clipPath):not(text):not(.a-gl):not(title) { animation: ctArtGlow 4.5s ease-in-out infinite; animation-delay: inherit; }
+  @@keyframes ctArtGlow { 0%, 10%, 100% { } 4% { fill: var(--cs-primary, #4361ee); stroke: var(--cs-primary, #4361ee); } }
+  @@media (max-width: 640px) { .ct-art.ct-art-big { max-width: 300px; } .ct-live { width: auto; max-width: 340px; } }
+  @@media (prefers-reduced-motion: reduce) { .ct-art .hl > * { animation: none; } }
+  .ct-wait { font-size: 0.9rem; color: var(--cs-primary, #4361ee); font-weight: 600; }
+  .ct-wii[hidden] { display: none; }
+  .ct-wii { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--border); font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; }
+  #ctPickInfo .ct-lbl { margin-top: 0.7rem; font-weight: 600; }
+  #ctPickInfo .ct-lbl:first-of-type { margin-top: 0; }
+  .cal-v { list-style: none; margin: 0 0 0.6rem; padding: 0; font-size: 0.84rem; }
+  .cal-v li { padding: 0.2rem 0; }
+  .cal-warn { border: 1px solid #f59e0b; background: rgba(245,158,11,.08); border-radius: 10px; padding: 0.6rem 0.8rem; margin: 0 0 0.6rem; font-size: 0.84rem; }
+  .cal-warn ul { margin: 0.35rem 0 0.4rem; padding-left: 1.1rem; }
+  .cal-info { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.82rem; margin-bottom: 0.5rem; }
+  .cal-note { font-size: 0.84rem; margin: 0 0 0.5rem; }
+  .cal-steps { margin: 0 0 0.5rem; padding-left: 1.2rem; font-size: 0.84rem; }
+  .cal-steps li { padding: 0.3rem 0; border-bottom: 1px dashed var(--border); }
+  .cal-steps li.done::marker { color: #16a34a; }
+  .cal-wiz { border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.8rem; margin-top: 0.5rem; font-size: 0.85rem; }
+  .cal-sticks { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin: 0.4rem 0; }
+  .cal-sticks canvas { width: 140px; height: 140px; }
+  .cal-pick { margin-top: 0.5rem; font-size: 0.84rem; display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-start; }
+  .ct-axrow { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 8.5rem; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem; font-size: 0.8rem; }
+  @@media (max-width: 520px) { .ct-axrow { grid-template-columns: 6rem minmax(0, 1fr); } .ct-axrow .ct-read { grid-column: 1 / -1; } }
+  .ct-axn { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ct-axbar { height: 14px; border-radius: 7px; background: var(--bg4); position: relative; overflow: hidden; }
+  .ct-axbar > i { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--cs-primary, #4361ee) 35%, transparent); }
+  .ct-axbar > b { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--cs-primary, #4361ee); }
+  .ct-guide-now { font-size: 1.1rem; font-weight: 700; margin: 0.2rem 0 0.6rem; }
+  .ct-step-n { font-size: 0.75rem; font-weight: 600; color: var(--text3); margin-right: 0.3rem; }
+  .ct-steps { list-style: none; margin: 0.6rem 0 0; padding: 0; columns: 2 220px; column-gap: 1.2rem; }
+  .ct-steps li { font-size: 0.8rem; padding: 0.15rem 0; break-inside: avoid; }
+  .ct-steps li.now { font-weight: 700; color: var(--cs-primary, #4361ee); }
+  .ct-steps .ct-sub { margin-left: 0.25rem; }
+  .ct-wheel { text-align: center; }
+  .ct-wheel svg { width: 200px; height: 200px; transition: transform .03s linear; }
+  .ct-wrim { stroke: var(--text2); } .ct-wspoke { fill: var(--text3); }
+  .ct-pedals { margin-top: 0.8rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .ct-pedals .ct-axrow { grid-template-columns: 7rem minmax(0, 1fr) 3rem; }
+  .ct-fly { display: flex; gap: 1.5rem; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center; }
+  .ct-fly canvas { width: 200px; }
+  .ct-hat { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; justify-content: center; }
+  .ct-hat-big { grid-template-columns: repeat(3, 64px); }
+  .ct-hc { position: relative; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .ct-hat-big .ct-hc { font-size: 1.6rem; }
+  .ct-hc.mid { border-style: dashed; color: var(--text3); }
+  .ct-frets { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+  .ct-fret { min-width: 86px; padding: 0.6rem 0.5rem; border-radius: 10px; text-align: center; font-weight: 700; font-size: 0.85rem; border: 2px solid var(--c); color: var(--c); opacity: 0.55; }
+  .ct-fret.mapped { opacity: 1; }
+  .ct-fret small { display: block; font-weight: 400; font-size: 0.68rem; color: var(--text3); }
+  .ct-fret.down { background: var(--c); color: #fff; }
+  .ct-fret.down small { color: rgba(255,255,255,.85); }
+  .ct-drums .ct-fret { border-radius: 50%; min-width: 92px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ct-pill { padding: 0.3rem 0.8rem; border-radius: 20px; border: 1px solid var(--border); font-size: 0.82rem; }
+  .ct-buzz { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
+  .ct-bz { border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem; display: grid; gap: 0.35rem; text-align: center; }
+  .ct-bzb { position: relative; border: 2px solid var(--c); border-radius: 8px; padding: 0.3rem; font-size: 0.75rem; font-weight: 600; color: var(--c); }
+  .ct-bzb.big { border-radius: 50%; aspect-ratio: 1; width: 74px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .ct-bzb.down { background: var(--c); color: #fff; }
+  .ct-hidgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  @@media (max-width: 700px) { .ct-hidgrid { grid-template-columns: 1fr; } }
+  .ct-hidgrid canvas { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 10px; }
+  .ct-credits li { font-size: 0.8rem; margin-bottom: 0.25rem; }
+</style>
+
+<div class="page-container" style="width:100%;">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-gamepad"></i> Controller tester</h1>
+      <p class="page-subtitle">Gamepads, wheels, flight sticks, arcade sticks, guitars, drums, Buzz!, dance mats and Wii Remotes — buttons, sticks, pedals, drift and more. Everything runs in your browser.</p>
+    </div>
+  </div>
+
+  <div id="ctStart">
+    <div class="ct-card">
+      <h2><i class="fas fa-hand-pointer"></i> 1. Which controller is it? <span class="ct-sub">optional — most are recognised as soon as you press a button</span></h2>
+      <div class="ct-row" style="margin-bottom:0.6rem;">
+        <nav class="cs-acct-tabs" id="ctGroups" aria-label="Controller makers" style="margin:0;"></nav>
+        <input type="search" id="ctPickSearch" class="form-control form-control-sm" placeholder="Search all controllers…" aria-label="Search controllers" style="max-width:240px;margin-left:auto;" />
+      </div>
+      <div class="ct-cons" id="ctCons" aria-label="Console" hidden></div>
+      <div class="ct-picklist" id="ctPickList"></div>
+    </div>
+
+    <div class="ct-wrap">
+      <div>
+        <div class="ct-card ct-connect">
+          <h2><i class="fas fa-plug"></i> <span id="ctStep2">2. Connect it, then press any button on it</span></h2>
+          <div class="ct-waitrow">
+            <div class="ct-waittext">
+              <p class="ct-wait" style="margin:0 0 0.35rem;"><i class="fas fa-circle-notch fa-spin"></i> Waiting for a controller…</p>
+              <p class="ct-help" id="ctConnectTips" style="margin:0;">Plug it in with a USB cable (or its USB dongle) or pair it over Bluetooth. Browsers only let a page see a controller after a button is pressed. Works in Chrome, Edge, Firefox and Safari; rumble and the extra tests work best in Chrome or Edge on a computer.</p>
+            </div>
+            <div class="ct-art ct-art-big" id="ctArt" aria-hidden="true"></div>
+          </div>
+          <p id="ctNoApi" class="bad" style="display:none;margin:0.75rem 0 0;">This browser can't read controllers. Try Chrome, Edge, Firefox or Safari.</p>
+          <div class="ct-wii" id="ctWiiBox" hidden>
+            <b>Once it's paired:</b>
+            <button type="button" class="btn btn-secondary btn-sm" id="ctWiiConnect"><i class="fas fa-link"></i> Connect a Wii Remote</button>
+            <span class="ct-help" id="ctWiiNote">Chrome or Edge on a computer.</span>
+          </div>
+        </div>
+        <div id="calSlotStart"></div>
+      </div>
+      <aside>
+        <div class="ct-card" id="ctPickInfo" aria-live="polite">
+          <h2><i class="fas fa-circle-info"></i> About your controller</h2>
+          <p class="ct-help" style="margin:0;">Pick your controller above to see how to connect it, what we'll test, whether it can be calibrated, and its repair guides and board.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="ctMain" class="ct-wrap" hidden>
+    <div>
+      <div class="ct-card">
+        <h2><i class="fas fa-plug"></i> <span id="ctName">Controller</span> <span class="ct-sub" id="ctConn"></span></h2>
+        <div class="ct-art ct-live" id="ctLive" aria-hidden="true" hidden></div>
+        <div class="ct-pads" id="ctPads"></div>
+        <div class="ct-row" id="ctTypeRow" style="margin-bottom:0.5rem;">
+          <label for="ctType" class="ct-help" style="margin:0;">What is it?</label>
+          <select id="ctType" class="form-select form-select-sm" style="width:auto;"></select>
+          <span class="ct-help">Change this if we guessed wrong.</span>
+          <label for="ctPickMain" class="ct-help" style="margin:0 0 0 0.6rem;">Model</label>
+          <select id="ctPickMain" class="form-select form-select-sm" style="width:auto;max-width:100%;"></select>
+        </div>
+        <div class="ct-raw" id="ctRawId"></div>
+        <p class="ct-help" id="ctPickNote" style="display:none;margin:0.4rem 0 0;"></p>
+        <p class="warn" id="ctNonStd" style="display:none;font-size:0.82rem;margin:0.5rem 0 0;"><i class="fas fa-triangle-exclamation"></i> This browser doesn't recognise the controller's layout, so button names are numbers and sticks may be swapped. Try it in Chrome or over USB — or pick "Any device" above.</p>
+      </div>
+
+      <div id="ctPadCards">
+        <div class="ct-card">
+          <h2><i class="fas fa-circle-dot"></i> Sticks <span class="ct-sub">move them around; the dots show where the controller thinks they are</span></h2>
+          <div class="ct-sticks">
+            <div class="ct-stick"><canvas id="ctStickL" width="440" height="440" aria-label="Left stick position"></canvas><b>Left stick</b><div class="ct-read" id="ctReadL">x 0.000 · y 0.000</div><div class="ct-verdict" id="ctVerL"></div></div>
+            <div class="ct-stick"><canvas id="ctStickR" width="440" height="440" aria-label="Right stick position"></canvas><b>Right stick</b><div class="ct-read" id="ctReadR">x 0.000 · y 0.000</div><div class="ct-verdict" id="ctVerR"></div></div>
+          </div>
+          <div class="ct-row" style="margin-top:0.9rem;">
+            <button type="button" class="btn btn-primary btn-sm" id="ctDrift"><i class="fas fa-hand"></i> Drift test</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ctCirc"><i class="fas fa-circle-notch"></i> Circularity test</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ctClear"><i class="fas fa-eraser"></i> Clear trails</button>
+            <span class="ct-help" id="ctTestMsg" aria-live="polite"></span>
+          </div>
+          <p class="ct-help" style="margin:0.6rem 0 0;"><b>Drift test:</b> let go of both sticks for 3 seconds — a healthy stick rests near the centre. <b>Circularity test:</b> roll each stick slowly round its outer edge a few times — worn or dirty sticks don't reach the edge evenly.</p>
+        </div>
+        <div class="ct-card">
+          <h2><i class="fas fa-circle"></i> Buttons <span class="ct-sub" id="ctBtnCount"></span></h2>
+          <div class="ct-btns" id="ctBtns"></div>
+          <div class="ct-trig">
+            <div><div class="ct-row" style="justify-content:space-between;font-size:0.82rem;"><b id="ctTLName">Left trigger</b><span class="ct-read" id="ctTL">0%</span></div><div class="ct-bar"><i id="ctTLBar"></i><b id="ctTLMax"></b></div></div>
+            <div><div class="ct-row" style="justify-content:space-between;font-size:0.82rem;"><b id="ctTRName">Right trigger</b><span class="ct-read" id="ctTR">0%</span></div><div class="ct-bar"><i id="ctTRBar"></i><b id="ctTRMax"></b></div></div>
+          </div>
+          <p class="ct-help" style="margin:0.6rem 0 0;">Press every button once — each gets a tick. Squeeze each trigger all the way: the green line marks the furthest it reached (it should get to 100%).</p>
+        </div>
+      </div>
+
+      <div id="ctOther" hidden>
+        <div class="ct-card">
+          <h2 id="ctOtherTitle">Device</h2>
+          <div id="ctVisual"></div>
+        </div>
+        <div class="ct-card" id="ctGuideCard" hidden>
+          <h2><i class="fas fa-list-check"></i> Guided check <span class="ct-sub">we ask for each control in turn and work out which is which</span></h2>
+          <div class="ct-guide-now" id="ctGuideNow" aria-live="polite"></div>
+          <div class="ct-bar" id="ctGuideBar" style="display:none;max-width:420px;"><i id="ctGuideFill"></i></div>
+          <div class="ct-row" style="margin-top:0.6rem;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="ctGuideSkip">Skip</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" id="ctGuideNo">It doesn't work</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="ctGuideRestart"><i class="fas fa-rotate-left"></i> Start again</button>
+          </div>
+          <ul class="ct-steps" id="ctGuideList"></ul>
+        </div>
+        <div class="ct-card" id="ctRawCard">
+          <h2><i class="fas fa-sliders"></i> All buttons and axes <span class="ct-sub">live values; the shaded part of each bar is the range it has reached</span></h2>
+          <div id="ctRawAxes" style="margin-bottom:0.8rem;"></div>
+          <div class="ct-btns" id="ctRawBtns"></div>
+          <div class="ct-row" style="margin-top:0.9rem;">
+            <button type="button" class="btn btn-primary btn-sm" id="ctNoise"><i class="fas fa-hand"></i> Hold-still test</button>
+            <span class="ct-help" id="ctNoiseMsg" aria-live="polite"></span>
+          </div>
+          <p class="ct-help" style="margin:0.6rem 0 0;"><b>Hold-still test:</b> hands and feet off for 3 seconds — pedals, wheels and sticks with worn sensors wander or flicker. <b>Jumps</b> count sudden leaps while you move something slowly, another sign of a worn sensor.</p>
+        </div>
+      </div>
+
+      <div class="ct-card" id="ctWiiCard" hidden>
+        <h2><i class="fas fa-wand-magic"></i> Wii Remote</h2>
+        <div id="ctWiiPanel">
+          <div class="ct-btns" id="ctWiiBtns"></div>
+          <div class="ct-hidgrid" style="margin-top:0.9rem;">
+            <div><b class="ct-lbl">Motion</b><div class="ct-read" id="ctWiiAcc">—</div><div class="ct-help">Tilt and shake the remote: all three numbers should change.</div>
+                 <b class="ct-lbl" style="margin-top:0.7rem;">Nunchuk</b><div class="ct-read" id="ctWiiNun">Plug one in to test it.</div></div>
+            <div><b class="ct-lbl">Battery</b><div class="ct-read" id="ctWiiBatt">—</div>
+                 <b class="ct-lbl" style="margin-top:0.7rem;">Rumble</b><div class="ct-row"><button type="button" class="btn btn-sm btn-secondary" data-wrum="1">Rumble</button><label class="ct-help"><input type="radio" name="ctWiiRum" value="yes"> Felt it</label><label class="ct-help"><input type="radio" name="ctWiiRum" value="no"> Nothing</label></div>
+                 <b class="ct-lbl" style="margin-top:0.7rem;">Lights</b><div class="ct-row"><button type="button" class="btn btn-sm btn-secondary" data-wled="1">1</button><button type="button" class="btn btn-sm btn-secondary" data-wled="2">2</button><button type="button" class="btn btn-sm btn-secondary" data-wled="3">3</button><button type="button" class="btn btn-sm btn-secondary" data-wled="4">4</button><button type="button" class="btn btn-sm btn-secondary" data-wled="0">All</button>
+                 <label class="ct-help"><input type="radio" name="ctWiiLed" value="yes"> All light</label><label class="ct-help"><input type="radio" name="ctWiiLed" value="no"> One doesn't</label></div></div>
+          </div>
+          <p class="ct-help" style="margin:0.6rem 0 0;">The pointer (IR camera) can't be tested from a browser.</p>
+        </div>
+      </div>
+
+      <div id="calSlotMain"></div>
+
+      <div class="ct-card" id="ctRumbleCard">
+        <h2><i class="fas fa-wave-square"></i> Rumble</h2>
+        <div class="ct-row" id="ctRumbleBtns">
+          <button type="button" class="btn btn-secondary btn-sm" data-rumble="weak">Light</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-rumble="strong">Strong</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-rumble="both">Both motors</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-rumble="trigger" id="ctTrigRumble" hidden>Trigger motors</button>
+        </div>
+        <div class="ct-rumble-custom" id="ctRumbleCustom">
+          <div class="ct-row">
+            <b class="ct-help" style="margin:0;">Patterns</b>
+            <button type="button" class="btn btn-secondary btn-sm" data-rp="pulse">Pulse ×3</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rp="alt">Left ↔ right</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rp="ramp">Build up</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rp="heart">Heartbeat</button>
+          </div>
+          <div class="ct-row">
+            <b class="ct-help" style="margin:0;">Your own</b>
+            <label class="ct-help" for="ctRStrong" style="margin:0;">Strong (left) motor</label><input type="range" id="ctRStrong" min="0" max="100" value="100" /><span class="ct-read" id="ctRStrongV">100%</span>
+            <label class="ct-help" for="ctRWeak" style="margin:0;">Light (right) motor</label><input type="range" id="ctRWeak" min="0" max="100" value="50" /><span class="ct-read" id="ctRWeakV">50%</span>
+            <select id="ctRDur" class="form-select form-select-sm" style="width:auto;" aria-label="How long"><option value="250">¼ second</option><option value="500">½ second</option><option value="1000" selected>1 second</option><option value="2000">2 seconds</option><option value="5000">5 seconds</option></select>
+            <button type="button" class="btn btn-primary btn-sm" data-rp="play"><i class="fas fa-play"></i> Play</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-rp="stop"><i class="fas fa-stop"></i> Stop</button>
+          </div>
+          <p class="ct-help" style="margin:0;">Both motors should feel smooth, start and stop cleanly, and get stronger as you raise the slider. A rattle or grinding usually means a loose or worn motor weight.</p>
+        </div>
+        <div class="ct-row">
+          <span class="ct-help">Did it rumble?</span>
+          <label class="ct-help"><input type="radio" name="ctFelt" value="yes" /> Yes</label>
+          <label class="ct-help"><input type="radio" name="ctFelt" value="no" /> No</label>
+        </div>
+        <p class="ct-help" id="ctNoRumble" style="display:none;margin:0.5rem 0 0;">This browser can't make this controller rumble — try Chrome or Edge with a USB cable. (Wheels' force feedback can't be tested from a browser.)</p>
+      </div>
+
+      <div class="ct-card" id="ctConnCard">
+        <h2><i class="fas fa-signal"></i> Connection <span class="ct-sub">does it keep up, or drop out? (handy for Bluetooth)</span></h2>
+        <div class="ct-connstats" id="ctConnStats"><span class="ct-help">Move a stick round in circles for a few seconds…</span></div>
+        <div class="ct-row" style="margin-top:0.6rem;"><button type="button" class="btn btn-secondary btn-sm" id="ctConnReset"><i class="fas fa-rotate"></i> Measure again</button>
+          <span class="ct-help">We count how often the controller sends an update while you move it. Rates over 250 a second show as "250+" (that's as often as the browser checks).</span></div>
+      </div>
+      <div class="ct-card" id="ctLogCard">
+        <h2><i class="fas fa-list"></i> Input log <span class="ct-sub">every press and release, newest first</span></h2>
+        <ol class="ct-log" id="ctLog" reversed></ol>
+        <div class="ct-row" style="margin-top:0.5rem;"><button type="button" class="btn btn-secondary btn-sm" id="ctLogClear"><i class="fas fa-eraser"></i> Clear</button>
+          <span class="ct-help">Handy for a button that double-presses, sticks on, or only works some of the time.</span></div>
+      </div>
+      <div class="ct-card" id="ctHidCard" hidden>
+        <h2><i class="fas fa-microchip"></i> <span id="ctHidTitle">Extra tests</span> <span class="ct-sub">Chrome / Edge</span></h2>
+        <p class="ct-help" id="ctHidIntro" style="margin:0 0 0.5rem;"></p>
+        <button type="button" class="btn btn-primary btn-sm" id="ctHidConnect"><i class="fas fa-link"></i> Connect</button>
+        <div class="ct-help" id="ctHidMsg" style="margin-top:0.35rem;"></div>
+        <div id="ctHidPanel" hidden style="margin-top:0.6rem;"></div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="ct-card">
+        <h2><i class="fas fa-clipboard-check"></i> Results</h2>
+        <ul class="ct-sum" id="ctSum" style="list-style:none;margin:0;padding:0;"></ul>
+        <div style="margin-top:0.9rem;">
+          @if (canSave)
+          {
+            @Html.AntiForgeryToken()
+            <label class="form-label" for="ctDev" style="font-size:0.8rem;margin-bottom:0.2rem;">Device (for the repair)</label>
+            <input id="ctDev" class="form-control form-control-sm" maxlength="150" placeholder="e.g. DualSense CFI-ZCT1, white" />
+            <label class="form-label" for="ctSerial" style="font-size:0.8rem;margin:0.5rem 0 0.2rem;">Serial / ID <span class="ct-sub">filled in when the controller tells us</span></label>
+            <input id="ctSerial" class="form-control form-control-sm" maxlength="80" placeholder="Optional" />
+            <label class="form-label" for="ctNotes" style="font-size:0.8rem;margin:0.5rem 0 0.2rem;">Notes</label>
+            <textarea id="ctNotes" class="form-control form-control-sm" rows="2" maxlength="2000" placeholder="Before / after a repair…"></textarea>
+            <div class="ct-row" style="margin-top:0.6rem;">
+              <label class="ct-help" style="margin:0;"><input type="checkbox" id="ctAuto" checked /> Save to the repair automatically</label>
+              <button type="button" class="btn btn-primary btn-sm" id="ctSave"><i class="fas fa-floppy-disk"></i> Save now</button>
+            </div>
+            <div class="ct-help" id="ctSaved" aria-live="polite" style="margin-top:0.4rem;"></div>
+          }
+          else if (signedIn)
+          {
+            <p class="ct-help" style="margin:0;">Saving results to a repair log isn't open to your account yet.</p>
+          }
+          else
+          {
+            <p class="ct-help" style="margin:0;"><a href="/account/login?returnUrl=%2Ftools%2Fcontroller">Sign in</a> or <a href="/account/register">create a free account</a> to save results to your repair log — handy to compare before and after a repair.</p>
+          }
+        </div>
+      </div>
+      <div class="ct-card" id="ctLinksCard" hidden>
+        <h2><i class="fas fa-screwdriver-wrench"></i> <span id="ctLinksTitle">Repair info</span></h2>
+        <div class="ct-links" id="ctLinks"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ct-card" id="calCard" hidden>
+    <h2><i class="fas fa-sliders"></i> Calibrate </h2>
+    <div id="calVerdict"></div>
+    <div id="calBody"></div>
+  </div>
+
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <p>This tester is original code, built on these published specifications and open-source projects — thank you to their authors:</p>
+    <ul>
+      <li><a href="https://w3c.github.io/gamepad/" target="_blank" rel="noopener">W3C Gamepad API</a> — the standard controller layout every browser uses.</li>
+      <li><a href="https://github.com/torvalds/linux/blob/master/drivers/hid/hid-playstation.c" target="_blank" rel="noopener">Linux kernel <code>hid-playstation</code> driver</a> (GPL-2.0) — DualSense and DualShock 4 report layouts: touchpad, motion sensors, battery and lights.</li>
+      <li><a href="https://gist.github.com/Nielk1/6d54cc2c00d2201ccb8c2720ad7538db" target="_blank" rel="noopener">DualSense trigger effect generator by John “Nielk1” Klein</a> (MIT) — the adaptive trigger effects.</li>
+      <li><a href="https://github.com/torvalds/linux/blob/master/drivers/hid/hid-sony.c" target="_blank" rel="noopener">Linux kernel <code>hid-sony</code> driver</a> (GPL-2.0), Buzz! support by Colin Leitner — buzzer lights and button order.</li>
+      <li><a href="https://wiibrew.org/wiki/Wiimote" target="_blank" rel="noopener">WiiBrew: Wii Remote</a> and <a href="https://wiibrew.org/wiki/Wiimote/Extension_Controllers/Nunchuck" target="_blank" rel="noopener">Nunchuk</a> — the Wii Remote's reports, lights, rumble and battery.</li>
+      <li><a href="https://github.com/dualshock-tools/dualshock-tools.github.io" target="_blank" rel="noopener">DualShock Calibration GUI by “the_al” and contributors</a> (MIT) — the DualShock 4, DualSense, DualSense Edge and PS VR2 Sense calibration, save and restart commands, and its checks for genuine controllers.</li>
+      <li><a href="https://github.com/dekuNukem/Nintendo_Switch_Reverse_Engineering" target="_blank" rel="noopener">Nintendo Switch reverse-engineering notes by dekuNukem and contributors</a> — the Switch controller commands, memory map and stick calibration format used to calibrate Pro Controllers and Joy-Con.</li>
+      <li><a href="https://github.com/torvalds/linux/blob/master/drivers/hid/hid-nintendo.c" target="_blank" rel="noopener">Linux kernel <code>hid-nintendo</code> driver</a> (GPL-2.0) — how a Switch controller's user calibration takes priority over its factory calibration.</li>
+      <li><a href="http://www.linux-usb.org/usb.ids" target="_blank" rel="noopener">The USB ID list</a> — vendor and product numbers used to recognise devices.</li>
+    </ul>
+  </section>
+</div>
+
+@section Scripts {
+<script>window.CT_CFG = { signedIn: @(canSave ? "true" : "false"), member: @(signedIn ? "true" : "false"), canLog: @(canSave ? "true" : "false") };</script>
+<script src="~/js/controller-tester.js?v=13"></script>
+<script src="~/js/controller-calibrate.js?v=3"></script>
+}

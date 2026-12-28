@@ -1,0 +1,121 @@
+@{
+    ViewData["Title"] = "Xbox 360 POST code reader";
+    var boards = ViewBag.Boards as List<RepairBench.BoardPick> ?? new();
+    int? sel = ViewBag.Selected as int?;
+}
+@await Html.PartialAsync("~/Views/Tools/_UartStyles.cshtml")
+<style>
+  .ua-now.big { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; text-align: center; }
+  .ua-now.big b { display: block; font-family: var(--mono, ui-monospace, monospace); font-size: 2.2rem; line-height: 1.2; }
+  .ua-now.big small { display: block; font-size: 0.85rem; color: var(--text2); }
+  .ua-now.big.err { border-color: #dc2626; background: rgba(220,38,38,.08); }
+  .ua-now.big.err b { color: #dc2626; }
+  .ua-tl { font-size: 0.8rem; padding: 0.15rem 0; border-bottom: 1px dashed var(--border); }
+  .ua-tl.err { color: #dc2626; }
+  .ua-pins td, .ua-pins th { font-size: 0.78rem; padding: 0.15rem 0.35rem; border-bottom: 1px solid var(--border); }
+</style>
+
+<div class="page-container" style="width:100%;">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fab fa-xbox"></i> Xbox 360 POST code reader</h1>
+      <p class="page-subtitle">The Xbox 360 shows each start-up step as a POST code on eight test points. Watch them with a Raspberry Pi Pico or an Arduino and see exactly where a red-ring console stops.</p>
+    </div>
+  </div>
+  @Html.AntiForgeryToken()
+  @await Html.PartialAsync("~/Views/Tools/_UartNoSerial.cshtml")
+
+  <div class="ua-wrap" data-tool-area>
+    <div class="ua-main">
+      <section class="ua-wiring" id="uaWiring" data-guide-panel aria-label="Wiring">
+        <h3><i class="fas fa-plug-circle-bolt"></i> Wiring <span class="ua-help">Pico or Arduino, level shifter and test points</span></h3>
+        <div class="ua-wgrid">
+          <div><img class="ua-wire" src="/images/uart/x360-post-wiring.svg?v=1" alt="Wiring diagram: Pico GP2 to GP9 go through a level shifter to POST_OUT0 to POST_OUT7 (FT6U8, FT6U2, FT6U3, FT6U4, FT6U5, FT6U6, FT6U7, FT6U1), plus GND" width="760" height="660" loading="lazy" /></div>
+          <div>
+            <ol class="ua-steps">
+              <li><b>Raspberry Pi Pico</b> with MicroPython and <a href="/tools/x360_post_pico.py" download>our POST reader script</a> saved as <code>main.py</code> — or an Arduino Uno with <a href="https://github.com/DrSchottky/POSTduino" target="_blank" rel="noopener">POSTduino</a>.</li>
+              <li>An <b>8-channel level shifter</b>: the POST lines are only 1.2 V (original) or 1.8 V (Slim), too low for the Pico to read directly. (If yours inverts the signals, tick <b>Invert bits</b>.)</li>
+              <li>Eight wires from the test points, plus ground:</li>
+            </ol>
+            <table class="ua-pins" style="width:100%;margin:0.2rem 0 0.5rem;">
+              <thead><tr><th>Pico</th><th>Line</th><th>Test point</th></tr></thead>
+              <tbody>
+                <tr><td>GP2</td><td>POST_OUT0 (bit 7)</td><td>FT6U8</td></tr>
+                <tr><td>GP3</td><td>POST_OUT1 (bit 6)</td><td>FT6U2</td></tr>
+                <tr><td>GP4</td><td>POST_OUT2 (bit 5)</td><td>FT6U3</td></tr>
+                <tr><td>GP5</td><td>POST_OUT3 (bit 4)</td><td>FT6U4</td></tr>
+                <tr><td>GP6</td><td>POST_OUT4 (bit 3)</td><td>FT6U5</td></tr>
+                <tr><td>GP7</td><td>POST_OUT5 (bit 2)</td><td>FT6U6</td></tr>
+                <tr><td>GP8</td><td>POST_OUT6 (bit 1)</td><td>FT6U7</td></tr>
+                <tr><td>GP9</td><td>POST_OUT7 (bit 0)</td><td>FT6U1</td></tr>
+                <tr><td>GND</td><td colspan="2">console ground</td></tr>
+              </tbody>
+            </table>
+            <p class="ua-help" style="margin:0;">Test points from <a href="https://free60.org/POST/" target="_blank" rel="noopener">free60</a>. Codes that look wrong? Try <b>Reverse bit order</b> — the wires may be in the other order.</p>
+          </div>
+        </div>
+      </section>
+      <div class="ua-card ua-ctl">
+        @await Html.PartialAsync("~/Views/Tools/_UartTabs.cshtml", "x360")
+        <div class="ua-ctl-row">
+          <label class="ua-field" for="uaBaud">Reader</label>
+          <select id="uaBaud" class="form-select form-select-sm" style="width:auto;" aria-label="Reader">
+            <option value="115200" selected>Our Pico script (any speed)</option>
+            <option value="1000000">POSTduino (1,000,000 baud)</option>
+          </select>
+          <select id="uaBoard" class="form-select form-select-sm" style="width:auto;max-width:100%;" aria-label="Board in our database">
+            <option value="">Board in our database (optional)</option>
+            @foreach (var b in boards) { <option value="@b.Id" selected="@(b.Id == sel)">@b.Label</option> }
+          </select>
+          <label class="ua-help" style="margin:0;"><input type="checkbox" id="uaInvert" /> Invert bits</label>
+          <label class="ua-help" style="margin:0;"><input type="checkbox" id="uaReverse" /> Reverse bit order</label>
+          <span class="ua-sp"></span>
+          <button type="button" class="btn btn-primary btn-sm" id="uaConnect"><i class="fas fa-plug"></i> Connect</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="uaReset"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <div class="ua-status" id="uaStatus" data-app-status aria-live="polite">Wire the reader to the POST test points (<b>Guide</b> shows how), plug it into this computer, press <b>Connect</b>, then switch the console on.</div>
+      </div>
+      <div class="ua-panes">
+        <section class="ua-card ua-pane">
+          <h2><i class="fas fa-gauge"></i> Latest code</h2>
+          <div class="ua-pane-body">
+            <div class="ua-now big" id="uaNowBox"><span class="ua-help">Latest code</span><b>—</b></div>
+        <div style="margin-top:0.6rem;font-size:0.88rem;" id="uaHint"></div>
+          </div>
+        </section>
+        <section class="ua-card ua-pane">
+          <h2><i class="fas fa-list"></i> Step by step <span class="ua-help">newest first</span></h2>
+          <div class="ua-pane-body">
+            <div class="ua-rbar" id="uaResultsBar" hidden><button type="button" class="btn btn-outline-secondary btn-sm" data-ua="copy"><i class="fas fa-copy"></i> Copy codes</button><button type="button" class="btn btn-outline-secondary btn-sm" data-ua="download"><i class="fas fa-file-arrow-down"></i> Download (.txt)</button></div>
+        <div id="uaTimeline"></div>
+        <details style="margin-top:0.6rem;"><summary class="ua-help" style="cursor:pointer;">Raw output</summary><div class="ua-log" id="uaLog" role="log" aria-live="off" style="margin-top:0.4rem;"></div></details>
+          </div>
+        </section>
+      </div>
+      <div class="ua-card ua-savebox" id="uaSaveBox" hidden>
+        <h2><i class="fas fa-floppy-disk"></i> Save to the repair</h2>
+        <input id="uaDev" class="form-control form-control-sm" maxlength="150" placeholder="Console (e.g. Xbox 360 Jasper)" aria-label="Console" />
+        <input id="uaSerial" class="form-control form-control-sm" maxlength="80" placeholder="Serial number (optional)" aria-label="Serial number" style="margin-top:0.4rem;" />
+        <textarea id="uaNotes" class="form-control form-control-sm" rows="2" maxlength="2000" placeholder="Notes" aria-label="Notes" style="margin-top:0.4rem;"></textarea>
+        <button type="button" class="btn btn-primary btn-sm" id="uaSave" style="margin-top:0.5rem;"><i class="fas fa-floppy-disk"></i> Save</button>
+        <div class="ua-help" id="uaSaved" style="margin-top:0.3rem;"></div>
+      </div>
+    </div>
+
+  </div>
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <ul>
+      <li>POST codes, test points and voltages: <a href="https://free60.org/POST/" target="_blank" rel="noopener">free60 — POST</a>.</li>
+      <li>Arduino reader: <a href="https://github.com/DrSchottky/POSTduino" target="_blank" rel="noopener">POSTduino by DrSchottky</a> — this page reads its output.</li>
+      <li>The Pico script and this page are original code.</li>
+    </ul>
+  </section>
+</div>
+
+@section Scripts {
+<script src="~/js/console-codes.js?v=1"></script>
+<script>window.UART_CFG = { mode: 'x360' };</script>
+<script src="~/js/uart-tools.js?v=7"></script>
+}

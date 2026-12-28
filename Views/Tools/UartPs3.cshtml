@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "PS3 Syscon error reader";
+    var boards = ViewBag.Boards as List<RepairBench.BoardPick> ?? new();
+    int? sel = ViewBag.Selected as int?;
+}
+@await Html.PartialAsync("~/Views/Tools/_UartStyles.cshtml")
+
+<div class="page-container" style="width:100%;">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fab fa-playstation"></i> PS3 Syscon error reader</h1>
+      <p class="page-subtitle">The PS3's system controller (Syscon) keeps a log of the last 32 faults — yellow light of death, power failures, overheating. Read it over UART and see what each code means.</p>
+    </div>
+  </div>
+  @Html.AntiForgeryToken()
+  @await Html.PartialAsync("~/Views/Tools/_UartNoSerial.cshtml")
+
+  <div class="ua-wrap" data-tool-area>
+    <div class="ua-main">
+      <section class="ua-wiring" id="uaWiring" data-guide-panel aria-label="Wiring">
+        <h3><i class="fas fa-plug-circle-bolt"></i> Wiring <span class="ua-help">wiring diagram, adapter and test pads</span></h3>
+        <div class="ua-wgrid">
+          <div><img class="ua-wire" src="/images/uart/ps3-uart-wiring.svg?v=1" alt="Wiring diagram: the adapter's TXD goes to the Syscon RX pad, RXD to TX and GND to GND; the adapter's VCC isn't connected" width="760" height="440" loading="lazy" /></div>
+          <div>
+            <ol class="ua-steps">
+              <li>A <b>USB-to-TTL serial adapter</b> at <b>3.3 V</b>.</li>
+              <li>Solder TX, RX and GND to the syscon UART test pads for your board — <a href="https://repair.wiki/w/PlayStation_3_Fault_Finding_Using_UART" target="_blank" rel="noopener">repair.wiki's PS3 UART guide</a> and <a href="https://www.psdevwiki.com/ps3/Syscon_Hardware" target="_blank" rel="noopener">psdevwiki</a> show where.</li>
+              <li>Adapter <b>TX → PS3 RX</b>, <b>RX → TX</b>, <b>GND → GND</b>.</li>
+              <li>Plug the PS3's power in, but leave it switched off.</li>
+              <li><b>Connect</b> → <b>Authenticate</b> (try again if it fails the first time) → <b>Read error log</b>.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <div class="ua-card ua-ctl">
+        @await Html.PartialAsync("~/Views/Tools/_UartTabs.cshtml", "ps3")
+        <div class="ua-ctl-row">
+          <label class="ua-field" for="uaType">Syscon</label>
+          <select id="uaType" class="form-select form-select-sm" style="width:auto;" aria-label="Syscon type">
+            <option value="CXR" selected>Mullion — CXR713 / CXR714 (external mode, 57600)</option>
+            <option value="CXRF">Mullion — internal mode (115200)</option>
+            <option value="SW">Sherwood — SW-xxx chips (57600)</option>
+          </select>
+          <select id="uaBoard" class="form-select form-select-sm" style="width:auto;max-width:100%;" aria-label="Board in our database">
+            <option value="">Board in our database (optional)</option>
+            @foreach (var b in boards) { <option value="@b.Id" selected="@(b.Id == sel)">@b.Label</option> }
+          </select>
+          <span class="ua-sp"></span>
+          <button type="button" class="btn btn-primary btn-sm" id="uaConnect"><i class="fas fa-plug"></i> Connect adapter</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="uaAuth" disabled><i class="fas fa-key"></i> Authenticate</button>
+          <button type="button" class="btn btn-success btn-sm" id="uaRead" disabled><i class="fas fa-download"></i> Read error log</button>
+        </div>
+        <div class="ua-status" id="uaStatus" data-app-status aria-live="polite">Wire the adapter to the syscon (<b>Guide</b> shows how), choose the syscon type, then press <b>Connect adapter</b>.</div>
+        <p class="ua-help" data-guide style="margin:0;">Read the marking on the syscon chip: <b>CXR…</b> is a Mullion (original and most Slim boards), <b>SW…</b> is a Sherwood (later Slim and Super Slim). Sherwood support is the least tested.</p>
+      </div>
+      <div class="ua-panes">
+        <section class="ua-card ua-pane">
+          <h2><i class="fas fa-magnifying-glass"></i> Results</h2>
+          <div class="ua-pane-body">
+            <div class="ua-rbar" id="uaResultsBar" hidden><button type="button" class="btn btn-outline-secondary btn-sm" data-ua="copy"><i class="fas fa-copy"></i> Copy codes</button><button type="button" class="btn btn-outline-secondary btn-sm" data-ua="download"><i class="fas fa-file-arrow-down"></i> Download (.txt)</button><span class="ua-rbar-sp"></span><button type="button" class="btn btn-outline-danger btn-sm" id="uaClear" disabled><i class="fas fa-eraser"></i> Clear error log</button><div class="ua-help ua-rbar-note" id="uaClearNote">Clearing can't be undone, so copy, download or save the codes first.</div></div>
+        <div id="uaResults"><p class="ua-help" style="margin:0;">Error codes like <code>A0093003</code> and what they mean appear here.</p></div>
+        <details style="margin-top:0.6rem;"><summary class="ua-help" style="cursor:pointer;">How to read a code</summary>
+          <p class="ua-help" style="margin:0.4rem 0 0;"><code>A 0 09 3 003</code>: always <b>A</b>, then <b>F</b> if it happens often, the <b>step</b> it happened at (00–7F start-up; 80 running; 90 switching off; A0 just after a syscon reset), the <b>category</b> (1 system, 2 fatal, 3 fatal while booting, 4 data) and the <b>error</b>.</p>
+        </details>
+          </div>
+        </section>
+        <section class="ua-card ua-pane term">
+          <h2><i class="fas fa-terminal"></i> Syscon</h2>
+          <div class="ua-pane-body">
+            <div class="ua-log" id="uaLog" role="log" aria-live="off"></div>
+        <form id="uaSendForm" class="ua-row" style="margin-top:0.6rem;">
+          <input id="uaCmd" class="form-control form-control-sm" style="flex:1;min-width:180px;font-family:var(--mono,monospace);" placeholder="Send a syscon command (framing and checksum are added)" autocomplete="off" aria-label="Command" />
+          <button class="btn btn-secondary btn-sm" id="uaSend" disabled>Send</button>
+        </form>
+          </div>
+        </section>
+      </div>
+      <div class="ua-card ua-savebox" id="uaSaveBox" hidden>
+        <h2><i class="fas fa-floppy-disk"></i> Save to the repair</h2>
+        <input id="uaDev" class="form-control form-control-sm" maxlength="150" placeholder="Console (e.g. PS3 CECH-2503A, COK-002)" aria-label="Console" />
+        <input id="uaSerial" class="form-control form-control-sm" maxlength="80" placeholder="Serial number (optional)" aria-label="Serial number" style="margin-top:0.4rem;" />
+        <textarea id="uaNotes" class="form-control form-control-sm" rows="2" maxlength="2000" placeholder="Notes" aria-label="Notes" style="margin-top:0.4rem;"></textarea>
+        <button type="button" class="btn btn-primary btn-sm" id="uaSave" style="margin-top:0.5rem;"><i class="fas fa-floppy-disk"></i> Save</button>
+        <div class="ua-help" id="uaSaved" style="margin-top:0.3rem;"></div>
+      </div>
+    </div>
+
+  </div>
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <ul>
+      <li>Syscon protocol and authentication: <a href="https://github.com/db260179/ps3syscon" target="_blank" rel="noopener">db260179's PS3 syscon guide and script</a>, and <a href="https://github.com/MrYadro/go-ps3syscon" target="_blank" rel="noopener">go-ps3syscon by Yaroslav Yadryshnikov</a> (MIT).</li>
+      <li>What the codes mean: <a href="https://www.psdevwiki.com/ps3/Syscon_Error_Codes" target="_blank" rel="noopener">psdevwiki — Syscon Error Codes</a> and db260179's notes (summarised in our own words).</li>
+      <li>Talking to the adapter: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial API</a>. The encryption step of the handshake runs on this PC.</li>
+    </ul>
+    <p>This page is original code. Thank you to the PS3 repair and research community.</p>
+  </section>
+</div>
+
+@section Scripts {
+<script src="~/js/console-codes.js?v=1"></script>
+<script>window.UART_CFG = { mode: 'ps3' };</script>
+<script src="~/js/uart-tools.js?v=7"></script>
+}

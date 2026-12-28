@@ -1,0 +1,25 @@
+@{ ViewData["Title"] = "CircuitScope"; }
+<div class="rb-page">
+  <div class="rb-head"><h1 translate="no">CircuitScope</h1><span class="rb-dim">Board viewer, error codes, guides and forums from circuitscope.co.uk.</span><span style="flex:1"></span><a class="btn btn-primary" href="https://circuitscope.co.uk/account/login" data-cs>Sign in</a></div>
+  <section class="rb-card" style="margin-bottom:1rem">
+    <form id="csFind" class="rb-csfind">
+      <label class="rb-lab" for="csQ">Device, board, part or error code</label>
+      <input class="form-control" id="csQ" maxlength="120" autocomplete="off">
+      <button class="btn btn-primary" type="submit" value="boards">Find boards</button>
+      <button class="btn btn-secondary" type="submit" value="all">Search everything</button>
+    </form>
+  </section>
+  <div class="rb-tools">
+    <a class="rb-tool" data-cs href="https://circuitscope.co.uk/boards"><i class="fas fa-microchip"></i><b>Boards and board viewer</b><span>Choose a board to see its parts, pins and nets, on both sides.</span></a>
+    <a class="rb-tool" data-cs href="https://circuitscope.co.uk/tools/boardview"><i class="fas fa-folder-open"></i><b>Open my own boardview file</b><span>BRD, KiCad, Eagle, Altium and more.</span></a>
+    <a class="rb-tool" data-cs href="https://circuitscope.co.uk/tools/fault-finder"><i class="fas fa-stethoscope"></i><b>Fault finder</b><span>Guided checks that lead to the likely fault.</span></a>
+    <a class="rb-tool" data-cs href="https://circuitscope.co.uk/errors"><i class="fas fa-triangle-exclamation"></i><b>Error codes</b><span>Look up a console error code.</span></a>
+    <a class="rb-tool" data-cs href="https://circuitscope.co.uk/components"><i class="fas fa-memory"></i><b>Components</b><span>Chips and parts, and the boards that use them.</span></a>
+    <a class="rb-tool" data-cs href="https://circuitscope.co.uk/tools/model-lookup"><i class="fas fa-barcode"></i><b>Model number lookup</b><span>Find out which console or board you have from its label.</span></a>
+    <a class="rb-tool" data-cs href="https://circuitscope.co.uk/guides"><i class="fas fa-book-open"></i><b>Guides</b><span>Repair guides from the community.</span></a>
+    <a class="rb-tool" data-cs href="https://circuitscope.co.uk/forums"><i class="fas fa-comments"></i><b>Forums</b><span>Ask other repairers for help.</span></a>
+  </div>
+  <p class="rb-dim" style="margin-top:1.1rem">CircuitScope opens in its own window, and this needs the internet. Some pages need a free account. You sign in on the website itself, so Repair Bench never sees your password, and your repairs stay on this PC. The rest of Repair Bench works without an account.</p>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="csDock">Copy the address for an OBS dock</button>
+</div>
+@section Scripts { <script src="/js/circuitscope.js"></script> }

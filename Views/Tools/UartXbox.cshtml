@@ -1,0 +1,123 @@
+@{
+    ViewData["Title"] = "Xbox POST code reader";
+    var boards = ViewBag.Boards as List<RepairBench.BoardPick> ?? new();
+    int? sel = ViewBag.Selected as int?;
+}
+@await Html.PartialAsync("~/Views/Tools/_UartStyles.cshtml")
+<style>
+  .ua-nowgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  @@media (max-width: 600px) { .ua-nowgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ua-now { border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 0.6rem; text-align: center; }
+  .ua-now b { display: block; font-family: var(--mono, ui-monospace, monospace); font-size: 1.15rem; }
+  .ua-now small { display: block; font-size: 0.7rem; color: var(--text3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ua-now.err { border-color: #dc2626; background: rgba(220,38,38,.08); }
+  .ua-now.err b { color: #dc2626; }
+  .ua-tl { font-size: 0.8rem; padding: 0.15rem 0; border-bottom: 1px dashed var(--border); }
+  .ua-tl.err { color: #dc2626; }
+  .ua-pins td, .ua-pins th { font-size: 0.8rem; padding: 0.2rem 0.4rem; border-bottom: 1px solid var(--border); }
+</style>
+
+<div class="page-container" style="width:100%;">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fab fa-xbox"></i> Xbox POST code reader</h1>
+      <p class="page-subtitle">Xbox One and Series consoles report each start-up step as a POST code. Read them with a Raspberry Pi Pico and see which step fails, what it means and which parts to check.</p>
+    </div>
+  </div>
+  @Html.AntiForgeryToken()
+  @await Html.PartialAsync("~/Views/Tools/_UartNoSerial.cshtml")
+
+  <div class="ua-wrap" data-tool-area>
+    <div class="ua-main">
+      <section class="ua-wiring" id="uaWiring" data-guide-panel aria-label="Wiring">
+        <h3><i class="fas fa-plug-circle-bolt"></i> Wiring <span class="ua-help">Pico, firmware and the POST connector</span></h3>
+        <div class="ua-wgrid">
+          <div><img class="ua-wire" src="/images/uart/xbox-post-wiring.svg?v=1" alt="Wiring diagram: Pico GP0 (SDA) to FACET pin 26 or AARDVARK pin 3, GP1 (SCL) to FACET pin 25 or AARDVARK pin 1, and GND to GND" width="760" height="440" loading="lazy" /></div>
+          <div>
+            <ol class="ua-steps">
+              <li>A <b>Raspberry Pi Pico</b> (or Pico 2) with the free <a href="https://github.com/xboxoneresearch/PicoDurangoPOST/releases/latest" target="_blank" rel="noopener">PicoDurangoPOST firmware</a>: hold BOOTSEL, plug it in, drag the <code>.uf2</code> file onto it.</li>
+              <li>Three wires from the console's POST bus to the Pico:</li>
+            </ol>
+            <table class="ua-pins" style="width:100%;margin:0.2rem 0 0.5rem;">
+              <thead><tr><th>Pico</th><th>Xbox One / S / X (FACET)</th><th>Series S / X (AARDVARK)</th></tr></thead>
+              <tbody>
+                <tr><td>GP0 (pin 1) — SDA</td><td>pin 26</td><td>pin 3</td></tr>
+                <tr><td>GP1 (pin 2) — SCL</td><td>pin 25</td><td>pin 1</td></tr>
+                <tr><td>GND</td><td>GND</td><td>GND</td></tr>
+              </tbody>
+            </table>
+            <p class="ua-help" style="margin:0 0 0.4rem;">The FACET connector's orientation changes between revisions — check the <a href="https://xboxoneresearch.github.io/wiki/hardware/post/" target="_blank" rel="noopener">POST bus wiki page</a> first. The console needs at least standby power for codes to appear.</p>
+            <ol class="ua-steps" start="3">
+              <li>Press <b>Connect Pico</b>, then power the console.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <div class="ua-card ua-ctl">
+        @await Html.PartialAsync("~/Views/Tools/_UartTabs.cshtml", "xbox")
+        <div class="ua-ctl-row">
+          <label class="ua-field" for="uaModel">Console</label>
+          <select id="uaModel" class="form-select form-select-sm" style="width:auto;" aria-label="Model">
+            <option value="XOP">Xbox One (original)</option><option value="XOS">Xbox One S</option><option value="XOX">Xbox One X</option>
+            <option value="XSS">Xbox Series S</option><option value="XSX" selected>Xbox Series X</option>
+          </select>
+          <select id="uaBoard" class="form-select form-select-sm" style="width:auto;max-width:100%;" aria-label="Board in our database">
+            <option value="">Board in our database (optional)</option>
+            @foreach (var b in boards) { <option value="@b.Id" selected="@(b.Id == sel)">@b.Label</option> }
+          </select>
+          <span class="ua-sp"></span>
+          <button type="button" class="btn btn-primary btn-sm" id="uaConnect"><i class="fas fa-plug"></i> Connect Pico</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="uaStart" disabled title="Sends “post” to the Pico"><i class="fas fa-play"></i> Start monitoring</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="uaReset"><i class="fas fa-eraser"></i> Clear</button>
+          <span class="ua-help" id="uaDbInfo">Loading the code list…</span>
+        </div>
+        <div class="ua-status" id="uaStatus" data-app-status aria-live="polite">Wire the Pico to the console (<b>Guide</b> shows how), plug it into this computer, then press <b>Connect Pico</b> and choose it in the box that appears.</div>
+        <p class="ua-help" data-guide style="margin:0;">The model decides how codes are read. Choosing the board as well links the parts the codes mention (e.g. "check U3E2") to its parts list and datasheets.</p>
+      </div>
+      <div class="ua-panes">
+        <section class="ua-card ua-pane">
+          <h2><i class="fas fa-gauge"></i> Codes</h2>
+          <div class="ua-pane-body">
+            <h3 class="ua-sub">Latest codes</h3>
+            <div class="ua-nowgrid" id="uaNow"></div>
+            <h3 class="ua-sub">Errors found</h3>
+            <div class="ua-rbar" id="uaResultsBar" hidden><button type="button" class="btn btn-outline-secondary btn-sm" data-ua="copy"><i class="fas fa-copy"></i> Copy codes</button><button type="button" class="btn btn-outline-secondary btn-sm" data-ua="download"><i class="fas fa-file-arrow-down"></i> Download (.txt)</button></div>
+        <div id="uaResults"><p class="ua-help" style="margin:0;">Codes appear here once the console starts.</p></div>
+          </div>
+        </section>
+        <section class="ua-card ua-pane">
+          <h2><i class="fas fa-list"></i> Step by step <span class="ua-help">newest first</span></h2>
+          <div class="ua-pane-body">
+            <div id="uaTimeline"></div>
+        <details style="margin-top:0.6rem;"><summary class="ua-help" style="cursor:pointer;">Raw output from the Pico</summary><div class="ua-log" id="uaLog" role="log" aria-live="off" style="margin-top:0.4rem;"></div></details>
+          </div>
+        </section>
+      </div>
+      <div class="ua-card ua-savebox" id="uaSaveBox" hidden>
+        <h2><i class="fas fa-floppy-disk"></i> Save to the repair</h2>
+        <input id="uaDev" class="form-control form-control-sm" maxlength="150" placeholder="Console (e.g. Xbox Series X, customer's)" aria-label="Console" />
+        <input id="uaSerial" class="form-control form-control-sm" maxlength="80" placeholder="Serial number (optional)" aria-label="Serial number" style="margin-top:0.4rem;" />
+        <textarea id="uaNotes" class="form-control form-control-sm" rows="2" maxlength="2000" placeholder="Notes" aria-label="Notes" style="margin-top:0.4rem;"></textarea>
+        <button type="button" class="btn btn-primary btn-sm" id="uaSave" style="margin-top:0.5rem;"><i class="fas fa-floppy-disk"></i> Save</button>
+        <div class="ua-help" id="uaSaved" style="margin-top:0.3rem;"></div>
+      </div>
+    </div>
+
+  </div>
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <ul>
+      <li>Reading the POST bus: <a href="https://github.com/xboxoneresearch/PicoDurangoPOST" target="_blank" rel="noopener">PicoDurangoPOST</a> by the Xbox One Research Project (MIT).</li>
+      <li>What the codes mean: the <a href="https://github.com/xboxoneresearch/errorcodes" target="_blank" rel="noopener">xboxresearch error code list</a> (MIT, © 2025 Xbox One Research Project) — also at <a href="https://errors.xboxresearch.com" target="_blank" rel="noopener">errors.xboxresearch.com</a>.</li>
+      <li>How POST codes work: <a href="https://xboxoneresearch.github.io/wiki/hardware/post/" target="_blank" rel="noopener">xboxresearch wiki — POST bus</a>.</li>
+      <li>Prefer a desktop app? Their <a href="https://github.com/xboxoneresearch/XboxPostcodeMonitor" target="_blank" rel="noopener">XboxPostcodeMonitor</a> does the same on Windows, macOS and Linux.</li>
+    </ul>
+    <p>This page is original code. Thank you to the Xbox One Research Project.</p>
+  </section>
+</div>
+
+@section Scripts {
+<script>window.UART_CFG = { mode: 'xbox' };</script>
+<script src="~/js/uart-tools.js?v=7"></script>
+}

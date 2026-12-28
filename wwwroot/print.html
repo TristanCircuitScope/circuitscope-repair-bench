@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Repair report</title><link rel="stylesheet" href="/css/report-fonts.css"></head><body><script src="/js/report-core.js"></script><script>
+(async()=>{const id=location.pathname.split('/').pop(),get=u=>fetch('/api/'+u).then(r=>r.json()),[R,shop,list]=await Promise.all([get('repairs/'+id),get('settings/shop'),get('settings/reports')]),t=new URLSearchParams(location.search).get('t'),q=new URLSearchParams(location.search).get('quote'),X=upgradeDesign((list||[]).find(d=>d.id==t)||(list||[])[0]||newDesign('Standard')),D=q?quoteDesign(X,shop):X;document.title=R.number+' '+D.title;renderReport(document,R,shop,D)})();
+</script></body></html>

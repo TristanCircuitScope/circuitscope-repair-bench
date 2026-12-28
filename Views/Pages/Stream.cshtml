@@ -1,0 +1,17 @@
+@{ ViewData["Title"] = "Stream"; }
+<div class="rb-page rb-stream">
+  <div class="rb-head"><h1>Stream</h1><span class="rb-dim" id="who"></span></div>
+  <div class="rb-split">
+    <div>
+      <div class="rb-bar2" id="bar2"></div>
+      <div class="rb-stage" id="stage"><img id="cam" alt="" hidden><div id="wb"></div><canvas id="cv"></canvas><div id="wl"></div><div id="hl" tabindex="0" role="application" aria-label="Drag the overlay items, or choose one and use the arrow keys"></div></div>
+      <div class="rb-card" style="margin-top:1rem"><h2>On screen</h2><div class="rb-pick" id="show"></div><div class="rb-acts" style="margin-top:.8rem"><label><input type="checkbox" id="liveon"> Show live meter readings</label><label><input type="checkbox" id="auto"> Switch to Completed when the repair is complete</label><span class="rb-pick push" id="shape"></span></div></div>
+      <div class="rb-card"><h2>Twitch and YouTube</h2><div id="social"></div></div>
+      <div class="rb-card"><h2>OBS connection</h2><div id="obs"></div></div>
+      <div class="rb-card"><h2>OBS scenes</h2><div id="scenes"></div></div>
+      <div class="rb-card"><h2>Hotkeys and Stream Deck</h2><div id="keys"></div></div>
+    </div>
+    <div class="rb-side"><div class="rb-tabs" id="tabs"></div><div id="panel"></div></div>
+  </div>
+</div>
+@section Scripts { <script src="/js/fonts.js"></script><script src="/js/banners.js"></script><script src="/js/overlay-core.js"></script><script src="/js/widgets.js"></script><script src="/js/look.js"></script><script src="/js/templates.js"></script><script src="/js/stream.js"></script> }

@@ -1,0 +1,35 @@
+const st=$('#st'),q=$('#q'),rows=$('#rows');
+st.append(new Option('All statuses',''),...Object.entries(STATUS).map(([k,v])=>new Option(v,k)),new Option('Deleted','deleted'));
+async function load(){
+ const del=st.value=='deleted',list=await api('repairs?q='+encodeURIComponent(q.value)+'&status='+(del?'':st.value)+'&deleted='+del);
+ rows.replaceChildren(...list.map(r=>{const tr=el('tr',{className:'go'},el('td',{},el('a',{className:'rb-num',href:'/repair/'+r.id,textContent:r.number})),el('td',{textContent:[r.device,r.model].filter(Boolean).join(' '),translate:false}),el('td',{textContent:r.customer||'',translate:false}),el('td',{textContent:(r.issue||'').slice(0,90),translate:false}),el('td',{},badge(r.status)),el('td',{textContent:r.results||''}),el('td',{className:'rb-dim',textContent:when(r.updated)}));
+  tr.onclick=()=>location='/repair/'+r.id;return tr}));
+ $('#none').hidden=list.length>0;$('#none').textContent=q.value||st.value?'Nothing matches.':'No repairs yet. Press New repair to start the first one.';
+}
+q.oninput=later(run(load),200);st.onchange=run(load);
+let people=[];
+const F={};
+function form(){
+ const mk=(k,l,t='input',cls='')=>field(l,F[k]=el(t),cls);
+ F.customer=el('input',{autocomplete:'off'});F.customer.setAttribute('list','cl');
+ $('#ff').replaceChildren(mk('number','Repair number'),mk('device','Device'),mk('model','Model'),mk('serial','Serial number'),field('Customer',F.customer),mk('phone','Phone'),mk('email','Email','input','all'),mk('issue','Fault the customer reported','textarea','all'),el('datalist',{id:'cl'},...people.map(p=>new Option(p.phone||p.email||'',p.name))));
+ F.issue.rows=3;F.customer.oninput=()=>{const p=people.find(x=>x.name==F.customer.value);if(p){F.phone.value=p.phone;F.email.value=p.email}};
+}
+$('#add').onclick=run(async()=>{people=await api('customers');form();F.number.value=(await api('about')).next;$('#dlg').showModal();F.device.focus()});
+$('#no').onclick=()=>$('#dlg').close();
+$('#f').onsubmit=e=>{e.preventDefault();run(async()=>{
+ const name=F.customer.value.trim();let customerId=null;
+ if(name){const p=people.find(x=>x.name.toLowerCase()==name.toLowerCase()&&(!F.phone.value||!x.phone||x.phone==F.phone.value));customerId=p?p.id:(await api('customers','POST',{name,phone:F.phone.value,email:F.email.value})).value}
+ const r=await api('repairs','POST',{number:F.number.value,device:F.device.value,model:F.model.value,serial:F.serial.value,issue:F.issue.value,customerId});location='/repair/'+r.value})()};
+$('#csv').onclick=()=>{const d=$('#exp'),a=el('select',{},new Option('Date booked in','created'),new Option('Date finished','finished')),m=new Date(),iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'),from=el('input',{type:'date',value:iso(new Date(m.getFullYear(),m.getMonth(),1))}),to=el('input',{type:'date',value:iso(m)});
+ const go=run(async()=>{const [rows,shop]=await Promise.all([api('repairs/export'),api('settings/shop')]),lo=from.value?new Date(from.value+'T00:00'):0,hi=to.value?new Date(to.value+'T23:59:59.999'):Infinity,L=rows.filter(r=>{const t=r[a.value]&&new Date(r[a.value]);return a.value=='created'||r.finished?t>=lo&&t<=hi:false});if(!L.length)return toast('There are no repairs between those dates.',true);
+  const comma=(1.5).toLocaleString(window.UILOCALE||[]).includes(','),sep=comma?';':',',num=n=>comma?n.toFixed(2).replace('.',','):n.toFixed(2),date=s=>s?iso(new Date(s)):'',q=v=>{let s=String(v??'');if(/^[=+@\t\r]|^-(?![\d.,]+$)/.test(s))s="'"+s;return /["\n\r;,]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const head=['Number','Status','Booked in','Finished','Customer','Phone','Email','Device','Model','Serial number','Fault','Work carried out','Hours on the bench','Before tax','Tax','Total'].map(T),out=L.map(r=>{const c=totals(r.charges,shop);return [r.number,T(STATUS[r.status]),date(r.created),date(r.finished),r.name,r.phone,r.email,r.device,r.model,r.serial,r.issue,r.work,num(r.secs/3600),num(c.net),num(c.tax),num(c.total)]});
+  const u=URL.createObjectURL(new Blob(['\ufeff'+[head,...out].map(r=>r.map(q).join(sep)).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'})),l=el('a',{href:u,download:`Repairs ${from.value||'start'} to ${to.value||'today'}.csv`});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);d.close();toast('Saved to your Downloads folder')});
+ d.replaceChildren(el('form',{onsubmit:e=>{e.preventDefault();go()}},el('h2',{textContent:'Export to a spreadsheet'}),el('p',{className:'rb-dim',textContent:'Makes a CSV file that opens in Excel, Google Sheets and most accounts programs.'}),el('div',{className:'rb-form'},field('Choose repairs by',a,'all'),field('From',from),field('To',to)),el('div',{className:'rb-acts',style:'justify-content:flex-end;margin-top:1rem'},el('button',{type:'button',className:'btn btn-secondary',textContent:'Cancel',onclick:()=>d.close()}),el('button',{className:'btn btn-primary',textContent:'Export'}))));d.showModal()};
+$('#scan').onclick=run(async()=>{const d=$('#exp'),v=el('video',{muted:true,playsInline:true,style:'width:100%;border-radius:10px;background:#000;aspect-ratio:4/3;object-fit:cover'}),s=el('select',{}),n=el('p',{className:'rb-dim',textContent:'Hold the label in front of the camera. A USB barcode scanner also works on any page, without opening this.'});let stream=null,on=true;const stop=()=>{on=false;stream?.getTracks().forEach(t=>t.stop())};
+ const start=async id=>{stream?.getTracks().forEach(t=>t.stop());try{stream=await navigator.mediaDevices.getUserMedia({video:id?{deviceId:{exact:id}}:{facingMode:'environment'}})}catch{throw Error('The camera could not be opened. Another program, such as OBS, may be using it.')}if(!on)return stop();v.srcObject=stream;await v.play();const cams=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind=='videoinput'),cur=stream.getVideoTracks()[0].getSettings().deviceId;s.replaceChildren(...cams.map((c,i)=>Object.assign(new Option(c.label||'Camera '+(i+1),c.deviceId,false,c.deviceId==cur),{translate:false})));s.parentNode.hidden=cams.length<2};
+ s.onchange=run(()=>start(s.value));d.replaceChildren(el('h2',{textContent:'Scan a label'}),v,n,field('Camera',s),el('div',{className:'rb-acts',style:'justify-content:flex-end;margin-top:1rem'},el('button',{type:'button',className:'btn btn-secondary',textContent:'Close',onclick:()=>d.close()})));d.onclose=()=>{stop();d.onclose=null};d.showModal();
+ try{await start()}catch(e){d.close();throw e}const c=el('canvas'),x=c.getContext('2d',{willReadFrequently:true});let last='';while(on){if(v.videoWidth){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;x.drawImage(v,0,0,c.width,c.height);const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(r?.data&&r.data!=last){last=r.data;if(await openNumber(r.data).catch(()=>false))return stop()}}await new Promise(r=>setTimeout(r,120))}});
+q.onkeydown=e=>{if(e.key=='Enter'&&q.value.trim())run(async()=>{const r=await api('repairs/find?number='+encodeURIComponent(q.value.trim()));if(r.id)location='/repair/'+r.id})()};
+run(load)();

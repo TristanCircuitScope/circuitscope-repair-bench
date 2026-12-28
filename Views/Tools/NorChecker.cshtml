@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "NOR / NAND dump checker";
+}
+<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<style>
+  .nr-drop { border: 2px dashed var(--border); border-radius: 12px; padding: 2rem 1rem; text-align: center; cursor: pointer; color: var(--text2); transition: border-color .15s, background .15s; }
+  .nr-drop.on, .nr-drop:hover { border-color: var(--cs-primary, #4361ee); background: rgba(67,97,238,.05); }
+  .nr-drop small { font-size: .82rem; color: var(--text3); }
+  .nr-drop i { font-size: 2rem; color: var(--text3); display: block; margin-bottom: .5rem; }
+  .nr-row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .75rem 0; }
+  .nr-row label { font-size: .85rem; color: var(--text2); }
+  .nr-head { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; margin-bottom: .5rem; word-break: break-all; }
+  .nr-meta { font-size: .82rem; color: var(--text3); }
+  .nr-verdict { padding: .6rem .8rem; border-radius: 8px; font-weight: 600; margin: .4rem 0 .8rem; }
+  .nr-verdict.ok { background: rgba(16,185,129,.12); color: #047857; }
+  .nr-verdict.warn { background: rgba(245,158,11,.14); color: #b45309; }
+  .nr-verdict.bad { background: rgba(239,68,68,.12); color: #b91c1c; }
+  .nr-checks { list-style: none; margin: 0; padding: 0; }
+  .nr-checks li { display: flex; gap: .6rem; padding: .45rem 0; border-bottom: 1px solid var(--border); }
+  .nr-checks li:last-child { border-bottom: 0; }
+  .nr-checks li i { margin-top: .2rem; width: 1rem; text-align: center; }
+  .nr-checks strong { display: block; font-size: .9rem; }
+  .nr-checks span { font-size: .84rem; color: var(--text2); }
+  .nr-ok i { color: #10b981; } .nr-warn i { color: #f59e0b; } .nr-bad i { color: #ef4444; } .nr-info i { color: var(--text3); }
+  .nr-map { margin-top: 1rem; }
+  .nr-map-h { font-size: .78rem; color: var(--text3); margin-bottom: .35rem; }
+  .nr-grid { display: grid; grid-template-columns: repeat(64, 1fr); gap: 2px; max-width: 900px; }
+  .nr-b { display: inline-block; aspect-ratio: 1; border-radius: 2px; min-width: 6px; }
+  .nr-b.hi { background: #4361ee; } .nr-b.mid { background: #7c9cf5; } .nr-b.lo { background: #c7d2fe; } .nr-b.ff { background: #e5e7eb; outline: 1px solid #d1d5db; } .nr-b.zero { background: #111827; }
+  @@media (max-width: 700px) { .nr-grid { grid-template-columns: repeat(32, 1fr); } }
+  .nr-key { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .76rem; color: var(--text3); margin-top: .4rem; }
+  .nr-key span { display: inline-flex; gap: .3rem; align-items: center; }
+  .nr-key .nr-b { width: 10px; height: 10px; min-width: 0; }
+  .nr-hash { font-family: var(--mono, ui-monospace, monospace); font-size: .74rem; color: var(--text3); word-break: break-all; margin: .6rem 0 0; }
+  .nr-diff { font-size: .86rem; margin: .3rem 0; word-break: break-word; }
+</style>
+
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-memory"></i> NOR / NAND dump checker</h1>
+      <p class="page-subtitle">Check a flash dump before you trust it: blank or partial reads, the wrong chip size, stuck data lines, byte-swapped files and missing areas — and compare two or three reads of the same chip.</p>
+    </div>
+  </div>
+
+  <div class="tq-card">
+    <div class="nr-drop" id="nrDrop" role="button" tabindex="0">
+      <i class="fas fa-file-arrow-up"></i>
+      <strong>Drop your dump here, or click to choose</strong><br />
+      <small>Add up to 3 reads of the same chip to compare them. Up to 600 MB each.</small>
+    </div>
+    <input type="file" id="nrFile" multiple hidden accept=".bin,.img,.nand,.nor,.rom,.dump,application/octet-stream" />
+    <div class="nr-row">
+      <label for="nrType">Dump type</label>
+      <select id="nrType" class="form-select" style="width:auto;">
+        <option value="auto">Detect it for me</option>
+        <option value="ps3nor">PS3 NOR (16 MB)</option>
+        <option value="ps3nand">PS3 NAND (256 MB, both chips joined)</option>
+        <option value="ps4nor">PS4 NOR (32 MB)</option>
+        <option value="x360">Xbox 360 NAND</option>
+        <option value="bios">PC / laptop BIOS</option>
+        <option value="other">Other flash chip</option>
+      </select>
+      <button type="button" class="btn btn-secondary btn-sm" id="nrClear" hidden><i class="fas fa-xmark"></i> Clear</button>
+    </div>
+    <div class="tq-note"><i class="fas fa-lock"></i> Your files stay on your computer — they're checked in this browser tab and never uploaded. Only the structure is checked: nothing is decrypted.</div>
+  </div>
+
+  <div id="nrOut"></div>
+
+  <div class="tq-card" data-guide>
+    <h2><i class="fas fa-circle-check"></i> Getting a good read</h2>
+    <ol class="tq-steps">
+      <li>Power the board off and unplug it. Most programmers power the chip themselves.</li>
+      <li>Check the chip's voltage: many newer chips are 1.8 V and need a 1.8 V adapter — reading them at 3.3 V can damage them.</li>
+      <li>Pick the exact chip in the programmer's software. A chip set too big reads the chip twice (both halves identical).</li>
+      <li>Read it at least twice and compare here. Only write back a dump whose reads match.</li>
+    </ol>
+  </div>
+</div>
+<script src="~/js/tool-nor.js?v=1"></script>

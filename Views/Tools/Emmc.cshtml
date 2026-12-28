@@ -1,0 +1,34 @@
+@{ ViewData["Title"] = "eMMC backup and write"; }
+<link rel="stylesheet" href="~/css/tools-quick.css" />
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row"><div><h1 class="page-title"><i class="fas fa-hard-drive"></i> eMMC backup and write</h1><p class="page-subtitle">Put the chip in a USB eMMC reader, choose it here, then copy the whole chip into the open repair, or write an image back to it.</p></div></div>
+  <div class="tq-card">
+    <h2>Reader</h2>
+    <div id="disks"></div>
+    <button class="btn btn-sm btn-secondary" id="again">Look again</button>
+  </div>
+  <div class="tq-card">
+    <h2>Back up the chip</h2>
+    <div class="rb-form" style="max-width:640px;margin-top:.8rem">
+      <label>Name for the backup<input class="form-control form-control-sm" id="label" maxlength="60" placeholder="e.g. Switch eMMC before repair"></label>
+      <label style="align-self:end"><input type="checkbox" id="verify" checked> Read twice and compare (takes twice as long)</label>
+    </div>
+    <div class="rb-acts" style="margin-top:.8rem"><button class="btn btn-primary" id="go" disabled>Start backup</button></div>
+    <p class="tq-note" style="margin-top:.8rem">Windows may offer to format the chip when you plug it in. Always press Cancel. Windows also asks for permission when the backup starts, because reading a whole chip needs it.</p>
+    <p class="tq-note">Most USB readers only show the chip's main storage. The separate boot areas (BOOT0 and BOOT1) are not included, so keep a boot-capable reader for devices that need them.</p>
+  </div>
+  <div class="tq-card">
+    <h2>Write an image to the chip</h2>
+    <p class="tq-note" style="margin-top:0">This replaces everything on the chip and cannot be undone. The whole image is read back and compared at the end.</p>
+    <div class="rb-form" style="max-width:640px">
+      <label class="all">Image<select class="form-select form-select-sm" id="img"></select></label>
+      <label class="all" id="pathbox" hidden>Address of the image file on this PC<input class="form-control form-control-sm" id="path" placeholder="C:\Dumps\switch-emmc.bin"></label>
+    </div>
+    <div class="rb-acts" style="margin-top:.7rem"><label><input type="checkbox" id="nobk"> I do not need a backup of this chip (it is new or a spare)</label></div>
+    <div class="rb-acts" style="margin-top:.7rem"><input class="form-control form-control-sm" id="sure" style="width:12rem" placeholder="Type WRITE to confirm" autocomplete="off" aria-label="Type WRITE to confirm"><button class="btn btn-danger" id="write" disabled>Write to the chip</button></div>
+    <p class="tq-note" style="margin-top:.8rem">Consoles and phones often lock an eMMC to their own board. An image from another device may write correctly and still not start.</p>
+  </div>
+  <div class="tq-card" id="job" hidden><h2 id="jt"></h2><progress id="bar" max="100" value="0" style="width:100%;height:18px"></progress><p id="jm" style="margin:.5rem 0"></p><button class="btn btn-sm btn-outline-secondary" id="stop">Stop</button></div>
+</div>
+@section Scripts { <script src="/js/emmc.js"></script> }

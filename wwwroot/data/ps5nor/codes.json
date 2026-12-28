@@ -1,0 +1,8186 @@
+[
+  {
+    "code": "00100E3C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "0015442C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "015E4E8B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "80000001",
+    "title": "Overheat or Init APU Error",
+    "fix": "uart-overheat",
+    "note": ""
+  },
+  {
+    "code": "80000009",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "8000000C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80050000",
+    "title": "APU VRM (2 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": "Older entry: 12V - 5V phase short to ground (bank of 4 caps near F7502)."
+  },
+  {
+    "code": "80050020",
+    "title": "Known Unknown 304 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80050040",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80060000",
+    "title": "APU VRM (6 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "80060020",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80060040",
+    "title": "Known Unknown 182 (APU or VRM) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "80097CE4",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "80800000",
+    "title": "Kernel Panic Shutdown",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "80800014",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "8080001A",
+    "title": "Non-Native TPM 2.0 Chip (After APU Init)",
+    "fix": "uart-tpm-swap",
+    "note": ""
+  },
+  {
+    "code": "8080001F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80800022",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80800023",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80800024",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80801028",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80801101",
+    "title": "DDR6 1 Damaged - Replacement Required",
+    "fix": "gddr6:1",
+    "note": ""
+  },
+  {
+    "code": "80801102",
+    "title": "DDR6 2 Damaged - Replacement Required",
+    "fix": "gddr6:2",
+    "note": ""
+  },
+  {
+    "code": "80801103",
+    "title": "DDR6 1 2 Damaged - Replacement Required",
+    "fix": "gddr6:1,2",
+    "note": ""
+  },
+  {
+    "code": "80801104",
+    "title": "DDR6 3 Damaged - Replacement Required",
+    "fix": "gddr6:3",
+    "note": ""
+  },
+  {
+    "code": "80801105",
+    "title": "DDR6 1 3 Damaged - Replacement Required",
+    "fix": "gddr6:1,3",
+    "note": ""
+  },
+  {
+    "code": "80801106",
+    "title": "DDR6 2 3 Damaged - Replacement Required",
+    "fix": "gddr6:2,3",
+    "note": ""
+  },
+  {
+    "code": "80801107",
+    "title": "DDR6 1 2 3 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3",
+    "note": ""
+  },
+  {
+    "code": "80801108",
+    "title": "DDR6 4 Damaged - Replacement Required",
+    "fix": "gddr6:4",
+    "note": ""
+  },
+  {
+    "code": "80801109",
+    "title": "DDR6 1 4 Damaged - Replacement Required",
+    "fix": "gddr6:1,4",
+    "note": ""
+  },
+  {
+    "code": "8080110A",
+    "title": "DDR6 2 4 Damaged - Replacement Required",
+    "fix": "gddr6:2,4",
+    "note": ""
+  },
+  {
+    "code": "8080110B",
+    "title": "DDR6 1 2 4 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4",
+    "note": ""
+  },
+  {
+    "code": "8080110C",
+    "title": "DDR6 3 4 Damaged - Replacement Required",
+    "fix": "gddr6:3,4",
+    "note": ""
+  },
+  {
+    "code": "8080110D",
+    "title": "DDR6 1 3 4 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4",
+    "note": ""
+  },
+  {
+    "code": "8080110E",
+    "title": "DDR6 2 3 4 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4",
+    "note": ""
+  },
+  {
+    "code": "8080110F",
+    "title": "DDR6 1 2 3 4 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4",
+    "note": ""
+  },
+  {
+    "code": "80801110",
+    "title": "DDR6 5 Damaged - Replacement Required",
+    "fix": "gddr6:5",
+    "note": ""
+  },
+  {
+    "code": "80801111",
+    "title": "DDR6 1 5 Damaged - Replacement Required",
+    "fix": "gddr6:1,5",
+    "note": ""
+  },
+  {
+    "code": "80801112",
+    "title": "DDR6 2 5 Damaged - Replacement Required",
+    "fix": "gddr6:2,5",
+    "note": ""
+  },
+  {
+    "code": "80801113",
+    "title": "DDR6 1 2 5 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,5",
+    "note": ""
+  },
+  {
+    "code": "80801114",
+    "title": "DDR6 3 5 Damaged - Replacement Required",
+    "fix": "gddr6:3,5",
+    "note": ""
+  },
+  {
+    "code": "80801115",
+    "title": "DDR6 1 3 5 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,5",
+    "note": ""
+  },
+  {
+    "code": "80801116",
+    "title": "DDR6 2 3 5 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,5",
+    "note": ""
+  },
+  {
+    "code": "80801117",
+    "title": "DDR6 1 2 3 5 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,5",
+    "note": ""
+  },
+  {
+    "code": "80801118",
+    "title": "DDR6 4 5 Damaged - Replacement Required",
+    "fix": "gddr6:4,5",
+    "note": ""
+  },
+  {
+    "code": "80801119",
+    "title": "DDR6 1 4 5 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,5",
+    "note": ""
+  },
+  {
+    "code": "8080111A",
+    "title": "DDR6 2 4 5 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,5",
+    "note": ""
+  },
+  {
+    "code": "8080111B",
+    "title": "DDR6 1 2 4 5 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,5",
+    "note": ""
+  },
+  {
+    "code": "8080111C",
+    "title": "DDR6 3 4 5 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,5",
+    "note": ""
+  },
+  {
+    "code": "8080111D",
+    "title": "DDR6 1 3 4 5 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,5",
+    "note": ""
+  },
+  {
+    "code": "8080111E",
+    "title": "DDR6 2 3 4 5 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,5",
+    "note": ""
+  },
+  {
+    "code": "8080111F",
+    "title": "DDR6 1 2 3 4 5 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,5",
+    "note": ""
+  },
+  {
+    "code": "80801120",
+    "title": "DDR6 6 Damaged - Replacement Required",
+    "fix": "gddr6:6",
+    "note": ""
+  },
+  {
+    "code": "80801121",
+    "title": "DDR6 1 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,6",
+    "note": ""
+  },
+  {
+    "code": "80801122",
+    "title": "DDR6 2 6 Damaged - Replacement Required",
+    "fix": "gddr6:2,6",
+    "note": ""
+  },
+  {
+    "code": "80801123",
+    "title": "DDR6 1 2 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,6",
+    "note": ""
+  },
+  {
+    "code": "80801124",
+    "title": "DDR6 3 6 Damaged - Replacement Required",
+    "fix": "gddr6:3,6",
+    "note": ""
+  },
+  {
+    "code": "80801125",
+    "title": "DDR6 1 3 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,6",
+    "note": ""
+  },
+  {
+    "code": "80801126",
+    "title": "DDR6 2 3 6 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,6",
+    "note": ""
+  },
+  {
+    "code": "80801127",
+    "title": "DDR6 1 2 3 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,6",
+    "note": ""
+  },
+  {
+    "code": "80801128",
+    "title": "DDR6 4 6 Damaged - Replacement Required",
+    "fix": "gddr6:4,6",
+    "note": ""
+  },
+  {
+    "code": "80801129",
+    "title": "DDR6 1 4 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,6",
+    "note": ""
+  },
+  {
+    "code": "8080112A",
+    "title": "DDR6 2 4 6 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,6",
+    "note": ""
+  },
+  {
+    "code": "8080112B",
+    "title": "DDR6 1 2 4 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,6",
+    "note": ""
+  },
+  {
+    "code": "8080112C",
+    "title": "DDR6 3 4 6 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,6",
+    "note": ""
+  },
+  {
+    "code": "8080112D",
+    "title": "DDR6 1 3 4 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,6",
+    "note": ""
+  },
+  {
+    "code": "8080112E",
+    "title": "DDR6 2 3 4 6 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,6",
+    "note": ""
+  },
+  {
+    "code": "8080112F",
+    "title": "DDR6 1 2 3 4 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,6",
+    "note": ""
+  },
+  {
+    "code": "80801130",
+    "title": "DDR6 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:5,6",
+    "note": ""
+  },
+  {
+    "code": "80801131",
+    "title": "DDR6 1 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801132",
+    "title": "DDR6 2 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:2,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801133",
+    "title": "DDR6 1 2 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801134",
+    "title": "DDR6 3 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:3,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801135",
+    "title": "DDR6 1 3 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801136",
+    "title": "DDR6 2 3 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801137",
+    "title": "DDR6 1 2 3 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801138",
+    "title": "DDR6 4 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:4,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801139",
+    "title": "DDR6 1 4 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,5,6",
+    "note": ""
+  },
+  {
+    "code": "8080113A",
+    "title": "DDR6 2 4 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,5,6",
+    "note": ""
+  },
+  {
+    "code": "8080113B",
+    "title": "DDR6 1 2 4 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,5,6",
+    "note": ""
+  },
+  {
+    "code": "8080113C",
+    "title": "DDR6 3 4 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,5,6",
+    "note": ""
+  },
+  {
+    "code": "8080113D",
+    "title": "DDR6 1 3 4 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,5,6",
+    "note": ""
+  },
+  {
+    "code": "8080113E",
+    "title": "DDR6 2 3 4 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,5,6",
+    "note": ""
+  },
+  {
+    "code": "8080113F",
+    "title": "DDR6 1 2 3 4 5 6 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,5,6",
+    "note": ""
+  },
+  {
+    "code": "80801140",
+    "title": "DDR6 7 Damaged - Replacement Required",
+    "fix": "gddr6:7",
+    "note": ""
+  },
+  {
+    "code": "80801141",
+    "title": "DDR6 1 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,7",
+    "note": ""
+  },
+  {
+    "code": "80801142",
+    "title": "DDR6 2 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,7",
+    "note": ""
+  },
+  {
+    "code": "80801143",
+    "title": "DDR6 1 2 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,7",
+    "note": ""
+  },
+  {
+    "code": "80801144",
+    "title": "DDR6 3 7 Damaged - Replacement Required",
+    "fix": "gddr6:3,7",
+    "note": ""
+  },
+  {
+    "code": "80801145",
+    "title": "DDR6 1 3 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,7",
+    "note": ""
+  },
+  {
+    "code": "80801146",
+    "title": "DDR6 2 3 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,7",
+    "note": ""
+  },
+  {
+    "code": "80801147",
+    "title": "DDR6 1 2 3 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,7",
+    "note": ""
+  },
+  {
+    "code": "80801148",
+    "title": "DDR6 4 7 Damaged - Replacement Required",
+    "fix": "gddr6:4,7",
+    "note": ""
+  },
+  {
+    "code": "80801149",
+    "title": "DDR6 1 4 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,7",
+    "note": ""
+  },
+  {
+    "code": "8080114A",
+    "title": "DDR6 2 4 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,7",
+    "note": ""
+  },
+  {
+    "code": "8080114B",
+    "title": "DDR6 1 2 4 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,7",
+    "note": ""
+  },
+  {
+    "code": "8080114C",
+    "title": "DDR6 3 4 7 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,7",
+    "note": ""
+  },
+  {
+    "code": "8080114D",
+    "title": "DDR6 1 3 4 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,7",
+    "note": ""
+  },
+  {
+    "code": "8080114E",
+    "title": "DDR6 2 3 4 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,7",
+    "note": ""
+  },
+  {
+    "code": "8080114F",
+    "title": "DDR6 1 2 3 4 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,7",
+    "note": ""
+  },
+  {
+    "code": "80801150",
+    "title": "DDR6 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:5,7",
+    "note": ""
+  },
+  {
+    "code": "80801151",
+    "title": "DDR6 1 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801152",
+    "title": "DDR6 2 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801153",
+    "title": "DDR6 1 2 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801154",
+    "title": "DDR6 3 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:3,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801155",
+    "title": "DDR6 1 3 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801156",
+    "title": "DDR6 2 3 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801157",
+    "title": "DDR6 1 2 3 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801158",
+    "title": "DDR6 4 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:4,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801159",
+    "title": "DDR6 1 4 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,5,7",
+    "note": ""
+  },
+  {
+    "code": "8080115A",
+    "title": "DDR6 2 4 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,5,7",
+    "note": ""
+  },
+  {
+    "code": "8080115B",
+    "title": "DDR6 1 2 4 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,5,7",
+    "note": ""
+  },
+  {
+    "code": "8080115C",
+    "title": "DDR6 3 4 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,5,7",
+    "note": ""
+  },
+  {
+    "code": "8080115D",
+    "title": "DDR6 1 3 4 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,5,7",
+    "note": ""
+  },
+  {
+    "code": "8080115E",
+    "title": "DDR6 2 3 4 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,5,7",
+    "note": ""
+  },
+  {
+    "code": "8080115F",
+    "title": "DDR6 1 2 3 4 5 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,5,7",
+    "note": ""
+  },
+  {
+    "code": "80801160",
+    "title": "DDR6 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:6,7",
+    "note": ""
+  },
+  {
+    "code": "80801161",
+    "title": "DDR6 1 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801162",
+    "title": "DDR6 2 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801163",
+    "title": "DDR6 1 2 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801164",
+    "title": "DDR6 3 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:3,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801165",
+    "title": "DDR6 1 3 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801166",
+    "title": "DDR6 2 3 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801167",
+    "title": "DDR6 1 2 3 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801168",
+    "title": "DDR6 4 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:4,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801169",
+    "title": "DDR6 1 4 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080116A",
+    "title": "DDR6 2 4 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080116B",
+    "title": "DDR6 1 2 4 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080116C",
+    "title": "DDR6 3 4 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080116D",
+    "title": "DDR6 1 3 4 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080116E",
+    "title": "DDR6 2 3 4 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080116F",
+    "title": "DDR6 1 2 3 4 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801170",
+    "title": "DDR6 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801171",
+    "title": "DDR6 1 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801172",
+    "title": "DDR6 2 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801173",
+    "title": "DDR6 1 2 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801174",
+    "title": "DDR6 3 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:3,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801175",
+    "title": "DDR6 1 3 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801176",
+    "title": "DDR6 2 3 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801177",
+    "title": "DDR6 1 2 3 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801178",
+    "title": "DDR6 4 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:4,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801179",
+    "title": "DDR6 1 4 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080117A",
+    "title": "DDR6 2 4 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080117B",
+    "title": "DDR6 1 2 4 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080117C",
+    "title": "DDR6 3 4 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080117D",
+    "title": "DDR6 1 3 4 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080117E",
+    "title": "DDR6 2 3 4 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "8080117F",
+    "title": "DDR6 1 2 3 4 5 6 7 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,5,6,7",
+    "note": ""
+  },
+  {
+    "code": "80801180",
+    "title": "DDR6 8 Damaged - Replacement Required",
+    "fix": "gddr6:8",
+    "note": ""
+  },
+  {
+    "code": "80801181",
+    "title": "DDR6 1 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,8",
+    "note": ""
+  },
+  {
+    "code": "80801182",
+    "title": "DDR6 2 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,8",
+    "note": ""
+  },
+  {
+    "code": "80801183",
+    "title": "DDR6 1 2 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,8",
+    "note": ""
+  },
+  {
+    "code": "80801184",
+    "title": "DDR6 3 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,8",
+    "note": ""
+  },
+  {
+    "code": "80801185",
+    "title": "DDR6 1 3 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,8",
+    "note": ""
+  },
+  {
+    "code": "80801186",
+    "title": "DDR6 2 3 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,8",
+    "note": ""
+  },
+  {
+    "code": "80801187",
+    "title": "DDR6 1 2 3 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,8",
+    "note": ""
+  },
+  {
+    "code": "80801188",
+    "title": "DDR6 4 8 Damaged - Replacement Required",
+    "fix": "gddr6:4,8",
+    "note": ""
+  },
+  {
+    "code": "80801189",
+    "title": "DDR6 1 4 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,8",
+    "note": ""
+  },
+  {
+    "code": "8080118A",
+    "title": "DDR6 2 4 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,8",
+    "note": ""
+  },
+  {
+    "code": "8080118B",
+    "title": "DDR6 1 2 4 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,8",
+    "note": ""
+  },
+  {
+    "code": "8080118C",
+    "title": "DDR6 3 4 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,8",
+    "note": ""
+  },
+  {
+    "code": "8080118D",
+    "title": "DDR6 1 3 4 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,8",
+    "note": ""
+  },
+  {
+    "code": "8080118E",
+    "title": "DDR6 2 3 4 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,8",
+    "note": ""
+  },
+  {
+    "code": "8080118F",
+    "title": "DDR6 1 2 3 4 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,8",
+    "note": ""
+  },
+  {
+    "code": "80801190",
+    "title": "DDR6 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:5,8",
+    "note": ""
+  },
+  {
+    "code": "80801191",
+    "title": "DDR6 1 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,5,8",
+    "note": ""
+  },
+  {
+    "code": "80801192",
+    "title": "DDR6 2 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,5,8",
+    "note": ""
+  },
+  {
+    "code": "80801193",
+    "title": "DDR6 1 2 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,5,8",
+    "note": ""
+  },
+  {
+    "code": "80801194",
+    "title": "DDR6 3 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,5,8",
+    "note": ""
+  },
+  {
+    "code": "80801195",
+    "title": "DDR6 1 3 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,5,8",
+    "note": ""
+  },
+  {
+    "code": "80801196",
+    "title": "DDR6 2 3 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,5,8",
+    "note": ""
+  },
+  {
+    "code": "80801197",
+    "title": "DDR6 1 2 3 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,5,8",
+    "note": ""
+  },
+  {
+    "code": "80801198",
+    "title": "DDR6 4 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:4,5,8",
+    "note": ""
+  },
+  {
+    "code": "80801199",
+    "title": "DDR6 1 4 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,5,8",
+    "note": ""
+  },
+  {
+    "code": "8080119A",
+    "title": "DDR6 2 4 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,5,8",
+    "note": ""
+  },
+  {
+    "code": "8080119B",
+    "title": "DDR6 1 2 4 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,5,8",
+    "note": ""
+  },
+  {
+    "code": "8080119C",
+    "title": "DDR6 3 4 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,5,8",
+    "note": ""
+  },
+  {
+    "code": "8080119D",
+    "title": "DDR6 1 3 4 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,5,8",
+    "note": ""
+  },
+  {
+    "code": "8080119E",
+    "title": "DDR6 2 3 4 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,5,8",
+    "note": ""
+  },
+  {
+    "code": "8080119F",
+    "title": "DDR6 1 2 3 4 5 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,5,8",
+    "note": ""
+  },
+  {
+    "code": "808011A0",
+    "title": "DDR6 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A1",
+    "title": "DDR6 1 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A2",
+    "title": "DDR6 2 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A3",
+    "title": "DDR6 1 2 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A4",
+    "title": "DDR6 3 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A5",
+    "title": "DDR6 1 3 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A6",
+    "title": "DDR6 2 3 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A7",
+    "title": "DDR6 1 2 3 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A8",
+    "title": "DDR6 4 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:4,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011A9",
+    "title": "DDR6 1 4 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011AA",
+    "title": "DDR6 2 4 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011AB",
+    "title": "DDR6 1 2 4 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011AC",
+    "title": "DDR6 3 4 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011AD",
+    "title": "DDR6 1 3 4 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011AE",
+    "title": "DDR6 2 3 4 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011AF",
+    "title": "DDR6 1 2 3 4 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B0",
+    "title": "DDR6 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B1",
+    "title": "DDR6 1 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B2",
+    "title": "DDR6 2 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B3",
+    "title": "DDR6 1 2 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B4",
+    "title": "DDR6 3 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B5",
+    "title": "DDR6 1 3 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B6",
+    "title": "DDR6 2 3 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B7",
+    "title": "DDR6 1 2 3 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B8",
+    "title": "DDR6 4 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:4,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011B9",
+    "title": "DDR6 1 4 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011BA",
+    "title": "DDR6 2 4 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011BB",
+    "title": "DDR6 1 2 4 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011BC",
+    "title": "DDR6 3 4 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011BD",
+    "title": "DDR6 1 3 4 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011BE",
+    "title": "DDR6 2 3 4 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011BF",
+    "title": "DDR6 1 2 3 4 5 6 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,5,6,8",
+    "note": ""
+  },
+  {
+    "code": "808011C0",
+    "title": "DDR6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C1",
+    "title": "DDR6 1 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C2",
+    "title": "DDR6 2 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C3",
+    "title": "DDR6 1 2 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C4",
+    "title": "DDR6 3 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C5",
+    "title": "DDR6 1 3 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C6",
+    "title": "DDR6 2 3 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C7",
+    "title": "DDR6 1 2 3 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C8",
+    "title": "DDR6 4 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:4,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011C9",
+    "title": "DDR6 1 4 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011CA",
+    "title": "DDR6 2 4 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011CB",
+    "title": "DDR6 1 2 4 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011CC",
+    "title": "DDR6 3 4 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011CD",
+    "title": "DDR6 1 3 4 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011CE",
+    "title": "DDR6 2 3 4 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011CF",
+    "title": "DDR6 1 2 3 4 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D0",
+    "title": "DDR6 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D1",
+    "title": "DDR6 1 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D2",
+    "title": "DDR6 2 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D3",
+    "title": "DDR6 1 2 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D4",
+    "title": "DDR6 3 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D5",
+    "title": "DDR6 1 3 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D6",
+    "title": "DDR6 2 3 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D7",
+    "title": "DDR6 1 2 3 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D8",
+    "title": "DDR6 4 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:4,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011D9",
+    "title": "DDR6 1 4 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011DA",
+    "title": "DDR6 2 4 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011DB",
+    "title": "DDR6 1 2 4 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011DC",
+    "title": "DDR6 3 4 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011DD",
+    "title": "DDR6 1 3 4 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011DE",
+    "title": "DDR6 2 3 4 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011DF",
+    "title": "DDR6 1 2 3 4 5 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,5,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E0",
+    "title": "DDR6 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E1",
+    "title": "DDR6 1 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E2",
+    "title": "DDR6 2 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E3",
+    "title": "DDR6 1 2 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E4",
+    "title": "DDR6 3 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E5",
+    "title": "DDR6 1 3 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E6",
+    "title": "DDR6 2 3 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E7",
+    "title": "DDR6 1 2 3 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E8",
+    "title": "DDR6 4 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:4,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011E9",
+    "title": "DDR6 1 4 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011EA",
+    "title": "DDR6 2 4 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011EB",
+    "title": "DDR6 1 2 4 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011EC",
+    "title": "DDR6 3 4 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011ED",
+    "title": "DDR6 1 3 4 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011EE",
+    "title": "DDR6 2 3 4 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011EF",
+    "title": "DDR6 1 2 3 4 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F0",
+    "title": "DDR6 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F1",
+    "title": "DDR6 1 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F2",
+    "title": "DDR6 2 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F3",
+    "title": "DDR6 1 2 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F4",
+    "title": "DDR6 3 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F5",
+    "title": "DDR6 1 3 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F6",
+    "title": "DDR6 2 3 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F7",
+    "title": "DDR6 1 2 3 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F8",
+    "title": "DDR6 4 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:4,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011F9",
+    "title": "DDR6 1 4 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,4,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011FA",
+    "title": "DDR6 2 4 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,4,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011FB",
+    "title": "DDR6 1 2 4 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,4,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011FC",
+    "title": "DDR6 3 4 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:3,4,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011FD",
+    "title": "DDR6 1 3 4 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,3,4,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011FE",
+    "title": "DDR6 2 3 4 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:2,3,4,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "808011FF",
+    "title": "DDR6 1 2 3 4 5 6 7 8 Damaged - Replacement Required",
+    "fix": "gddr6:1,2,3,4,5,6,7,8",
+    "note": ""
+  },
+  {
+    "code": "80801510",
+    "title": "Known Unknown 249 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80801520",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "80801580",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80801608",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "80802081",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80802220",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "80802442",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80802471",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80802660",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80802669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80810001",
+    "title": "General Power Failure (Periphery, GDDR6, APU, Data Line Short)",
+    "fix": "uart-gpf",
+    "note": "Older entry: General power failure (periphery)."
+  },
+  {
+    "code": "8081001A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "80830000",
+    "title": "Shutdown or Freeze After SAM_IPL Loaded - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": "Older entry: Shutdown/freeze after loading SAM_IPL: problem with DDR6 data line (replace)."
+  },
+  {
+    "code": "80830018",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "808300F0",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": "Older entry listed this as a \"secure charger\" error."
+  },
+  {
+    "code": "80870003",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "80871001",
+    "title": "DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80871054",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80871055",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80871062",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": "Older entry: SSD controller <-> Syscon data line error (jumper)."
+  },
+  {
+    "code": "80891001",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80892003",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "8089400F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "808B0000",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "808B0027",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "808B0098",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "808B00FF",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "808C3090",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "808C3790",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "808C3F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "808C4E90",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "808C4F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "808D0000",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "808D0002",
+    "title": "Unknown TPM Related Error",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "808E0005",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "808E0109",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "808E829A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "808F0002",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "808F0003",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "80910002",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80910200",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80910800",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80C00114",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "80C0012D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "80C00134",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "80C00136",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "80C00140",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "80D00402",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "86000005",
+    "title": "NOR Corrupt - Regenerate With BwE PS5 NOR Tool",
+    "fix": "uart-nor",
+    "note": ""
+  },
+  {
+    "code": "86000006",
+    "title": "NOR Corrupt - Regenerate With BwE PS5 NOR Tool",
+    "fix": "uart-nor",
+    "note": ""
+  },
+  {
+    "code": "B0082108",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "B0085108",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "B0088108",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "B0FFFFFF",
+    "title": "Known Unknown 104 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "C0010303",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "C0020103",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "C0020203",
+    "title": "APU Not Responding - Trying Init or Reboot - 2",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "C0020303",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "C00C0002",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "C00C0303",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "C0160203",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "C0160303",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "C0810002",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "C0810303",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "C0900002",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "C0900303",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "C0920002",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "E0000001",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "E0000002",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "E0000003",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "E0000004",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "E0000005",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "E0000006",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "E1200000",
+    "title": "Known Unknown 545 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E1201A50",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E1E0061D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E1E0191D",
+    "title": "Known Unknown 581 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E1E01C05",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E1E01D06",
+    "title": "Known Unknown 618 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E2200000",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E2200116",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E2E0191D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E2E01C06",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E2E01D06",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E31218E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E3121F70",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "E312210A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "FFFFFFFF",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12000001",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000002",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000003",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000004",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000005",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000006",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000009",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1200000C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12000016",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000099",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12000551",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000552",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000553",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000554",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000555",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000556",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000559",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1200055C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12000661",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000662",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000663",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000664",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000665",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000666",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12000669",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1200066C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12001501",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12001502",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12001503",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12001504",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12001505",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12001506",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12001509",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1200150C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12006661",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12006662",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12006663",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12006664",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12006665",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12006666",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12006669",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1200666C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12010303",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12010316",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12010399",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12010553",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12010663",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12011503",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12014000",
+    "title": "APU VRM (6 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12014001",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12014002",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12014003",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12014004",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12014005",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12014006",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12014009",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1201400C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12014020",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12014040",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12014103",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12014108",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12014203",
+    "title": "APU Not Responding - Trying Init or Reboot - 2",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12014303",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12014CE4",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q1201600C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12016020",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12016040",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12016108",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12016303",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12016663",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020103",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020116",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020199",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020203",
+    "title": "APU Not Responding - Trying Init or Reboot - 2",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020216",
+    "title": "APU Not Responding - Trying Init or Reboot - 2",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020299",
+    "title": "APU Not Responding - Trying Init or Reboot - 2",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020303",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020316",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020399",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020553",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12020663",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12021503",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12026663",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12033000",
+    "title": "APU VRM (6 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12033001",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12033002",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12033003",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12033004",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12033005",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12033006",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12033009",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1203300C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12033020",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12033040",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12033103",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12033108",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12033203",
+    "title": "APU Not Responding - Trying Init or Reboot - 2",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12033303",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12033CE4",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12050000",
+    "title": "APU VRM (2 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12050016",
+    "title": "APU VRM (2 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12050020",
+    "title": "Known Unknown 304 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12050040",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12050099",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12050550",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12050660",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12051500",
+    "title": "APU VRM (2 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12051520",
+    "title": "Known Unknown 304 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12051540",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12056660",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12060000",
+    "title": "APU VRM (6 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12060016",
+    "title": "APU VRM (6 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12060020",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12060040",
+    "title": "Known Unknown 182 (APU or VRM) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12060099",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12060550",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12060660",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12061500",
+    "title": "APU VRM (6 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12061520",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12061540",
+    "title": "Known Unknown 182 (APU or VRM) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12066660",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12081508",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12082108",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12082116",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12082199",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12082558",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12082668",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12085108",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12085116",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12085199",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12085558",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12085668",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12086668",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12088108",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12088116",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12088199",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12088558",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12088668",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q120915E4",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12096664",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12097554",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12097664",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12097C16",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12097C99",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12097CE4",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q120C0002",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q120C0016",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q120C0099",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q120C0303",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q120C0316",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q120C0399",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q120C0552",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q120C0553",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q120C0662",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q120C0663",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q120C1502",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q120C1503",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q120C6662",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q120C6663",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q1210055C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1210066C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12100E16",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12100E3C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12100E99",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1210153C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1210666C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1211410A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12114203",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12114303",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q1211442C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q121148E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12114E3C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12114F70",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1211610A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12116203",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12116303",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q121168E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12116F70",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1212150A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121550",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121559",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121570",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q121215E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121660",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121669",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121816",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121899",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q121218E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121F16",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121F70",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12121F99",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1212210A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12122116",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12122199",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1212255A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1212266A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12126660",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12126669",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1212666A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12130000",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12130001",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12130002",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12130003",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12130004",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12130005",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12130006",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12130009",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1213000C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12130014",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12130018",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q1213001A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q1213001F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12130020",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12130022",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12130023",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12130024",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12130027",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q12130040",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12130098",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q121300F0",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q121300FF",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12130103",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12130109",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12130114",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12130116",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1213012D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12130134",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12130136",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12130140",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12130200",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12130203",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12130303",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12130402",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1213061D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12130800",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12130E3C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12131001",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12131028",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12131054",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12131055",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12131062",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12131510",
+    "title": "Known Unknown 249 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12131520",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12131580",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12131608",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q121318E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1213191D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12131A50",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12131C05",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12131C06",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12131D06",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12131F70",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12132003",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12132081",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12132108",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1213210A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12132220",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12132442",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12132471",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12132660",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12132669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12133090",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q1213310A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12133203",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12133303",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q1213342C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12133790",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q121338E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12133E3C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12133F70",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12133F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q1213400F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1213442C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12134E8B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12134E90",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12134F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12135108",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12137CE4",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12138108",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1213829A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q1213FFFF",
+    "title": "Known Unknown 104 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1215152C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12154416",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1215442C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12154499",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1215455C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1215466C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q1215666C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12160203",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12160216",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12160299",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12160303",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12160316",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12160399",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12160553",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12160663",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12161503",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12166663",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12200000",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12200016",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12200099",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12200116",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12200199",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12200550",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12200556",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12200660",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12200666",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12201500",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12201516",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12201550",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12201660",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12201A16",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12201A50",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12201A99",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12206660",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12206666",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12214000",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12214116",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12214A50",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12216000",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12216116",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12216A50",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12233000",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12233116",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12233A50",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12514E8B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12516E8B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12533E8B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q125E158B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q125E455B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q125E466B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q125E4E16",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q125E4E8B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q125E4E99",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q125E666B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12800000",
+    "title": "Kernel Panic Shutdown",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12800014",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12800016",
+    "title": "Non-Native TPM 2.0 Chip (After APU Init)",
+    "fix": "uart-tpm-swap",
+    "note": ""
+  },
+  {
+    "code": "Q1280001A",
+    "title": "Non-Native TPM 2.0 Chip (After APU Init)",
+    "fix": "uart-tpm-swap",
+    "note": ""
+  },
+  {
+    "code": "Q1280001F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800022",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800023",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800024",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800099",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800550",
+    "title": "Kernel Panic Shutdown",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12800552",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800553",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800554",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q1280055A",
+    "title": "Non-Native TPM 2.0 Chip (After APU Init)",
+    "fix": "uart-tpm-swap",
+    "note": ""
+  },
+  {
+    "code": "Q1280055F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800660",
+    "title": "Kernel Panic Shutdown",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12800662",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800663",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12800664",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q1280066A",
+    "title": "Non-Native TPM 2.0 Chip (After APU Init)",
+    "fix": "uart-tpm-swap",
+    "note": ""
+  },
+  {
+    "code": "Q1280066F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12801016",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801028",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801099",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801500",
+    "title": "Kernel Panic Shutdown",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12801508",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12801510",
+    "title": "Known Unknown 249 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801514",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12801516",
+    "title": "Kernel Panic Shutdown - Reball APU",
+    "fix": "uart-kernel-reball",
+    "note": ""
+  },
+  {
+    "code": "Q1280151A",
+    "title": "Non-Native TPM 2.0 Chip (After APU Init)",
+    "fix": "uart-tpm-swap",
+    "note": ""
+  },
+  {
+    "code": "Q1280151F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12801520",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12801522",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12801523",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12801524",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12801528",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801542",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801550",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12801558",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12801560",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801569",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801571",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801580",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12801581",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801599",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12801608",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12801616",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12801660",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12801668",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12801699",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12802016",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802081",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802099",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802216",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12802220",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12802299",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12802416",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802442",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802471",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802499",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802550",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802551",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802552",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802559",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802616",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802660",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802661",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802662",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12802699",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12806660",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12806661",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12806662",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12806663",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12806664",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12806668",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12806669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1280666A",
+    "title": "Non-Native TPM 2.0 Chip (After APU Init)",
+    "fix": "uart-tpm-swap",
+    "note": ""
+  },
+  {
+    "code": "Q1280666F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12810001",
+    "title": "General Power Failure (Periphery, GDDR6, APU, Data Line Short)",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12810002",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12810016",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q1281001A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12810099",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12810303",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12810316",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12810399",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12810551",
+    "title": "General Power Failure (Periphery, GDDR6, APU, Data Line Short)",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12810552",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12810553",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q1281055A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12810661",
+    "title": "General Power Failure (Periphery, GDDR6, APU, Data Line Short)",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12810662",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12810663",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q1281066A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12811501",
+    "title": "General Power Failure (Periphery, GDDR6, APU, Data Line Short)",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12811502",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12811503",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q1281151A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12814000",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12814001",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814002",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12814003",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12814005",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q1281400F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814014",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12814018",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q1281401A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q1281401F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12814022",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12814023",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12814024",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12814027",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q12814028",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814054",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814055",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814062",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814081",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814090",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12814098",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q128140F0",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q128140FF",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12814109",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12814220",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q1281429A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12814303",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12814442",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814471",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814510",
+    "title": "Known Unknown 249 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814520",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12814580",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12814608",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12814660",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12814790",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12814E90",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12814F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12816000",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12816005",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q1281601A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q1281601F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12816022",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12816023",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12816024",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12816028",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12816109",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12816220",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q1281629A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12816442",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12816471",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12816510",
+    "title": "Known Unknown 249 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12816520",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12816580",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12816608",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12816660",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12816661",
+    "title": "General Power Failure (Periphery, GDDR6, APU, Data Line Short)",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12816662",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12816663",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12816669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1281666A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12816E90",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12830000",
+    "title": "Shutdown or Freeze After SAM_IPL Loaded - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12830016",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12830018",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12830099",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128300F0",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12830550",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12830558",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12830660",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12830668",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12831500",
+    "title": "Shutdown or Freeze After SAM_IPL Loaded - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12831518",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128315F0",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12833000",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12833001",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833002",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12833003",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12833005",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q1283300F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833014",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12833018",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q1283301A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q1283301F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12833022",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12833023",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12833024",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12833027",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q12833028",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833054",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833055",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833062",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833081",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833090",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12833098",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q128330F0",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q128330FF",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12833109",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12833220",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q1283329A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12833303",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12833442",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833471",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833510",
+    "title": "Known Unknown 249 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833520",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12833580",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12833608",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12833660",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12833790",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12833E90",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12833F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12836660",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12836668",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12870003",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12870016",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12870099",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12870553",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12870663",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12871001",
+    "title": "DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871016",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871054",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871055",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871062",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871099",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871501",
+    "title": "DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871503",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12871551",
+    "title": "DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871552",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871554",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871555",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871562",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871661",
+    "title": "DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871662",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871664",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12871665",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12876661",
+    "title": "DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12876662",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12876663",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12876664",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12876665",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12891001",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12891016",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12891099",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12891501",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12891503",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1289150F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12891551",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12891661",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12892003",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12892016",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12892099",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12892553",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12892663",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1289400F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12894016",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12894099",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1289455F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1289466F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12896661",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12896663",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1289666F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q128B0000",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128B0016",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128B0027",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q128B0098",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q128B0099",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128B00FF",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128B0550",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128B0557",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q128B0558",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q128B055F",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128B0660",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128B0667",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q128B0668",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q128B066F",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128B1500",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128B1527",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q128B1598",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q128B15FF",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128B6660",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128B6667",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q128B6668",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q128B666F",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C1590",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128C3016",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3090",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3099",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3550",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3660",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3716",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3790",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3799",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3F16",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C3F99",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C4550",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128C4660",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128C4E16",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128C4E90",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128C4E99",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128C4F16",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C4F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C4F99",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128C6660",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q128D0000",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128D0016",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128D0099",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128D0550",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128D0660",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128D1500",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128D6660",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0005",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0016",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0099",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0109",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0116",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0199",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0555",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0559",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0665",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E0669",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E1505",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E1509",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E159A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E6665",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E6669",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E666A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E8216",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E8299",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E829A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E855A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128E866A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F0002",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F0003",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F0016",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F0099",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F0552",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F0553",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F0662",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F0663",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F1502",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F1503",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F6662",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q128F6663",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12900002",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900016",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900099",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900303",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900316",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900399",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900552",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900553",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900662",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12900663",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12901502",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12901503",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12906662",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12906663",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12910002",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910016",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910099",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910200",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910216",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910299",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910550",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910552",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910660",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910662",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910800",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910816",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12910899",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12911500",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12911502",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12914002",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12914200",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12914303",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12914800",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12916002",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12916303",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12916660",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12916662",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12920002",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12920016",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12920099",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12920552",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12920662",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12921502",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12926662",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12933002",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12933200",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12933303",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12933800",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12C00114",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C00116",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12C0012D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12C00134",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12C00136",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12C00140",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12C00199",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C00550",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12C00554",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C00556",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12C0055D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12C00660",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12C00664",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C00666",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12C0066D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12C01514",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C0152D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12C01534",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12C01536",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12C01540",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12C06660",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12C06664",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C06666",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12C0666D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12C14114",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C1412D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12C14134",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12C14136",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12C14140",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12C16114",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C33114",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12C3312D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12C33134",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12C33136",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12C33140",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12D00402",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12D00416",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12D00499",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12D00552",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12D00662",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12D01502",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12D06662",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12D14402",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12D33402",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12E0055D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E00616",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E0061D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E0066D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E00699",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01505",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01506",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E0151D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01555",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01556",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E0155D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01665",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01666",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E0166D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01916",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E0191D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01999",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01C05",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01C06",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01C16",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01C99",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01D06",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01D16",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E01D99",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E06665",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E06666",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E0666D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E1461D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E1491D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E14C05",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E14C06",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E14D06",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E1661D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E1691D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E16C05",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E16C06",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E16D06",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E3361D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E3391D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E33C05",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E33C06",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12E33D06",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12F14FFF",
+    "title": "Known Unknown 104 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12F16FFF",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12F3366F",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12F33FFF",
+    "title": "Known Unknown 104 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0000",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0001",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0002",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0003",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0004",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0005",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0006",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0009",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q12FF000C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0014",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0018",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF001A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12FF001F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0020",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0022",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0023",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0024",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0027",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0040",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0098",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF00F0",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q12FF00FF",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0103",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0109",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0114",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0116",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF012D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0134",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0136",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0140",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0200",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0203",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0303",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0402",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF061D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0800",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF0E3C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1001",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1028",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1054",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1055",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1062",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1510",
+    "title": "Known Unknown 249 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1520",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1580",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF15FF",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1608",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q12FF18E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF191D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1A50",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1C05",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1C06",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1D06",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF1F70",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF2003",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF2081",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF2108",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12FF210A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF2220",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF2442",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF2471",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF2660",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF2669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF3090",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF3790",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF3F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF400F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q12FF442C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12FF4E8B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q12FF4E90",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q12FF4F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF5108",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12FF666F",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12FF7CE4",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q12FF8108",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12FF829A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q12FFF55F",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12FFF66F",
+    "title": "Known Unknown 104 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q12FFF699",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12FFFF16",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12FFFF99",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q12FFFFFF",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  },
+  {
+    "code": "Q13000001",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q13000002",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q13000003",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q13000004",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q13000005",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q13000006",
+    "title": "Southbridge Issue - Cannot Read Errors - Wait & Retry",
+    "fix": "uart-southbridge",
+    "note": ""
+  },
+  {
+    "code": "Q13000009",
+    "title": "Unexpected Power Cut or Shutdown Failure",
+    "fix": "uart-powercut",
+    "note": ""
+  },
+  {
+    "code": "Q1300000C",
+    "title": "Known Unknown 303 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13010303",
+    "title": "Known Unknown 525 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q13020103",
+    "title": "APU Not Responding - Trying Init or Reboot - 1",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q13020203",
+    "title": "APU Not Responding - Trying Init or Reboot - 2",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q13020303",
+    "title": "APU Not Responding - Trying Init or Reboot - 3",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q13050000",
+    "title": "APU VRM (2 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q13050020",
+    "title": "Known Unknown 304 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13050040",
+    "title": "Known Unknown 370 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13060000",
+    "title": "APU VRM (6 Phases) Power Fail",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q13060020",
+    "title": "Known Unknown 386 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13060040",
+    "title": "Known Unknown 182 (APU or VRM) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q13082108",
+    "title": "Known Unknown 866 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q13085108",
+    "title": "Known Unknown 519 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q13088108",
+    "title": "Known Unknown 810 (Chip or Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q13097CE4",
+    "title": "Known Unknown 955 (APU Power) - Report Findings",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q130C0002",
+    "title": "VRM Controller Failure",
+    "fix": "uart-vrm",
+    "note": ""
+  },
+  {
+    "code": "Q130C0303",
+    "title": "Known Unknown 789 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q13100E3C",
+    "title": "Known Unknown 908 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q131218E9",
+    "title": "Known Unknown 680 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13121F70",
+    "title": "Known Unknown 755 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1312210A",
+    "title": "Known Unknown 759 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q1315442C",
+    "title": "Known Unknown 889 - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q13160203",
+    "title": "Known Unknown 203 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q13160303",
+    "title": "Known Unknown 238 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q13200000",
+    "title": "Known Unknown 623 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13200116",
+    "title": "Known Unknown 637 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13201A50",
+    "title": "Known Unknown 568 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q135E4E8B",
+    "title": "Known Unknown 163 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13800000",
+    "title": "Kernel Panic Shutdown",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q13800014",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q1380001A",
+    "title": "Non-Native TPM 2.0 Chip (After APU Init)",
+    "fix": "uart-tpm-swap",
+    "note": ""
+  },
+  {
+    "code": "Q1380001F",
+    "title": "Known Unknown 408 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13800022",
+    "title": "Known Unknown 412 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13800023",
+    "title": "Known Unknown 414 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13800024",
+    "title": "Known Unknown 426 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13801028",
+    "title": "Known Unknown 195 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13801510",
+    "title": "Known Unknown 249 (SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13801520",
+    "title": "Known Unknown 855 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q13801580",
+    "title": "Known Unknown 444 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13801608",
+    "title": "Known Unknown 841 (Kernel) - Report Findings",
+    "fix": "uart-kernel",
+    "note": ""
+  },
+  {
+    "code": "Q13802081",
+    "title": "SSD Controller (Co-Processor) <-> APU Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13802220",
+    "title": "Known Unknown 470 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q13802442",
+    "title": "Known Unknown 821 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13802471",
+    "title": "Known Unknown 811 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13802660",
+    "title": "Known Unknown 791 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13802669",
+    "title": "Known Unknown 831 (General Power Failure - DDR/SSD) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13810001",
+    "title": "General Power Failure (Periphery, GDDR6, APU, Data Line Short)",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q13810002",
+    "title": "HDMI IC Problem or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q1381001A",
+    "title": "Known Unknown 769 (General Power Failure) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q13810303",
+    "title": "HDMI IC Problem or Data Line Short or Power Failure",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q13830000",
+    "title": "Shutdown or Freeze After SAM_IPL Loaded - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q13830018",
+    "title": "Known Unknown 846 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q138300F0",
+    "title": "Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q13870003",
+    "title": "Post Secure Loader Error",
+    "fix": "uart-loader",
+    "note": ""
+  },
+  {
+    "code": "Q13871001",
+    "title": "DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13871054",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13871055",
+    "title": "SSD Banks IO Error Between SSD Controller",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13871062",
+    "title": "SSD Controller <-> Syscon (Bridge) Data Line Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13891001",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13892003",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q1389400F",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q138B0000",
+    "title": "Known Unknown 474 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q138B0027",
+    "title": "Power Short 5V Line (F7002)",
+    "fix": "uart-5v",
+    "note": ""
+  },
+  {
+    "code": "Q138B0098",
+    "title": "DDR4 Error (Communication Issue)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q138B00FF",
+    "title": "Known Unknown 823 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q138C3090",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q138C3790",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q138C3F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q138C4E90",
+    "title": "Known Unknown 516 (Power or Short) - Report Findings",
+    "fix": "uart-short",
+    "note": ""
+  },
+  {
+    "code": "Q138C4F90",
+    "title": "Power Failure - PWM or Unspecific",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q138D0000",
+    "title": "Known Unknown 790 (Power) - Report Findings",
+    "fix": "uart-pwm",
+    "note": ""
+  },
+  {
+    "code": "Q138E0005",
+    "title": "Known Unknown 125 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q138E0109",
+    "title": "Known Unknown 118 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q138E829A",
+    "title": "Known Unknown 116 (TPM) - Report Findings",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q138F0002",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q138F0003",
+    "title": "TPM 2.0 chip or Power Failure",
+    "fix": "uart-tpm",
+    "note": ""
+  },
+  {
+    "code": "Q13900002",
+    "title": "Known Unknown 174 (HDMI) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q13900303",
+    "title": "Known Unknown 251 (HDMI->APU) - Report Findings",
+    "fix": "uart-hdmi",
+    "note": ""
+  },
+  {
+    "code": "Q13910002",
+    "title": "Known Unknown 114 (SSD Controller) - Report Findings",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13910200",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13910800",
+    "title": "SSD Controller or DDR4 Error (Power Failure or Short Circuit)",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13920002",
+    "title": "Known Unknown 544 (APU) - Report Findings",
+    "fix": "uart-apu",
+    "note": ""
+  },
+  {
+    "code": "Q13C00114",
+    "title": "Known Unknown 779 (General Power Failure - SSD/APU Line) - Report Findings",
+    "fix": "uart-gpf",
+    "note": ""
+  },
+  {
+    "code": "Q13C0012D",
+    "title": "Known Unknown 953 (Data) - Report Findings",
+    "fix": "uart-unknown",
+    "note": ""
+  },
+  {
+    "code": "Q13C00134",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13C00136",
+    "title": "WI-FI or BT Problem or Power Failure",
+    "fix": "uart-wifi",
+    "note": ""
+  },
+  {
+    "code": "Q13C00140",
+    "title": "APU Freeze (No Response) - GDDR6 Data Line Issue (Replace)",
+    "fix": "uart-gddr6",
+    "note": ""
+  },
+  {
+    "code": "Q13D00402",
+    "title": "SSD Banks Error",
+    "fix": "uart-ssd",
+    "note": ""
+  },
+  {
+    "code": "Q13E0061D",
+    "title": "Known Unknown 576 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13E0191D",
+    "title": "Known Unknown 644 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13E01C05",
+    "title": "Known Unknown 604 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13E01C06",
+    "title": "Known Unknown 653 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13E01D06",
+    "title": "Known Unknown 673 (Rare) - Report Immediately",
+    "fix": "uart-rare",
+    "note": ""
+  },
+  {
+    "code": "Q13FFFFFF",
+    "title": "No Error",
+    "fix": "uart-noerror",
+    "note": ""
+  }
+]

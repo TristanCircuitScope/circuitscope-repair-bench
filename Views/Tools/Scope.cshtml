@@ -1,0 +1,160 @@
+@{
+    ViewData["Title"] = "Oscilloscope";
+    
+}
+<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<style>
+  .sc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1rem; align-items: start; }
+  @@media (max-width: 1050px) { .sc-wrap { grid-template-columns: 1fr; } }
+  @@media (max-width: 1050px) { .sc-side { display: contents; } .sc-side > .tq-card { order: 5; } .sc-side > .tq-card:first-child { order: -1; } }
+  .sc-screen { position: relative; }
+  .sc-cv { width: 100%; aspect-ratio: 10 / 7; display: block; background: #05070a; border: 1px solid var(--border); border-radius: 8px; touch-action: none; cursor: crosshair; }
+  .sc-bar { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; margin-top: .5rem; }
+  .sc-bar .sep { width: 1px; align-self: stretch; background: var(--border); margin: 0 .2rem; }
+  .sc-bar select, .sc-bar input { width: auto; }
+  .sc-run.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .sc-chs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .5rem; margin-top: .6rem; }
+  .sc-ch { border: 1px solid var(--border); border-radius: 8px; padding: .45rem .55rem; font-size: .82rem; }
+  .sc-ch header { display: flex; align-items: center; gap: .4rem; font-weight: 700; }
+  .sc-ch header i { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; }
+  .sc-ch .row { display: flex; gap: .3rem; align-items: center; margin-top: .3rem; flex-wrap: wrap; }
+  .sc-meas { width: 100%; font-size: .82rem; border-collapse: collapse; margin-top: .3rem; }
+  .sc-meas td { padding: .12rem .3rem; border-bottom: 1px solid var(--border); font-family: ui-monospace, monospace; }
+  .sc-meas td:first-child { font-family: inherit; color: var(--text3); }
+  .sc-cur { font: .8rem ui-monospace, monospace; color: var(--text2); min-height: 1.2em; margin-top: .3rem; }
+  .sc-side label { font-size: .78rem; color: var(--text3); display: block; margin: .5rem 0 .15rem; }
+  .sc-msg { font-size: .82rem; color: var(--text3); min-height: 1.2em; margin-top: .4rem; }
+  .sc-flag { font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; background: var(--bg4); color: var(--text2); }
+  .sc-flag.on { background: rgba(22,163,74,.16); color: #22c55e; } .sc-flag.warn { background: rgba(217,119,6,.16); color: #f59e0b; }
+  .sc-shot img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
+  .sc-cam { position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; }
+  .sc-cam > div { background: var(--bg2); border-radius: 12px; padding: 1rem; width: min(640px, 94vw); }
+  .sc-cam video { width: 100%; border-radius: 8px; background: #000; }
+  body.cs-embed .sc-wrap { grid-template-columns: 1fr; }
+</style>
+
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-wave-square"></i> Oscilloscope</h1>
+      <p class="page-subtitle">See your scope's waveforms in the browser — trigger, cursors, measurements and a spectrum — and save them with your repair. Works with bench scopes over USB, a Hantek 6022 USB scope, or a sound card for slow signals.</p>
+    </div>
+  </div>
+  
+
+  <div class="sc-wrap">
+    <div>
+      <div class="tq-card">
+        <div class="sc-screen"><canvas class="sc-cv" id="scCv"></canvas></div>
+        <div class="sc-bar">
+          <button type="button" class="btn btn-sm btn-secondary sc-run" id="scRun" disabled><i class="fas fa-play"></i> Run</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="scSingle" disabled title="Capture once, on the next trigger"><i class="fas fa-forward-step"></i> Single</button>
+          <span class="sep"></span>
+          <select class="form-select form-select-sm" id="scMode" title="What the screen shows"><option value="time">Waveform</option><option value="xy">X-Y (CH1 vs CH2)</option><option value="fft">Spectrum (FFT)</option></select>
+          <select class="form-select form-select-sm" id="scTdiv" title="Time per division"></select>
+          <span class="sep"></span>
+          <span style="font-size:.8rem;">Trigger</span>
+          <select class="form-select form-select-sm" id="scTrig" title="Trigger: wait for the signal to cross the level"><option value="auto">Auto</option><option value="normal">Normal</option><option value="off">Free run</option></select>
+          <select class="form-select form-select-sm" id="scTrigCh" title="Trigger channel"></select>
+          <select class="form-select form-select-sm" id="scEdge" title="Edge"><option value="1">↑ rising</option><option value="0">↓ falling</option></select>
+          <input class="form-control form-control-sm" id="scLevel" style="width:5.5rem;" inputmode="decimal" placeholder="level V" title="Trigger level in volts (blank = middle of the signal)" />
+          <span class="sc-flag" id="scTrigd">—</span>
+        </div>
+        <div class="sc-cur" id="scCur">Click the screen to place cursor A, shift-click (or long-press) for cursor B. Double-click clears them.</div>
+        <div class="sc-chs" id="scChs"></div>
+      </div>
+
+      <div class="tq-card">
+        <h2><i class="fas fa-floppy-disk"></i> Keep this</h2>
+        <div class="sc-bar" id="scActs">
+          <input class="form-control form-control-sm" id="scName" placeholder="What it is — e.g. 'PP1V8 ripple, board on'" style="flex:1;min-width:12rem;" maxlength="120" />
+          <button type="button" class="btn btn-sm btn-secondary" id="scPng" disabled><i class="fas fa-image"></i> Picture</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="scCsv" disabled><i class="fas fa-file-csv"></i> CSV</button>
+          <button type="button" class="btn btn-sm btn-success" id="scSave" disabled><i class="fas fa-floppy-disk"></i> Save to repair</button>
+        </div>
+        <div class="sc-msg" id="scSaved"></div>
+      </div>
+
+      <div class="tq-card sc-shot">
+        <h2><i class="fas fa-camera"></i> Scope screenshot</h2>
+        <p class="tq-note" style="margin-top:0;" data-guide>Grab the scope's own screen over USB, or add a picture of it — a screenshot file, or a photo from any camera on this computer.</p>
+        <div class="sc-bar">
+          <button type="button" class="btn btn-sm btn-secondary" id="scGrab" hidden><i class="fas fa-download"></i> From the scope</button>
+          <label class="btn btn-sm btn-secondary" style="margin:0;"><i class="fas fa-folder-open"></i> A picture file<input type="file" id="scFile" accept="image/*" hidden /></label>
+          <button type="button" class="btn btn-sm btn-secondary" id="scSnap"><i class="fas fa-camera"></i> Camera</button>
+        </div>
+        <div id="scShotBox" style="margin-top:.6rem;" hidden>
+          <img id="scShot" alt="Scope screenshot" />
+          <div class="sc-bar" id="scShotActs"><button type="button" class="btn btn-sm btn-secondary" id="scShotDl"><i class="fas fa-download"></i> Download</button></div>
+        </div>
+        <div class="sc-msg" id="scShotMsg"></div>
+      </div>
+    </div>
+
+    <div class="sc-side">
+      <div class="tq-card">
+        <h2><i class="fas fa-plug"></i> Scope <span id="scDot" data-app-dot style="margin-left:auto;" class="sc-flag">off</span></h2>
+        <label for="scKind">Connection</label>
+        <select class="form-select form-select-sm" id="scKind"></select>
+        <div class="tq-note" id="scKindHint" style="margin-top:.3rem;"></div>
+        <div id="scHantek" hidden>
+          <label for="scRate">Sample rate</label><select class="form-select form-select-sm" id="scRate"></select>
+          <label for="scRange1">CH1 input range</label><select class="form-select form-select-sm" id="scRange1"></select>
+          <label for="scRange2">CH2 input range</label><select class="form-select form-select-sm" id="scRange2"></select>
+        </div>
+        <div id="scSound" hidden>
+          <label for="scMic">Input</label><select class="form-select form-select-sm" id="scMic"><option value="">Default input</option></select>
+          <label for="scCal">Volts for full scale (calibration)</label><input class="form-control form-control-sm" id="scCal" inputmode="decimal" value="1" />
+          <p class="tq-note" style="color:#f59e0b;">A sound card input takes about 1 V at most and has no protection. Never connect it to mains, a power supply or anything above a few volts without a proper probe divider.</p>
+        </div>
+        <div class="sc-bar" style="margin-top:.7rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="scConnect"><i class="fas fa-link"></i> Connect</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="scDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
+        </div>
+        <div id="scRemote" hidden>
+          <label>On the scope itself</label>
+          <div class="sc-bar" style="margin-top:0;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-r="run">Run</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-r="stop">Stop</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-r="single">Single</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-r="auto">Auto set</button>
+          </div>
+        </div>
+        <div class="sc-msg" id="scStatus" data-app-status></div>
+      </div>
+      <div class="tq-card" data-guide>
+        <h2><i class="fas fa-circle-info"></i> What works</h2>
+        <ul class="tq-steps">
+          <li><b>Rigol</b> DS1000Z, DS2000, MSO5000, DHO800/900/1000 — waveforms, screenshots, run/stop.</li>
+          <li><b>Siglent</b> SDS1000X-E, SDS2000X — waveforms, screenshots, run/stop.</li>
+          <li><b>Keysight / Agilent</b> InfiniiVision (DSOX, MSOX) — waveforms, screenshots, run/stop.</li>
+          <li><b>Hantek 6022BE / 6022BL</b> — the page runs it directly, two channels up to 48 MS/s.</li>
+          <li><b>A sound card</b> — slow AC signals (about 20 Hz–20 kHz), e.g. audio paths and speaker lines.</li>
+          <li><b>Any other scope</b> — add a screenshot or a photo of its screen.</li>
+        </ul>
+        <p class="tq-note">USB scopes need Chrome or Edge on a computer; on Windows, give the scope the WinUSB driver with <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> first.</p>
+        
+      </div>
+    </div>
+  </div>
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <ul>
+      <li>Hantek 6022BE / 6022BL: the open-source firmware and protocol from <a href="https://github.com/Ho-Ro/Hantek6022API" target="_blank" rel="noopener">Ho-Ro/Hantek6022API</a> (GPL-3.0) — the firmware is used unchanged.</li>
+      <li>Rigol, Keysight / Agilent and Siglent bench scopes: SCPI commands from the makers' programming guides.</li>
+      <li>On Windows, USB scopes need the WinUSB driver — <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> sets it up.</li>
+      <li>Talking to scopes: the browser's <a href="https://wicg.github.io/webusb/" target="_blank" rel="noopener">WebUSB</a> and <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial</a> APIs.</li>
+    </ul>
+    <p>This tool is original code, built on what these people and projects worked out and published — thank you.</p>
+  </section>
+</div>
+
+@section Scripts {
+  <script src="~/js/bench.js?v=1"></script>
+  <script src="~/js/live-relay.js?v=1"></script>
+  <script src="~/js/usbtmc.js?v=1"></script>
+  <script src="~/js/hantek6022-fw.js?v=1"></script>
+  <script src="~/js/scope-devices.js?v=1"></script>
+  <script src="~/js/tool-scope.js?v=2" defer></script>
+}

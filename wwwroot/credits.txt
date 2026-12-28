@@ -1,0 +1,59 @@
+CircuitScope OBS Repair Bench - credits and licences
+
+Copyright (C) 2026 CircuitScope. Released under the GNU General Public License version 3.
+There is no warranty. The full licence is in the LICENSE file and at https://www.gnu.org/licenses/gpl-3.0.html
+Source code: search GitHub for circuitscope-repair-bench, or ask at https://circuitscope.co.uk/contact
+
+This app is not made, approved or endorsed by the OBS Project, Sony, Microsoft, Nintendo, Twitch or YouTube.
+
+Code and data included or adapted
+  PS5 UART commands and PS5 error code list: PS5 NOR Modifier by TheCod3r (GPL-2.0)
+    https://github.com/TheCod3rYouTube/PS5NorModifier
+  Hantek 6022BE and 6022BL firmware: Ho-Ro/Hantek6022API (GPL-3.0), used unchanged, built with fx2lib (LGPL)
+    https://github.com/Ho-Ro/Hantek6022API
+  Flash chip list and programmer protocols: flashrom (GPL-2.0-or-later)
+    https://github.com/flashrom/flashrom
+  DualSense adaptive trigger effects: TriggerEffectGenerator by John "Nielk1" Klein (MIT)
+    https://gist.github.com/Nielk1/6d54cc2c00d2201ccb8c2720ad7538db
+  PlayStation controller calibration: DualShock Calibration GUI by the_al and contributors (MIT)
+    https://github.com/dualshock-tools/dualshock-tools.github.io
+  Xbox POST codes: Xbox One Research Project (MIT)
+    https://github.com/xboxoneresearch/errorcodes  and  https://github.com/xboxoneresearch/PicoDurangoPOST
+  QR codes: qrcode-generator by Kazuhiko Arase (MIT)  https://github.com/kazuhikoarase/qrcode-generator
+  QR code reading: jsQR (Apache-2.0, see lib/qr/LICENSE-jsQR.txt)  https://github.com/cozmo/jsQR
+  Bootstrap (MIT)  https://getbootstrap.com
+  Font Awesome Free (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT)  https://fontawesome.com
+  Open Sans and Titillium Web fonts (SIL OFL 1.1)
+  Atkinson Hyperlegible font, Braille Institute of America (SIL OFL 1.1, see css/OFL-Atkinson-Hyperlegible.txt)
+  OpenDyslexic font, Abbie Gonzalez (SIL OFL 1.1, see css/OFL-OpenDyslexic.txt)
+  .NET and Microsoft.Data.Sqlite (MIT)  https://github.com/dotnet
+  SQLitePCLRaw (Apache-2.0)  https://github.com/ericsink/SQLitePCL.raw
+  SQLite (public domain)  https://sqlite.org
+
+Verkly: the two pictures in img/verkly are from https://verkly.app and belong to its owner. They are not covered by the GPL.
+
+Published work the tools are based on
+  Controllers: W3C Gamepad API; Linux kernel hid-playstation, hid-sony and hid-nintendo drivers;
+    Nintendo Switch reverse-engineering notes by dekuNukem and contributors; WiiBrew; the USB ID list
+  Multimeters: DeanCording/owonb35; inflex/owon-b35; ludwich66/Bluetooth-DMM; bendtherules;
+    mwuertinger/ut61ep; ljakob/unit_ut61eplus; Bo-M/ut61e_py; sigrok; ssocr by Erik Auerswald
+  Power supplies and USB meters: sigrok; Baldanos/rd6006; baryluk/fnirsi-usb-power-data-logger
+  PS3: psdevwiki; db260179/ps3syscon; MrYadro/go-ps3syscon
+  PS4: psdevwiki
+  Xbox 360: free60; DrSchottky/POSTduino
+  Pico flash programmer firmware: pico-serprog by stacksmashing
+  Oscilloscopes: SCPI commands from the Rigol, Siglent and Keysight programming guides
+  Dump checks: psdevwiki; free60
+
+MIT licence (applies to the parts marked MIT above; copyright their respective authors)
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions: The above copyright notice and this
+  permission notice shall be included in all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+  NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+  OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
