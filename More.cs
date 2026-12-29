@@ -18,6 +18,7 @@ public sealed class Updates(Store store, Live live) : BackgroundService
     public string? Repo { get; private set; }
     public string? Newest { get; private set; }
     public DateTime? Checked { get; private set; }
+    public string? TwitchClient { get; private set; }
 
     bool On => (bool?)(store.Setting("updates") as JsonObject)?["on"] != false;
     static Version Three(Version v) => new(v.Major, v.Minor, Math.Max(0, v.Build));
@@ -44,7 +45,9 @@ public sealed class Updates(Store store, Live live) : BackgroundService
                 using var r = await _http.SendAsync(q, ct);
                 return r.IsSuccessStatusCode ? JsonNode.Parse(await r.Content.ReadAsStringAsync(ct)) as JsonObject : null;
             }
-            var repo = (await Get(Pointer))?["repo"]?.ToString() ?? "";
+            var pointer = await Get(Pointer);
+            if (pointer?["twitch"]?.ToString() is { } tw && Regex.IsMatch(tw, "^[a-z0-9]{20,40}$")) TwitchClient = tw;
+            var repo = pointer?["repo"]?.ToString() ?? "";
             if (!Regex.IsMatch(repo, "^[A-Za-z0-9-]{1,39}/circuitscope-repair-bench$")) return "There is no update address yet.";
             Repo = repo;
             var tag = (await Get(GitHub + "repos/" + repo + "/releases/latest"))?["tag_name"]?.ToString().TrimStart('v') ?? "";
@@ -73,7 +76,7 @@ public sealed class Updates(Store store, Live live) : BackgroundService
 }
 
 [ApiController, Route("api")]
-public sealed class MoreController(Store store, Live live, Obs obs, Social social, Updates updates, Actions actions, Hotkeys keys, SceneWatch scenes, IWebHostEnvironment env, ILogger<MoreController> log) : ControllerBase
+public sealed class MoreController(Store store, Live live, Obs obs, Social social, Updates updates, Actions actions, Hotkeys keys, ObsLink scenes, IWebHostEnvironment env, ILogger<MoreController> log) : ControllerBase
 {
     static IActionResult J(JsonNode? n) => new ContentResult { Content = n?.ToJsonString() ?? "null", ContentType = "application/json" };
     static IActionResult Ok2(object? extra = null) => new JsonResult(new { ok = true, value = extra });
@@ -82,12 +85,17 @@ public sealed class MoreController(Store store, Live live, Obs obs, Social socia
     [HttpGet("update")] public IActionResult Update() => J(updates.State());
     [HttpPost("update")] public async Task<IActionResult> CheckNow(CancellationToken ct) => await updates.Check(ct) is string e ? No(e) : J(updates.State());
 
+    [HttpPost("bench")] public IActionResult Bench([FromBody] JsonObject body) => actions.Bench((string?)body["id"] ?? "") ? Ok2() : No("That bench layout no longer exists.");
+    [HttpDelete("bench")] public IActionResult BenchReset() { store.SaveSetting("benches", null); live.Send("benches", null); return Ok2(); }
+    [HttpPost("obs/scene")] public async Task<IActionResult> Scene([FromBody] JsonObject body) { await obs.Scene((string?)body["name"] ?? ""); return Ok2(); }
+
     [HttpGet("backups")] public IActionResult Backups() => J(store.Backups());
 
     [HttpPost("backups/restore")]
     public IActionResult Restore([FromBody] JsonObject body)
     {
         if (store.Restore((string?)body["name"] ?? "") is string e) return No(e);
+        Benches.Upgrade(store);
         actions.Push();
         live.Send("ui", store.Setting("ui")?.DeepClone());
         keys.Reload();
@@ -168,6 +176,8 @@ public sealed class MoreController(Store store, Live live, Obs obs, Social socia
     [HttpPost("do/{what}")] public async Task<IActionResult> Do(string what) => await actions.Do(what) is string e ? No(e) : Ok2();
     [HttpGet("keys/state")] public IActionResult KeyState() => J(keys.State());
     [HttpGet("scenes/state")] public IActionResult SceneState() => J(new JsonObject { ["status"] = scenes.Status, ["scene"] = scenes.Scene });
+    [HttpGet("obs/link")] public IActionResult Link() => J(scenes.State());
+    [HttpPost("obs/turn-on")] public async Task<IActionResult> TurnOn() { var e = await scenes.TurnOn(); return e == null ? J(scenes.State()) : No(e); }
 
     [HttpGet("verkly")]
     public IActionResult Verkly()

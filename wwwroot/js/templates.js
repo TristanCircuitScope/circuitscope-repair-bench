@@ -34,7 +34,8 @@ const TEMPLATES={
   Terminal:tpl({bg:'#04120a',box:'#02190d',line:'#1f8f4a',head:'#5cff9a',ink:'#b6ffd0',boxtext:'#5cff9a',label:'#2fae62',accent:'#ffe45c',ok:'#5cff9a',brbtext:'#5cff9a'},{...pat('scan','#1f8f4a',100,3,30),...face('Consolas','Consolas','bold'),alpha:94,baralpha:94,edge:5,edgecol:'#1f8f4a',radius:20,barradius:20}),
   Carbon:tpl({bg:'#23262c',box:'#0e1013',line:'#565d68',head:'#f1f3f5',ink:'#e3e6ea',label:'#aab1bb',accent:'#ff5a3c',ok:'#5fd48a',pill:'#ffffff'},{...pat('carbon','#31363e',110,3,100),alpha:97,baralpha:97,edge:8,edgecol:'#ff5a3c'}),
   Arcade:tpl({box:'#160b38',line:'#ffd84d',head:'#ffffff',ink:'#f3ecff',label:'#8be9fd',accent:'#ffd84d',ok:'#50fa7b'},{...grad('#3b1a8f','#0b1e5b',160),...pat('bricks','#ffffff',90,3,13),alpha:95,baralpha:95,edge:12,edgecol:'#ff4fa3',radius:15,barradius:15})}};
-const STAY=['wgpat','pos','size','ox','oy','bar','barpos','barsize','bary','bug','logopos','logosize','logoalpha','logox','logoy','brbsize','trans','speed','hide','headsize','bodysize','bartextsize'];
+for(const g of Object.values(TEMPLATES))for(const n in g)g[n]=upgradeLook(g[n],true);
+const STAY=['logotext','logotextpos','logotextbox','pos','size','ox','oy','bar','barpos','barsize','bary','bug','logopos','logosize','logoalpha','logox','logoy','brbsize','trans','speed','hide','headsize','bodysize'];
 const LAYOUTS={
  'Ticket on the left':{look:{pos:'bottom-left',size:100,barpos:'bottom',logopos:'top-right'}},
  'Ticket on the right':{look:{pos:'bottom-right',size:100,barpos:'bottom',logopos:'top-left'},live:'top-right'},

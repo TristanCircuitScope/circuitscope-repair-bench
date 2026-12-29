@@ -32,6 +32,7 @@
         while ((i = self.buf.search(/\r?\n|\r/)) >= 0) {
           var line = self.buf.slice(0, i); self.buf = self.buf.slice(i + (self.buf.charAt(i) === '\r' && self.buf.charAt(i + 1) === '\n' ? 2 : 1));
           if (!line.length) continue;
+          window.dispatchEvent(new CustomEvent('uart-line', { detail: line }));
           if (self.onLine) self.onLine(line);
           if (self.waiters.length) self.waiters.shift()(line); else { self.lines.push(line); if (self.lines.length > 500) self.lines.shift(); }
         }

@@ -105,19 +105,9 @@
     </div>
 
   </div>
-  <section class="cs-credits" aria-label="Sources and credits">
-    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
-    <ul>
-      <li>Reading the POST bus: <a href="https://github.com/xboxoneresearch/PicoDurangoPOST" target="_blank" rel="noopener">PicoDurangoPOST</a> by the Xbox One Research Project (MIT).</li>
-      <li>What the codes mean: the <a href="https://github.com/xboxoneresearch/errorcodes" target="_blank" rel="noopener">xboxresearch error code list</a> (MIT, © 2025 Xbox One Research Project) — also at <a href="https://errors.xboxresearch.com" target="_blank" rel="noopener">errors.xboxresearch.com</a>.</li>
-      <li>How POST codes work: <a href="https://xboxoneresearch.github.io/wiki/hardware/post/" target="_blank" rel="noopener">xboxresearch wiki — POST bus</a>.</li>
-      <li>Prefer a desktop app? Their <a href="https://github.com/xboxoneresearch/XboxPostcodeMonitor" target="_blank" rel="noopener">XboxPostcodeMonitor</a> does the same on Windows, macOS and Linux.</li>
-    </ul>
-    <p>This page is original code. Thank you to the Xbox One Research Project.</p>
-  </section>
 </div>
 
 @section Scripts {
 <script>window.UART_CFG = { mode: 'xbox' };</script>
-<script src="~/js/uart-tools.js?v=7"></script>
+<script src="/js/uart-tools.js?v=@RepairBench.ApiController.Build"></script>
 }

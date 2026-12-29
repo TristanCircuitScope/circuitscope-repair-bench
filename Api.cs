@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace RepairBench;
 
 [ApiController, Route("api")]
-public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, Social social, IHostApplicationLifetime life, Hotkeys keys, SceneWatch scenes) : ControllerBase
+public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, Social social, IHostApplicationLifetime life, Hotkeys keys, ObsLink link, Marks marks) : ControllerBase
 {
     static IActionResult J(JsonNode? n) => new ContentResult { Content = n?.ToJsonString() ?? "null", ContentType = "application/json" };
     static IActionResult Ok2(object? extra = null) => new JsonResult(new { ok = true, value = extra });
@@ -17,7 +17,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
     public static JsonObject State(Store store)
     {
         var id = store.ActiveId;
-        return new JsonObject { ["build"] = typeof(Store).Module.ModuleVersionId.ToString("N"), ["active"] = id is long i ? store.Repair(i) : null, ["shop"] = store.Setting("shop")?.DeepClone() ?? new JsonObject(), ["overlay"] = store.Setting("overlay")?.DeepClone() ?? new JsonObject() };
+        return new JsonObject { ["build"] = typeof(Store).Module.ModuleVersionId.ToString("N"), ["active"] = id is long i ? store.Repair(i) : null, ["shop"] = store.Setting("shop")?.DeepClone() ?? new JsonObject(), ["overlay"] = store.Setting("overlay")?.DeepClone() ?? new JsonObject(), ["summary"] = Marks.Wanted(store) ? Marks.Summary(store) : null };
     }
 
     void Push() => live.Send("state", State(store));
@@ -30,25 +30,26 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
     [HttpGet("events")]
     public async Task Events(CancellationToken ct)
     {
-        Response.ContentType = "text/event-stream";
+        if (!HttpContext.WebSockets.IsWebSocketRequest) { Response.StatusCode = 400; return; }
+        using var ws = await HttpContext.WebSockets.AcceptWebSocketAsync();
+        using var end = CancellationTokenSource.CreateLinkedTokenSource(ct, life.ApplicationStopping);
         var c = live.Join();
+        Task Send(string text) => ws.SendAsync(System.Text.Encoding.UTF8.GetBytes(text), System.Net.WebSockets.WebSocketMessageType.Text, true, end.Token);
+        var gone = Task.Run(async () =>
+        {
+            var b = new byte[256];
+            try { while ((await ws.ReceiveAsync(b, end.Token)).MessageType != System.Net.WebSockets.WebSocketMessageType.Close) { } }
+            catch (Exception e) when (e is System.Net.WebSockets.WebSocketException or OperationCanceledException) { }
+            end.Cancel();
+        }, CancellationToken.None);
         try
         {
-            await Response.WriteAsync("data: " + new JsonObject { ["type"] = "state", ["data"] = State(store) }.ToJsonString() + "\n\n", ct);
-            await Response.Body.FlushAsync(ct);
-            while (!ct.IsCancellationRequested)
-            {
-                using var beat = CancellationTokenSource.CreateLinkedTokenSource(ct, life.ApplicationStopping);
-                beat.CancelAfter(15000);
-                string text;
-                try { text = "data: " + await c.Reader.ReadAsync(beat.Token); }
-                catch (OperationCanceledException) when (!ct.IsCancellationRequested && !life.ApplicationStopping.IsCancellationRequested) { text = ": beat"; }
-                await Response.WriteAsync(text + "\n\n", ct);
-                await Response.Body.FlushAsync(ct);
-            }
+            await Send(new JsonObject { ["type"] = "state", ["data"] = State(store) }.ToJsonString());
+            await foreach (var text in c.Reader.ReadAllAsync(end.Token)) await Send(text);
         }
-        catch (OperationCanceledException) { }
+        catch (Exception e) when (e is System.Net.WebSockets.WebSocketException or OperationCanceledException) { }
         finally { live.Leave(c); }
+        await gone;
     }
 
     [HttpGet("repairs")] public IActionResult Repairs(string? q, string? status, bool deleted) => J(store.List(q, status, deleted));
@@ -58,7 +59,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
     {
         var (id, error) = store.Create(body);
         if (error != null) return No(error);
-        if ((bool?)body["open"] != false) { store.SaveSetting("active", id); Push(); }
+        if ((bool?)body["open"] != false) { store.SaveSetting("active", id); marks.Opened(id); Push(); }
         return Ok2(id);
     }
 
@@ -67,7 +68,9 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
     [HttpPut("repairs/{id:long}")]
     public IActionResult Update(long id, [FromBody] JsonObject body)
     {
+        var was = store.RepairRow(id)?.Status;
         if (store.Update(id, body) is string e) return No(e);
+        if (store.RepairRow(id) is { } r && r.Status != was) marks.Status(r);
         if (store.ActiveId == id) Push();
         return Ok2();
     }
@@ -81,6 +84,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
         var id = (long?)body["id"];
         if (id != null && store.RepairRow(id.Value) is not { Deleted: false }) return No("That repair does not exist.", 404);
         store.SaveSetting("active", id);
+        if (id is long now) marks.Opened(now);
         Push();
         return Ok2();
     }
@@ -137,8 +141,10 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
         return Ok2(path);
     }
 
-    static readonly string[] Keys = ["shop", "overlay", "reports", "looks", "ui", "types", "label", "keys", "scenes", "updates"];
-    [HttpGet("settings/{key}")] public IActionResult Setting(string key) => Keys.Contains(key) ? J(store.Setting(key)) : NotFound();
+    public static readonly string Build = File_();
+    static string File_() => System.IO.File.GetLastWriteTimeUtc(typeof(ApiController).Assembly.Location is { Length: > 0 } p ? p : Environment.ProcessPath!).Ticks.ToString("x")[^8..];
+    static readonly string[] Keys = ["shop", "overlay", "reports", "looks", "ui", "types", "label", "keys", "scenes", "updates", "benches", "menu", "papers", "layouts", "checklists", "sitehint"];
+    [HttpGet("settings/{key}")] public IActionResult Setting(string key) => !Keys.Contains(key) ? NotFound() : J(key == "benches" ? Benches.List(store) : store.Setting(key));
 
     [HttpPut("settings/{key}")]
     public async Task<IActionResult> SaveSetting(string key)
@@ -149,8 +155,9 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
         if (text.Length > 12 << 20) return No("That is too big to save. Use a smaller logo.");
         store.SaveSetting(key, JsonNode.Parse(text));
         if (key is "shop" or "overlay") Push();
+        if (key is "benches" or "menu") live.Send(key, store.Setting(key)?.DeepClone());
         if (key == "keys") keys.Reload();
-        if (key == "scenes") scenes.Reload();
+        if (key == "scenes") link.Reload();
         if (key == "ui") live.Send("ui", store.Setting("ui")?.DeepClone());
         return Ok2();
     }
@@ -197,6 +204,25 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
 
     [HttpPost("live")] public IActionResult Reading([FromBody] JsonObject body) { live.Send("live", body); return Ok2(); }
 
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte[]> _pictures = new();
+    static long _pictureAt;
+
+    [HttpPost("live/picture")]
+    public async Task<IActionResult> LivePicture([FromQuery] string? k)
+    {
+        using var ms = new MemoryStream();
+        var buf = new byte[1 << 16];
+        for (int n; (n = await Request.Body.ReadAsync(buf)) > 0;) { ms.Write(buf, 0, n); if (ms.Length > 4 << 20) return No("That picture is too big."); }
+        var b = ms.ToArray();
+        if (b.Length < 4 || b[0] != 0xFF || b[1] != 0xD8) return No("That is not a JPEG.");
+        k = k == "thermal" ? k : "micro";
+        _pictures[k] = b;
+        live.Send("picture", new JsonObject { ["n"] = Interlocked.Increment(ref _pictureAt), ["k"] = k });
+        return Ok2();
+    }
+
+    [HttpGet("live/picture")] public IActionResult Picture_([FromQuery] string? k) => _pictures.TryGetValue(k ?? "micro", out var b) ? File(b, "image/jpeg") : NotFound();
+
     [HttpPost("backup")]
     public IActionResult Backup()
     {
@@ -207,9 +233,9 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
     [HttpPost("quit")] public IActionResult Quit() { _ = Task.Delay(300).ContinueWith(_ => life.StopApplication()); return Ok2(); }
 
     [HttpGet("obs")] public IActionResult ObsConfig() => J(obs.Config());
-    [HttpPut("obs")] public IActionResult ObsSave([FromBody] JsonObject body) { obs.Save(body); scenes.Reload(); return Ok2(); }
+    [HttpPut("obs")] public IActionResult ObsSave([FromBody] JsonObject body) { obs.Save(body); link.Reload(); return Ok2(); }
     [HttpGet("obs/status")] public async Task<IActionResult> ObsStatus() => J(await obs.Status());
-    [HttpPost("obs/overlay")] public async Task<IActionResult> ObsOverlay() => Ok2(await obs.AddOverlay($"http://localhost:{HttpContext.Connection.LocalPort}/overlay"));
+    [HttpPost("obs/overlay")] public async Task<IActionResult> ObsOverlay([FromBody] JsonObject body) { var scene = await obs.AddOverlay($"http://localhost:{HttpContext.Connection.LocalPort}/overlay", (bool?)body["fresh"] == true); link.Reload(); return Ok2(scene); }
 
     static readonly Dictionary<string, string> PicTypes = new() { [".png"] = "image/png", [".jpg"] = "image/jpeg", [".gif"] = "image/gif", [".webp"] = "image/webp" };
     string PicDir => Path.Combine(store.Root, "Overlay pictures");

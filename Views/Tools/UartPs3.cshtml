@@ -87,19 +87,10 @@
     </div>
 
   </div>
-  <section class="cs-credits" aria-label="Sources and credits">
-    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
-    <ul>
-      <li>Syscon protocol and authentication: <a href="https://github.com/db260179/ps3syscon" target="_blank" rel="noopener">db260179's PS3 syscon guide and script</a>, and <a href="https://github.com/MrYadro/go-ps3syscon" target="_blank" rel="noopener">go-ps3syscon by Yaroslav Yadryshnikov</a> (MIT).</li>
-      <li>What the codes mean: <a href="https://www.psdevwiki.com/ps3/Syscon_Error_Codes" target="_blank" rel="noopener">psdevwiki — Syscon Error Codes</a> and db260179's notes (summarised in our own words).</li>
-      <li>Talking to the adapter: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial API</a>. The encryption step of the handshake runs on this PC.</li>
-    </ul>
-    <p>This page is original code. Thank you to the PS3 repair and research community.</p>
-  </section>
 </div>
 
 @section Scripts {
-<script src="~/js/console-codes.js?v=1"></script>
+<script src="/js/console-codes.js?v=@RepairBench.ApiController.Build"></script>
 <script>window.UART_CFG = { mode: 'ps3' };</script>
-<script src="~/js/uart-tools.js?v=7"></script>
+<script src="/js/uart-tools.js?v=@RepairBench.ApiController.Build"></script>
 }

@@ -90,20 +90,9 @@
     </div>
 
   </div>
-  <section class="cs-credits" aria-label="Sources and credits">
-    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
-    <ul>
-      <li>The UART commands, checksum and @(ps4 ? "" : "error code list") come from <a href="https://github.com/TheCod3rYouTube/PS5NorModifier" target="_blank" rel="noopener">PS5 NOR Modifier by TheCod3r</a> (GPL-2.0). Thank you!</li>
-      @if (ps4) { <li>PS4 EMC commands and answer layout: <a href="https://www.psdevwiki.com/ps4/Southbridge" target="_blank" rel="noopener">psdevwiki — PS4 Southbridge</a>.</li> }
-      @if (!ps4) { <li>Wiring pictures: <a href="https://consoleservicetool.com/tsb/sony/playstation5/uart/gettingstarted" target="_blank" rel="noopener">Cod3rs — PS5 UART getting started</a>.</li> }
-      <li>Talking to the adapter: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial API</a>.</li>
-    </ul>
-    <p>This page is original code; everything stays on this PC.</p>
-    <p>Xbox? Use the <a href="/tools/uart/xbox">Xbox POST reader</a>. Anything else: the <a href="/tools/uart">serial monitor</a>.</p>
-  </section>
 </div>
 
 @section Scripts {
 <script>window.UART_CFG = { mode: 'ps5', console: '@(ps4 ? "ps4" : "ps5")' };</script>
-<script src="~/js/uart-tools.js?v=7"></script>
+<script src="/js/uart-tools.js?v=@RepairBench.ApiController.Build"></script>
 }

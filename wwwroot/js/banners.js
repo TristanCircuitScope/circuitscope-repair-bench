@@ -1,5 +1,15 @@
 const WORDS={"w_title":"REPAIR TICKET","w_device":"DEVICE INFORMATION","w_issue":"Customer issue:","w_diag":"INITIAL DIAGNOSIS","w_update":"BENCH UPDATE","w_done":"WORK CARRIED OUT","w_status":"REPAIR STATUS","w_prog":"IN PROGRESS","w_comp":"COMPLETED","w_await":"AWAITING DIAGNOSIS","w_bench":"ON THE BENCH","w_complete":"REPAIR COMPLETE","w_brb":"BE RIGHT BACK","w_brbsub":"{number} is still on the bench","w_brbdone":"Back in a moment"};
-const DEF={pos:"bottom-left",size:100,alpha:60,boxalpha:100,ox:0,oy:0,radius:100,traces:true,edge:14,edgecol:"",shadow:0,shadowcol:"#000000",wgpat:false,card:"#eceff3",dark:"#1f2937",line:"#aeb9c9",accent:"#f2a93b",ok:"#3fbf7f",fonthead:"Repair Bench",stylehead:"standard",headsize:100,fontbody:"Repair Bench",stylebody:"standard",bodysize:100,head:"#1f2937",ink:"#10151f",boxtext:"#ffffff",boxlabel:"#b4c2d8",pilltext:"#10151f",bar:true,barpos:"bottom",barsize:100,baralpha:60,barboxalpha:100,bary:0,barradius:100,fontbar:"Repair Bench",stylebar:"standard",bartextsize:100,barcol:"#eceff3",bardark:"#1f2937",barink:"#10151f",barboxtext:"#ffffff",barpilltext:"#10151f",bug:true,logopos:"top-right",logosize:100,logoalpha:100,logox:0,logoy:0,brbsize:100,brbalpha:100,fontbrb:"Repair Bench",stylebrb:"standard",brbcol:"#1f2937",brbtext:"#ffffff",brbsub:"#f2a93b",trans:"slide-left",speed:500,barText:'',logo:'',statusText:'',finished:false,layer:''};
+const DEF={pos:"bottom-left",size:100,alpha:60,boxalpha:100,ox:0,oy:0,radius:100,traces:true,edge:14,edgecol:"",shadow:0,shadowcol:"#000000",card:"#eceff3",dark:"#1f2937",line:"#aeb9c9",accent:"#f2a93b",ok:"#3fbf7f",fonthead:"Repair Bench",stylehead:"standard",headsize:100,fontbody:"Repair Bench",stylebody:"standard",bodysize:100,head:"#1f2937",ink:"#10151f",boxtext:"#ffffff",boxlabel:"#b4c2d8",pilltext:"#10151f",bar:true,barpos:"bottom",barsize:100,bary:0,bug:true,logopos:"top-right",logosize:100,logoalpha:100,logox:0,logoy:0,logotext:"",logotextpos:"below",logotextbox:true,brbsize:100,brbalpha:100,fontbrb:"Repair Bench",stylebrb:"standard",brbcol:"#1f2937",brbtext:"#ffffff",brbsub:"#f2a93b",trans:"slide-left",speed:500,barText:'',logo:'',statusText:'',finished:false,layer:''};
+const BARKEYS={barcol:'card',bardark:'dark',barink:'head',barboxtext:'boxtext',barpilltext:'pilltext',baralpha:'alpha',barboxalpha:'boxalpha',barradius:'radius',fontbar:'fonthead',stylebar:'stylehead',...Object.fromEntries(['fill','2','ang','img','fit'].map(x=>['barcol'+x,'card'+x])),...Object.fromEntries(['pat','patsize','patline','patalpha','patcol','patimg'].map(x=>['bar'+x,'card'+x]))};
+const OLDBAR={barcol:'#eceff3',bardark:'#1f2937',barink:'#10151f',barboxtext:'#ffffff',barpilltext:'#10151f',baralpha:60,barboxalpha:100,barradius:100,fontbar:'Repair Bench',stylebar:'standard',barpat:'none'};
+function upgradeLook(l,template){if(!l||!('wgpat' in l)&&!('bartextsize' in l)&&!Object.keys(BARKEYS).some(k=>k in l))return l||{};
+ const n={...l},own={};for(const [b,k] of Object.entries(BARKEYS)){const v=l[b]??OLDBAR[b];delete n[b];if(v===undefined||k=='cardang')continue;const at=k=='cardpat'?(l.cardpat??(l.traces===false?'none':'circuit')):l[k]??DEF[k];if(v===at||k=='cardpat'&&v=='none'&&at=='circuit'||b=='barink'&&(v===(l.ink??DEF.ink)||v=='#10151f')||at===undefined&&!(b in l))continue;own[k]=v}
+ const z=+l.bartextsize||100;delete n.bartextsize;delete n.wgpat;if(template)return n;if(z!=100)for(const q of ['number','text','badge'])n['tx_bar_'+q+'_s']=z;if(!l.barOwn&&Object.keys(own).length)n.barOwn={on:true,...own};return n}
+function upgradeItem(w){const o=w.own;if(!o||o.v==2)return w;const n={on:!!o.on,v:2};if(!o.on)return {...w,own:n};const put=(k,v)=>{if(v!==undefined&&v!=='')n[k]=v};
+ for(const x of ['','fill','2','ang','img','fit'])put('card'+x,o['bg'+x]);for(const x of ['pat','patsize','patline','patalpha','patcol','patimg'])put('card'+x,o['bg'+x]);if(!n.cardpat)n.cardpat='none';for(const k of ['head','ink','boxtext'])put(k,o.text);put('boxlabel',o.label);put('accent',o.accent);put('dark',o.dark);if(o.dark)n.darkfill='colour';put('edgecol',o.edge);put('alpha',o.alpha??100);put('radius',o.radius);if(o.line!==undefined)n.edge=Math.round(o.line/.43);return {...w,own:n}}
+function worn(S,o){if(!o?.on)return S;const n={...S};for(const k in o)if(k!='on'&&k!='v'&&o[k]!==undefined&&o[k]!=='')n[k]=o[k];return n}
+function strip(S,o){const n=worn(S,o),k=n.cardpat??(n.traces===false?'none':'circuit');n.cardpat=k=='circuit'&&!(o?.on&&o.cardpat)?'none':k;n.cardpatsize=(n.cardpatsize??100)*.57;n.cardpatline=(n.cardpatline??4)*.6;return n}
+function tx(c,S,k,col,draw){const g=q=>S['tx_'+k+'_'+q],was=[HF,HS,HZ,BF,BS,BZ],z=(g('s')??100)/100;HF=g('f')||HF;BF=g('f')||BF;HS=g('w')||HS;BS=g('w')||BS;HZ*=z;BZ*=z;c.fillStyle=g('c')||col;const r=draw();[HF,HS,HZ,BF,BS,BZ]=was;return r}
 let HF='Repair Bench',HS='standard',BF='Repair Bench',BS='standard',HZ=1,BZ=1;
 function F(c,s,w){const body=w==400,f=body?BF:HF,st=body?BS:HS,own=!f||f=='Repair Bench';let wt=body?400:w==600?600:700;
  if(st=='regular'||st=='italic')wt=own&&!body?600:400;if(st=='bold'||st=='bold-italic')wt=700;
@@ -48,10 +58,11 @@ function drawPat(c,S,p,x,y,w,h,r,art){
  else if(kind=='image'){const i=Pics.get(S[p+'patimg']);if(i){const a=220*z,b=a*i.height/i.width;cells(a,b,(u,v)=>c.drawImage(i,u,v,a,b))}}
  c.restore()}
 const PatUrl={m:new Map(),get(S,p,w,h){const kind=patOf(S,p);if(kind=='none')return '';const key=[p,w,h,Pics.v,...['pat','patsize','patalpha','patcol','patline','patimg'].map(k=>S[p+k]),S.line].join('|');if(!this.m.has(key)){if(this.m.size>60)this.m.clear();const c=document.createElement('canvas');c.width=Math.max(2,w);c.height=Math.max(2,h);drawPat(c.getContext('2d'),S,p,0,0,w,h,0);this.m.set(key,c.toDataURL())}return this.m.get(key)}};
-function card(S,id){
+function card(S0,id){
+ const S=worn(S0,S0.cardOwn);
  HF=S.fonthead;HS=S.stylehead;BF=S.fontbody;BS=S.stylebody;HZ=S.headsize/100;BZ=S.bodysize/100;R=S.radius/100;
- const LH=66*BZ,box=(x,y,w,h,r,f)=>{c.globalAlpha=S.boxalpha/100;f===S.dark?rrf(c,x,y,w,h,r,S,'dark'):rr(c,x,y,w,h,r,f);c.globalAlpha=1};
- const m=document.createElement('canvas').getContext('2d');F(m,48,400);
+ const LH=66*BZ*(S.tx_card_body_s??100)/100,box=(x,y,w,h,r,f)=>{c.globalAlpha=S.boxalpha/100;f===S.dark?rrf(c,x,y,w,h,r,S,'dark'):rr(c,x,y,w,h,r,f);c.globalAlpha=1};
+ const m=document.createElement('canvas').getContext('2d');tx(m,S,'card_body','#000',()=>F(m,48,400));
  const all=id=='ticket',blocks=[];
  const list=()=>['list',S.w_done,String(S.done||'').split('\n').filter(x=>x.trim()).flatMap(s=>wrap(m,s,1030).map((l,i)=>[l,!i]))];
  if(all)for(const s of ticketOrder(S.order)){if(!s.on)continue;if(s.k=='device'||s.k=='status')blocks.push([s.k]);else if(s.k=='diagnosis')blocks.push(['text',S.w_diag,wrap(m,S.diagnosis,1092)]);else if(s.k=='update'&&String(S.update||'').trim())blocks.push(['text',S.w_update,wrap(m,S.update,1092)]);else if(s.k=='work'&&String(S.done||'').trim())blocks.push(list())}
@@ -63,44 +74,50 @@ function card(S,id){
  const H=220+blocks.reduce((a,b)=>a+(b[0]=='device'?425:b[0]=='status'?310:110+b[2].length*LH),0)+65;
  const cv=document.createElement('canvas');cv.width=1200;cv.height=H;const c=cv.getContext('2d');
  c.globalAlpha=S.alpha/100;frame(c,1200,H,46,+S.edge,Math.max(4,46-S.edge*.7),S,'dark','card');c.globalAlpha=1;drawPat(c,S,'card',+S.edge,+S.edge,1200-2*S.edge,H-2*S.edge,Math.max(4,46-S.edge*.7)*R,true);
- c.textAlign='left';c.fillStyle=S.head;one(c,S.w_title,62,160,630,78,800);
- c.textAlign='right';one(c,S.number,1150,160,440,96,800);c.textAlign='left';c.fillRect(62,184,1088,5);
+ c.textAlign='left';tx(c,S,'card_title',S.head,()=>one(c,S.w_title,62,160,630,78,800));
+ c.textAlign='right';tx(c,S,'card_number',S.head,()=>one(c,S.number,1150,160,440,96,800));c.textAlign='left';c.fillStyle=S.tx_card_rule_c||S.head;c.fillRect(62,184,1088,5);
  let y=220;
- const head=(t,y,end)=>{c.fillStyle=S.head;one(c,t,60,y,end-140,56,800);const w=c.measureText(t).width;c.fillStyle=S.line;c.fillRect(90+w,y-16,end-90-w,3)};
+ const head=(t,y,end)=>{const w=tx(c,S,'card_head',S.head,()=>{one(c,t,60,y,end-140,56,800);return c.measureText(t).width});c.fillStyle=S.line;c.fillRect(90+w,y-16,end-90-w,3)};
  const done=id=='complete'||all&&!!S.finished,col=done?S.ok:S.accent;
  const badge=()=>{
- head(S.w_status,y+55,770);box(800,y,345,80,40,col);c.fillStyle=S.pilltext;c.textAlign='center';one(c,done?S.w_comp:S.w_prog,972,y+57,310,46,800);c.textAlign='left';
- y+=115;box(55,y,1090,150,28,S.dark);c.strokeStyle=col;c.lineWidth=8;c.lineCap='round';c.beginPath();c.arc(140,y+75,42,0,7);c.stroke();c.beginPath();
+ head(S.w_status,y+55,770);box(800,y,345,80,40,col);c.textAlign='center';tx(c,S,'card_badge',S.pilltext,()=>one(c,done?S.w_comp:S.w_prog,972,y+57,310,46,800));c.textAlign='left';
+ y+=115;box(55,y,1090,150,28,S.tx_card_statusbox_c||S.dark);c.strokeStyle=col;c.lineWidth=8;c.lineCap='round';c.beginPath();c.arc(140,y+75,42,0,7);c.stroke();c.beginPath();
  if(done){c.moveTo(120,y+76);c.lineTo(136,y+92);c.lineTo(164,y+60)}else{c.moveTo(140,y+52);c.lineTo(140,y+77);c.lineTo(158,y+88)}c.stroke();
- c.fillStyle=S.boxlabel;c.fillRect(222,y+35,3,80);c.fillStyle=S.boxtext;
- one(c,done?S.w_complete:S.statusText||(id=='update'?S.w_bench:S.w_await),265,y+101,850,76,800);
+ c.fillStyle=S.boxlabel;c.fillRect(222,y+35,3,80);
+ tx(c,S,'card_status',S.boxtext,()=>one(c,done?S.w_complete:S.statusText||(id=='update'?S.w_bench:S.w_await),265,y+101,850,76,800));
  };
  for(const [type,title,lines] of blocks){
   if(type=='status'){badge();y+=195;continue}
-  if(type=='device'){box(55,y,1090,385,28,S.dark);c.fillStyle=S.boxlabel;one(c,S.w_device,95,y+78,1010,52,600);c.fillRect(95,y+102,1010,2);
-   c.fillStyle=S.boxtext;one(c,S.device,95,y+206,1010,98,800);c.fillStyle=S.boxlabel;c.fillRect(95,y+250,1010,2);one(c,S.w_issue,95,y+335,430,54,600);
-   c.fillStyle=S.boxtext;c.textAlign='right';one(c,S.issue,1105,y+335,560,56,600);c.textAlign='left';y+=425}
-  else{head(title,y+40,1145);let ly=y+49+LH;for(const l of lines){const t=type=='list'?l[0]:l;if(type=='list'&&l[1]){c.fillStyle=S.ok;c.beginPath();c.arc(78,ly-15*BZ,10,0,7);c.fill()}c.fillStyle=S.ink;F(c,48,400);c.fillText(t,type=='list'?110:60,ly);ly+=LH}y+=110+lines.length*LH}
+  if(type=='device'){box(55,y,1090,385,28,S.tx_card_devbox_c||S.dark);tx(c,S,'card_devlabel',S.boxlabel,()=>one(c,S.w_device,95,y+78,1010,52,600));c.fillStyle=S.boxlabel;c.fillRect(95,y+102,1010,2);
+   tx(c,S,'card_device',S.boxtext,()=>one(c,S.device,95,y+206,1010,98,800));c.fillStyle=S.boxlabel;c.fillRect(95,y+250,1010,2);tx(c,S,'card_issuelabel',S.boxlabel,()=>one(c,S.w_issue,95,y+335,430,54,600));
+   c.textAlign='right';tx(c,S,'card_issue',S.boxtext,()=>one(c,S.issue,1105,y+335,560,56,600));c.textAlign='left';y+=425}
+  else{head(title,y+40,1145);let ly=y+49+LH;for(const l of lines){const t=type=='list'?l[0]:l;if(type=='list'&&l[1]){c.fillStyle=S.ok;c.beginPath();c.arc(78,ly-15*BZ,10,0,7);c.fill()}tx(c,S,'card_body',S.ink,()=>{F(c,48,400);c.fillText(t,type=='list'?110:60,ly)});ly+=LH}y+=110+lines.length*LH}
  }
  return cv;
 }
 let cKey='',cCard=null;
 function cached(S,id){const key=id+'|'+Pics.v+'|'+JSON.stringify({...S,place:0});if(key!=cKey){cKey=key;cCard=card(S,id)}return cCard}
 function logoAt(c,x,y,s){const i=c.logo;if(!i)return;const k=s/Math.max(i.width,i.height);c.drawImage(i,x+(s-i.width*k)/2,y+(s-i.height*k)/2,i.width*k,i.height*k)}
+function logoPlan(c,S,s,words){const L={ix:0,iy:0,w:c.logo?s:0,h:c.logo?s:0};if(!words.length)return L;const px=s*.24;L.font=f=>{HF=S.fonthead;HS=S.stylehead;HZ=1;return tx(c,S,'logo_text',S.logotextbox===false?'#ffffff':S.boxtext,()=>{F(c,px,700);return f()})};
+ const z=(S.tx_logo_text_s??100)/100*px,at=S.logotextpos||'below',gap=c.logo?s*.07:0,tw=L.font(()=>Math.max(...words.map(t=>c.measureText(t).width)));L.lh=z*1.18;L.pad=S.logotextbox===false?0:z*.5;L.bw=tw+L.pad*2;L.bh=L.lh*words.length+L.pad*1.2;const W=L.w,H=L.h;
+ if(at=='left'||at=='right'){L.w=W+gap+L.bw;L.h=Math.max(H,L.bh);L.iy=(L.h-H)/2;L.ty=(L.h-L.bh)/2;L.ix=at=='left'?L.bw+gap:0;L.tx=at=='left'?0:W+gap}
+ else{L.w=Math.max(W,L.bw);L.h=H+gap+L.bh;L.ix=(L.w-W)/2;L.tx=(L.w-L.bw)/2;L.iy=at=='above'?L.bh+gap:0;L.ty=at=='above'?0:H+gap}return L}
 function drawFrame(c,W,H,S0,id,p){
  const S=Object.assign({},DEF,S0);for(const k in WORDS)if(!S[k])S[k]=WORDS[k];
  const tall=H>W,P=S.place?.[tall?'tall':'wide']||{};RECTS={};c.clearRect(0,0,W,H);
  const bk=S.barsize/100,barH=100*bk,m=tall?40:60,base=S.barpos=='top'?(tall?150:30):H-(tall?440:130)+100-barH,barY=base+(+S.bary);
  if(id=='brb'){c.save();const q=Math.min(1,p),s=(tall?560:420)*S.brbsize/100,z=S.brbsize/100;HF=S.fontbrb;HS=S.stylebrb;HZ=z;
-  c.globalAlpha=q*S.brbalpha/100;R=0;rrf(c,0,0,W,H,0,S,'brbcol');drawPat(c,S,'brb',0,0,W,H,0);c.globalAlpha=q;logoAt(c,(W-s)/2,H/2-s*.75,s);c.textAlign='center';c.fillStyle=S.brbtext;one(c,S.w_brb,W/2,H/2+s*.55,W-100,100,800);c.fillStyle=S.brbsub;one(c,S.finished?S.w_brbdone:S.w_brbsub.split('{number}').join(S.number),W/2,H/2+s*.55+80*z,W-100,46,600);c.restore();return}
+  c.globalAlpha=q*S.brbalpha/100;R=0;rrf(c,0,0,W,H,0,S,'brbcol');drawPat(c,S,'brb',0,0,W,H,0);c.globalAlpha=q;logoAt(c,(W-s)/2,H/2-s*.75,s);c.textAlign='center';tx(c,S,'brb_main',S.brbtext,()=>one(c,S.w_brb,W/2,H/2+s*.55,W-100,100,800));tx(c,S,'brb_sub',S.brbsub,()=>one(c,S.finished?S.w_brbdone:S.w_brbsub.split('{number}').join(S.number),W/2,H/2+s*.55+80*z,W-100,46,600));c.restore();return}
  const back=S.layer!='card';
- if(back&&S.bug&&c.logo){const s=P.logo?.w||(tall?170:140)*S.logosize/100,[v,h]=S.logopos.split('-'),x=P.logo?.x??(h=='left'?40:W-s-40)+(+S.logox),y=P.logo?.y??(v=='top'?(S.bar&&S.barpos=='top'?base+barH+20:tall?150:40):H-s-(tall?460:150))+(+S.logoy);RECTS.logo=[x,y,s,s];c.globalAlpha=S.logoalpha/100;logoAt(c,x,y,s);c.globalAlpha=1}
- if(back&&S.bar){HF=S.fontbar;HS=S.stylebar;HZ=S.bartextsize/100;R=S.barradius/100;const bx=P.bar?.x??m,by=P.bar?.y??barY,bW=P.bar?.w||W-m*2;RECTS.bar=[bx,by,bW,barH];c.save();c.translate(bx,by);c.scale(bk,bk);
-  const bw=bW/bk,done=id=='complete'||S.finished,at=s=>50+s*HZ*.345,put=(t,x,max,s)=>one(c,t,x,at(s),max,s,800);
-  c.globalAlpha=S.baralpha/100;if(+S.shadow){c.shadowColor=S.shadowcol;c.shadowBlur=S.shadow*.6}const be=S.edge*.43;frame(c,bw,100,26,be,Math.max(3,26-be*.8),S,'bardark','barcol');c.shadowColor='transparent';drawPat(c,S,'bar',be,be,bw-2*be,100-2*be,Math.max(3,26-be*.8)*R);c.globalAlpha=S.barboxalpha/100;
-  const nw=tall?170:210,pw=tall?200:270;rr(c,16,16,nw,68,16,S.bardark);rr(c,bw-pw-16,20,pw,60,30,done?S.ok:S.accent);c.globalAlpha=1;
-  c.textAlign='center';c.fillStyle=S.barboxtext;put(S.number,16+nw/2,nw-20,44);c.fillStyle=S.barpilltext;put(done?S.w_comp:S.w_prog,bw-16-pw/2,pw-30,36);
-  c.textAlign='left';c.fillStyle=S.barink;put(S.barText||[S.device,S.issue].filter(x=>x&&x.trim()).join('  |  '),nw+(tall?32:40),Math.max(60,bw-pw-nw-(tall?64:80)),42);c.restore()}
+ const words=String(S.logotext||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3);
+ if(back&&S.bug&&(c.logo||words.length)){const s=P.logo?.w||(tall?170:140)*S.logosize/100,L=logoPlan(c,S,s,words),[v,h]=S.logopos.split('-'),x=P.logo?.x??(h=='left'?40:W-L.w-40)+(+S.logox),y=P.logo?.y??(v=='top'?(S.bar&&S.barpos=='top'?base+barH+20:tall?150:40):H-L.h-(tall?460:150))+(+S.logoy);RECTS.logo=[x,y,L.w,L.h];RECTS.logok=L.w/s;c.globalAlpha=S.logoalpha/100;if(c.logo)logoAt(c,x+L.ix,y+L.iy,s);
+  if(words.length){if(S.logotextbox!==false){c.globalAlpha*=S.boxalpha/100;R=S.radius/100;rr(c,x+L.tx,y+L.ty,L.bw,L.bh,Math.min(16,L.bh/3),S.tx_logo_box_c||S.dark);c.globalAlpha=S.logoalpha/100}c.textAlign='center';L.font(()=>words.forEach((t,i)=>c.fillText(t,x+L.tx+L.bw/2,y+L.ty+L.pad*.6+L.lh*(i+.79))));c.textAlign='left'}c.globalAlpha=1}
+ if(back&&S.bar){const B=strip(S,S.barOwn);HF=B.fonthead;HS=B.stylehead;HZ=B.headsize/100;R=B.radius/100;const bx=P.bar?.x??m,by=P.bar?.y??barY,bW=P.bar?.w||W-m*2;RECTS.bar=[bx,by,bW,barH];c.save();c.translate(bx,by);c.scale(bk,bk);
+  const bw=bW/bk,done=id=='complete'||S.finished,put=(k,col,t,x,max,s)=>tx(c,B,'bar_'+k,col,()=>one(c,t,x,50+s*HZ*.345,max,s,800));
+  c.globalAlpha=B.alpha/100;if(+B.shadow){c.shadowColor=B.shadowcol;c.shadowBlur=B.shadow*.6}const be=B.edge*.43;frame(c,bw,100,26,be,Math.max(3,26-be*.8),B,'dark','card');c.shadowColor='transparent';drawPat(c,B,'card',be,be,bw-2*be,100-2*be,Math.max(3,26-be*.8)*R);c.globalAlpha=B.boxalpha/100;
+  const nw=tall?170:210,pw=tall?200:270;B.tx_bar_box_c?rr(c,16,16,nw,68,16,B.tx_bar_box_c):rrf(c,16,16,nw,68,16,B,'dark');rr(c,bw-pw-16,20,pw,60,30,done?B.ok:B.accent);c.globalAlpha=1;
+  c.textAlign='center';put('number',B.boxtext,S.number,16+nw/2,nw-20,44);put('badge',B.pilltext,done?S.w_comp:S.w_prog,bw-16-pw/2,pw-30,36);
+  c.textAlign='left';put('text',B.head,S.barText||[S.device,S.issue].filter(x=>x&&x.trim()).join('  |  '),nw+(tall?32:40),Math.max(60,bw-pw-nw-(tall?64:80)),42);c.restore()}
  if(!id||p<=0||S.layer=='bar')return;
  const k=cached(S,id),[v,h]=S.pos=='centre'?['centre','centre']:S.pos.split('-');
  const top=S.bar&&S.barpos=='top'?base+barH+20:(tall?150:40),bot=S.bar&&S.barpos=='bottom'?base-20:H-(tall?330:40);

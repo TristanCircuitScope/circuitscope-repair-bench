@@ -1,6 +1,7 @@
 @{ ViewData["Title"] = "CircuitScope"; }
 <div class="rb-page">
-  <div class="rb-head"><h1 translate="no">CircuitScope</h1><span class="rb-dim">Board viewer, error codes, guides and forums from circuitscope.co.uk.</span><span style="flex:1"></span><a class="btn btn-primary" href="https://circuitscope.co.uk/account/login" data-cs>Sign in</a></div>
+  <div class="rb-head"><h1 translate="no">CircuitScope</h1><span class="rb-dim">Board viewer, error codes, guides and forums from circuitscope.co.uk.</span><span style="flex:1"></span><a class="btn btn-outline-secondary" href="https://circuitscope.co.uk/account/login" data-cs>Sign in</a></div>
+  <section class="rb-card" id="linkBox" style="margin-bottom:1rem"></section>
   <section class="rb-card" style="margin-bottom:1rem">
     <form id="csFind" class="rb-csfind">
       <label class="rb-lab" for="csQ">Device, board, part or error code</label>
@@ -19,7 +20,7 @@
     <a class="rb-tool" data-cs href="https://circuitscope.co.uk/guides"><i class="fas fa-book-open"></i><b>Guides</b><span>Repair guides from the community.</span></a>
     <a class="rb-tool" data-cs href="https://circuitscope.co.uk/forums"><i class="fas fa-comments"></i><b>Forums</b><span>Ask other repairers for help.</span></a>
   </div>
-  <p class="rb-dim" style="margin-top:1.1rem">CircuitScope opens in its own window, and this needs the internet. Some pages need a free account. You sign in on the website itself, so Repair Bench never sees your password, and your repairs stay on this PC. The rest of Repair Bench works without an account.</p>
+  <p class="rb-dim" style="margin-top:1.1rem">CircuitScope opens in its own window, and this needs the internet. Some pages need a free account. You sign in on the website itself, so Repair Bench never sees your password. Your repairs stay on this PC unless you choose to share one. The rest of Repair Bench works without an account.</p>
   <button type="button" class="btn btn-sm btn-outline-secondary" id="csDock">Copy the address for an OBS dock</button>
 </div>
-@section Scripts { <script src="/js/circuitscope.js"></script> }
+@section Scripts { <script src="/js/readings.js?v=@RepairBench.ApiController.Build"></script><script src="/js/circuitscope.js?v=@RepairBench.ApiController.Build"></script> }

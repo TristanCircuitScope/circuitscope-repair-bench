@@ -18,13 +18,18 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
     static readonly BoardPick[] X3 = [new(6, "Xbox 360")];
     static BoardPick? Pick(int id) => Ps5.Concat(Ps4).Concat(Ps3).Concat(Xb).Concat(X3).FirstOrDefault(b => b.Id == id);
 
+    public static readonly string[] Pages = ["home", "repairs", "tools/scope", "tools/meter", "tools/power", "tools/uart", "tools/uart/ps5", "tools/uart/ps4", "tools/uart/ps3", "tools/uart/xbox", "tools/uart/x360", "tools/controller", "tools/flash", "tools/nor-checker", "tools/microscope", "tools/thermal", "tools/emmc", "stream", "report", "setup", "help", "circuitscope", "tools"];
+
+    static readonly bool Bare = Environment.GetEnvironmentVariable("BENCH_BARE") == "1";
+    IActionResult Page(string view) => Bare || Request.Headers["Sec-Fetch-Dest"].ToString() is "iframe" or "frame" ? View(view) : View("~/Views/Pages/Shell.cshtml");
+
     IActionResult Tool(string view, string key, BoardPick[]? boards = null, string? console = null)
     {
         ViewBag.Boards = boards?.ToList();
         ViewBag.Selected = boards?[0].Id;
         ViewBag.Console = console;
         ViewData["Tool"] = key;
-        return View("~/Views/Tools/" + view + ".cshtml");
+        return Page("~/Views/Tools/" + view + ".cshtml");
     }
 
     [HttpGet("tools/controller")] public IActionResult Controller_() => Tool("Controller", "controller");
@@ -33,6 +38,7 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
     [HttpGet("tools/flash")] public IActionResult Flash() => Tool("Flash", "flash");
     [HttpGet("tools/nor-checker")] public IActionResult Nor() => Tool("NorChecker", "nor");
     [HttpGet("tools/microscope")] public IActionResult Microscope() => Tool("Microscope", "microscope");
+    [HttpGet("tools/thermal")] public IActionResult Thermal() => Tool("Thermal", "thermal");
     [HttpGet("tools/scope")] public IActionResult Scope() => Tool("Scope", "scope");
     [HttpGet("tools/emmc")] public IActionResult EmmcPage() => Tool("Emmc", "emmc");
     [HttpGet("tools/uart")] public IActionResult Monitor() => Tool("UartMonitor", "monitor");
@@ -42,14 +48,16 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
     [HttpGet("tools/uart/xbox")] public IActionResult UXbox() => Tool("UartXbox", "xbox", Xb);
     [HttpGet("tools/uart/x360")] public IActionResult UX360() => Tool("UartX360", "x360", X3);
 
-    [HttpGet("/")] public IActionResult Home() => View("~/Views/Pages/Repairs.cshtml");
-    [HttpGet("repair/{id:long}")] public IActionResult Repair(long id) { ViewBag.Id = id; return View("~/Views/Pages/Repair.cshtml"); }
-    [HttpGet("tools")] public IActionResult All() => View("~/Views/Pages/Tools.cshtml");
+    [HttpGet("/"), HttpGet("home")] public IActionResult Home() => Page("~/Views/Pages/Home.cshtml");
+    [HttpGet("repairs")] public IActionResult Repairs() => Page("~/Views/Pages/Repairs.cshtml");
+    [HttpGet("help")] public IActionResult Help() => Page("~/Views/Pages/Help.cshtml");
+    [HttpGet("repair/{id:long}")] public IActionResult Repair(long id) { ViewBag.Id = id; return Page("~/Views/Pages/Repair.cshtml"); }
+    [HttpGet("tools")] public IActionResult All() => Page("~/Views/Pages/Tools.cshtml");
     [HttpGet("tools/log")] public IActionResult Log() => store.ActiveId is long id ? Redirect("/repair/" + id) : Redirect("/tools#unfiled");
-    [HttpGet("stream")] public IActionResult Stream_() => View("~/Views/Pages/Stream.cshtml");
-    [HttpGet("report")] public IActionResult Report() => View("~/Views/Pages/Report.cshtml");
-    [HttpGet("circuitscope")] public IActionResult Site() => View("~/Views/Pages/CircuitScope.cshtml");
-    [HttpGet("setup")] public IActionResult Setup() => View("~/Views/Pages/Setup.cshtml");
+    [HttpGet("stream")] public IActionResult Stream_() => Page("~/Views/Pages/Stream.cshtml");
+    [HttpGet("report")] public IActionResult Report() => Page("~/Views/Pages/Report.cshtml");
+    [HttpGet("circuitscope")] public IActionResult Site() => Page("~/Views/Pages/CircuitScope.cshtml");
+    [HttpGet("setup")] public IActionResult Setup() => Page("~/Views/Pages/Setup.cshtml");
     [HttpGet("overlay")] public IActionResult Overlay() => PhysicalFile(Path.Combine(env.WebRootPath, "overlay.html"), "text/html");
     [HttpGet("dock/style")] public IActionResult DockStyle() { ViewBag.Dock = true; return View("~/Views/Pages/Stream.cshtml"); }
     [HttpGet("dock")] public IActionResult Dock() => PhysicalFile(Path.Combine(env.WebRootPath, "dock.html"), "text/html");

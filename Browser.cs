@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.Versioning;
 using Microsoft.Win32;
 
 namespace RepairBench;
@@ -13,17 +14,35 @@ public static class Browser
         var list = new List<string>();
         if (OperatingSystem.IsWindows())
         {
-            foreach (var exe in new[] { "msedge.exe", "chrome.exe" })
+            if (Default() is string mine) list.Add(mine);
+            foreach (var exe in new[] { "chrome.exe", "msedge.exe" })
                 foreach (var hive in new[] { Registry.CurrentUser, Registry.LocalMachine })
                     if (hive.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\" + exe)?.GetValue(null) is string p) list.Add(p.Trim('"'));
             foreach (var root in new[] { Environment.SpecialFolder.ProgramFilesX86, Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.LocalApplicationData })
-            {
-                list.Add(Path.Combine(Environment.GetFolderPath(root), @"Microsoft\Edge\Application\msedge.exe"));
                 list.Add(Path.Combine(Environment.GetFolderPath(root), @"Google\Chrome\Application\chrome.exe"));
-            }
+            foreach (var root in new[] { Environment.SpecialFolder.ProgramFilesX86, Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.LocalApplicationData })
+                list.Add(Path.Combine(Environment.GetFolderPath(root), @"Microsoft\Edge\Application\msedge.exe"));
         }
         else list.AddRange(["/usr/bin/google-chrome", "/usr/bin/microsoft-edge", "/usr/bin/chromium"]);
         return _path = list.FirstOrDefault(File.Exists);
+    }
+
+    [SupportedOSPlatform("windows")]
+    static string? Default()
+    {
+        const string key = @"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\";
+        foreach (var name in new[] { @"UserChoiceLatest\ProgId", "UserChoiceLatest", "UserChoice" })
+        {
+            using var choice = Registry.CurrentUser.OpenSubKey(key + name);
+            if (choice?.GetValue("ProgId") is not string id || id == "") continue;
+            using var open = Registry.ClassesRoot.OpenSubKey(id + @"\shell\open\command");
+            var command = (open?.GetValue(null) as string)?.Trim() ?? "";
+            var end = command.StartsWith('"') ? command.IndexOf('"', 1) : command.IndexOf(".exe", StringComparison.OrdinalIgnoreCase) + 4;
+            if (end < 5) continue;
+            var path = command[..end].Trim('"');
+            return Path.GetFileName(path).ToLowerInvariant() is "chrome.exe" or "msedge.exe" or "brave.exe" or "vivaldi.exe" && File.Exists(path) ? path : null;
+        }
+        return null;
     }
 
     public static void Show(string url)

@@ -2,7 +2,7 @@
     ViewData["Title"] = "Oscilloscope";
     
 }
-<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<link rel="stylesheet" href="/css/tools-quick.css?v=@RepairBench.ApiController.Build" />
 <style>
   .sc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1rem; align-items: start; }
   @@media (max-width: 1050px) { .sc-wrap { grid-template-columns: 1fr; } }
@@ -64,32 +64,6 @@
         <div class="sc-cur" id="scCur">Click the screen to place cursor A, shift-click (or long-press) for cursor B. Double-click clears them.</div>
         <div class="sc-chs" id="scChs"></div>
       </div>
-
-      <div class="tq-card">
-        <h2><i class="fas fa-floppy-disk"></i> Keep this</h2>
-        <div class="sc-bar" id="scActs">
-          <input class="form-control form-control-sm" id="scName" placeholder="What it is — e.g. 'PP1V8 ripple, board on'" style="flex:1;min-width:12rem;" maxlength="120" />
-          <button type="button" class="btn btn-sm btn-secondary" id="scPng" disabled><i class="fas fa-image"></i> Picture</button>
-          <button type="button" class="btn btn-sm btn-secondary" id="scCsv" disabled><i class="fas fa-file-csv"></i> CSV</button>
-          <button type="button" class="btn btn-sm btn-success" id="scSave" disabled><i class="fas fa-floppy-disk"></i> Save to repair</button>
-        </div>
-        <div class="sc-msg" id="scSaved"></div>
-      </div>
-
-      <div class="tq-card sc-shot">
-        <h2><i class="fas fa-camera"></i> Scope screenshot</h2>
-        <p class="tq-note" style="margin-top:0;" data-guide>Grab the scope's own screen over USB, or add a picture of it — a screenshot file, or a photo from any camera on this computer.</p>
-        <div class="sc-bar">
-          <button type="button" class="btn btn-sm btn-secondary" id="scGrab" hidden><i class="fas fa-download"></i> From the scope</button>
-          <label class="btn btn-sm btn-secondary" style="margin:0;"><i class="fas fa-folder-open"></i> A picture file<input type="file" id="scFile" accept="image/*" hidden /></label>
-          <button type="button" class="btn btn-sm btn-secondary" id="scSnap"><i class="fas fa-camera"></i> Camera</button>
-        </div>
-        <div id="scShotBox" style="margin-top:.6rem;" hidden>
-          <img id="scShot" alt="Scope screenshot" />
-          <div class="sc-bar" id="scShotActs"><button type="button" class="btn btn-sm btn-secondary" id="scShotDl"><i class="fas fa-download"></i> Download</button></div>
-        </div>
-        <div class="sc-msg" id="scShotMsg"></div>
-      </div>
     </div>
 
     <div class="sc-side">
@@ -123,6 +97,30 @@
         </div>
         <div class="sc-msg" id="scStatus" data-app-status></div>
       </div>
+      <div class="tq-card">
+        <h2><i class="fas fa-floppy-disk"></i> Keep this</h2>
+        <div class="sc-bar" id="scActs">
+          <input class="form-control form-control-sm" id="scName" placeholder="What it is — e.g. 'PP1V8 ripple, board on'" style="flex:1;min-width:12rem;" maxlength="120" />
+          <button type="button" class="btn btn-sm btn-secondary" id="scPng" disabled><i class="fas fa-image"></i> Picture</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="scCsv" disabled><i class="fas fa-file-csv"></i> CSV</button>
+          <button type="button" class="btn btn-sm btn-success" id="scSave" disabled><i class="fas fa-floppy-disk"></i> Save to repair</button>
+        </div>
+        <div class="sc-msg" id="scSaved"></div>
+      </div>
+      <div class="tq-card sc-shot">
+        <h2><i class="fas fa-camera"></i> Scope screenshot</h2>
+        <p class="tq-note" style="margin-top:0;" data-guide>Grab the scope's own screen over USB, or add a picture of it — a screenshot file, or a photo from any camera on this computer.</p>
+        <div class="sc-bar">
+          <button type="button" class="btn btn-sm btn-secondary" id="scGrab" hidden><i class="fas fa-download"></i> From the scope</button>
+          <label class="btn btn-sm btn-secondary" style="margin:0;"><i class="fas fa-folder-open"></i> A picture file<input type="file" id="scFile" accept="image/*" hidden /></label>
+          <button type="button" class="btn btn-sm btn-secondary" id="scSnap"><i class="fas fa-camera"></i> Camera</button>
+        </div>
+        <div id="scShotBox" style="margin-top:.6rem;" hidden>
+          <img id="scShot" alt="Scope screenshot" />
+          <div class="sc-bar" id="scShotActs"><button type="button" class="btn btn-sm btn-secondary" id="scShotDl"><i class="fas fa-download"></i> Download</button></div>
+        </div>
+        <div class="sc-msg" id="scShotMsg"></div>
+      </div>
       <div class="tq-card" data-guide>
         <h2><i class="fas fa-circle-info"></i> What works</h2>
         <ul class="tq-steps">
@@ -138,23 +136,13 @@
       </div>
     </div>
   </div>
-  <section class="cs-credits" aria-label="Sources and credits">
-    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
-    <ul>
-      <li>Hantek 6022BE / 6022BL: the open-source firmware and protocol from <a href="https://github.com/Ho-Ro/Hantek6022API" target="_blank" rel="noopener">Ho-Ro/Hantek6022API</a> (GPL-3.0) — the firmware is used unchanged.</li>
-      <li>Rigol, Keysight / Agilent and Siglent bench scopes: SCPI commands from the makers' programming guides.</li>
-      <li>On Windows, USB scopes need the WinUSB driver — <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> sets it up.</li>
-      <li>Talking to scopes: the browser's <a href="https://wicg.github.io/webusb/" target="_blank" rel="noopener">WebUSB</a> and <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial</a> APIs.</li>
-    </ul>
-    <p>This tool is original code, built on what these people and projects worked out and published — thank you.</p>
-  </section>
 </div>
 
 @section Scripts {
-  <script src="~/js/bench.js?v=1"></script>
-  <script src="~/js/live-relay.js?v=1"></script>
-  <script src="~/js/usbtmc.js?v=1"></script>
-  <script src="~/js/hantek6022-fw.js?v=1"></script>
-  <script src="~/js/scope-devices.js?v=1"></script>
-  <script src="~/js/tool-scope.js?v=2" defer></script>
+  <script src="/js/bench.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/live-relay.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/usbtmc.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/hantek6022-fw.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/scope-devices.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/tool-scope.js?v=@RepairBench.ApiController.Build" defer></script>
 }

@@ -6,7 +6,7 @@ using Microsoft.Data.Sqlite;
 
 namespace RepairBench;
 
-public sealed class Store
+public sealed partial class Store
 {
     public string Root { get; }
     readonly string _cs;
@@ -211,6 +211,7 @@ public sealed class Store
             ["by"] = Cut((string?)q["by"], 200), ["how"] = Cut((string?)q["how"], 40), ["note"] = Cut((string?)q["note"], 1000), ["total"] = Cut((string?)q["total"], 40),
             ["charges"] = CleanRows(q["charges"], ["name"], ["qty", "price"]),
         };
+        CleanMore(body, o);
         return o;
     }
 
@@ -295,6 +296,7 @@ public sealed class Store
             if (what == "toggle") what = running ? "stop" : "start";
             if (what == "start" && !running) t["since"] = Now();
             else if (what == "stop") StopTimer(d);
+            else if (what == "reset") { t["secs"] = 0; t["since"] = null; }
             else if (what == "set") { t["secs"] = Math.Clamp(secs, 0, 99999999); if (running) t["since"] = Now(); }
             Run("UPDATE repairs SET data=$d,updated=$t WHERE id=$i", ("$d", d.ToJsonString()), ("$t", Now()), ("$i", id));
             WriteRepairFile(id);

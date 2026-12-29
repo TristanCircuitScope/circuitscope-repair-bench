@@ -1,6 +1,6 @@
 @{ ViewData["Title"] = "Report design"; }
 <div class="rb-page">
   <div class="rb-head"><h1>Report design</h1><select id="des" class="form-select" style="width:auto" aria-label="Design"></select><button class="btn btn-sm btn-outline-secondary" id="copy">Copy this design</button><span id="del"></span><span class="rb-dim" id="saved"></span><span class="rb-acts push"><label>Preview with <select id="rep" class="form-select form-select-sm" style="width:auto"></select></label><button class="btn btn-primary" id="pdf">Make PDF</button></span></div>
-  <div class="rb-split"><div class="rb-paper" id="paper"><iframe id="fr" title="Report preview"></iframe></div><div class="rb-side"><div class="rb-tabs" id="tabs"></div><div id="panel"></div></div></div>
+  <div class="rb-split"><div class="rb-paper" id="paper" tabindex="0" role="region" aria-label="Report preview"><iframe id="fr" title="Report preview"></iframe></div><div class="rb-side"><div class="rb-tabs" id="tabs"></div><div id="panel"></div></div></div>
 </div>
-@section Scripts { <script src="/js/report-core.js"></script><script src="/js/report.js"></script> }
+@section Scripts { <script src="/js/report-core.js?v=@RepairBench.ApiController.Build"></script><script src="/js/report.js?v=@RepairBench.ApiController.Build"></script> }

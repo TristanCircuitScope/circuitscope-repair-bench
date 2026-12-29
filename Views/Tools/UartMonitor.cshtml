@@ -83,17 +83,9 @@
       </div>
     </div>
   </div>
-  <section class="cs-credits" aria-label="Sources">
-    <h2><i class="fas fa-book-open"></i> Sources</h2>
-    <ul>
-      <li>Talking to the adapter: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial API</a>.</li>
-      <li>Error codes come from each board's list in our database, with their own sources shown on each code.</li>
-    </ul>
-    <p>Reading a <a href="/tools/uart/ps5">PS5</a> or <a href="/tools/uart/ps4">PS4</a>? Use the PlayStation error reader — it asks the console for its error log.</p>
-  </section>
 </div>
 
 @section Scripts {
 <script>window.UART_CFG = { mode: 'monitor', board: @Html.Raw(board == null ? "null" : System.Text.Json.JsonSerializer.Serialize(new { id = board.Id, name = board.Name })) };</script>
-<script src="~/js/uart-tools.js?v=7"></script>
+<script src="/js/uart-tools.js?v=@RepairBench.ApiController.Build"></script>
 }

@@ -10,8 +10,9 @@
     <a class="rb-tool" href="/tools/flash"><i class="fas fa-microchip"></i><b>NOR and BIOS programmer</b><span>Read, back up, write and verify with a CH341A or Pico.</span></a>
     <a class="rb-tool" href="/tools/nor-checker"><i class="fas fa-list-check"></i><b>Dump checker</b><span>Check a NOR or NAND dump for bad reads.</span></a>
     <a class="rb-tool" href="/tools/emmc"><i class="fas fa-hard-drive"></i><b>eMMC backup and write</b><span>Copy a whole chip through a USB reader, or write an image back.</span></a>
-    <a class="rb-tool" href="/tools/microscope"><i class="fas fa-magnifying-glass"></i><b>Microscope</b><span>Live view, measuring and snapshots.</span></a>
+    <a class="rb-tool" href="/tools/microscope"><i class="fas fa-magnifying-glass"></i><b>Microscope</b><span>Live view, measuring, side by side and snapshots.</span></a>
+    <a class="rb-tool" href="/tools/thermal"><i class="fas fa-temperature-half"></i><b>Thermal camera</b><span>Find the hottest part on a board.</span></a>
   </div>
   <section class="rb-card" id="unfiled" style="margin-top:1.2rem" hidden><h2>Not in a repair yet</h2><p class="rb-dim">Saved while no repair was open. Move them into the open repair, or remove them.</p><div id="un"></div></section>
 </div>
-@section Scripts { <script src="/js/unfiled.js"></script> }
+@section Scripts { <script src="/js/unfiled.js?v=@RepairBench.ApiController.Build"></script> }

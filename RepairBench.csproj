@@ -5,7 +5,10 @@
     <AssemblyName>RepairBench</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.7.0</Version>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>CircuitScope OBS Repair Bench</AssemblyTitle>
+    <Description>Repair records, bench tools and OBS overlays</Description>
+    <Copyright>CircuitScope, GPL version 3</Copyright>
     <Product>CircuitScope OBS Repair Bench</Product>
     <Company>CircuitScope</Company>
     <InvariantGlobalization>false</InvariantGlobalization>
@@ -16,6 +19,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
     <OutputType>WinExe</OutputType>
+    <PublishReadyToRun>true</PublishReadyToRun>
     <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>

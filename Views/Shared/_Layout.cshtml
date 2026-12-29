@@ -1,8 +1,7 @@
 @inject RepairBench.Store Store
 @{
   var tool = ViewData["Tool"] as string;
-  var path = Context.Request.Path.Value ?? "/";
-  string On(string p) => p == "/" ? (path == "/" || path.StartsWith("/repair/") ? "on" : "") : path.StartsWith(p) ? "on" : "";
+  var V = RepairBench.Updates.Current.ToString(3) + "-" + RepairBench.ApiController.Build;
   var active = Store.ActiveId is long id ? Store.Repair(id) : null;
   var job = active == null ? "null" : System.Text.Json.JsonSerializer.Serialize(new { id = (long)active["id"]!, name = (string?)active["number"] + " " + (string?)active["device"], at = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() });
 }
@@ -14,47 +13,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@ViewData["Title"] | Repair Bench</title>
 <script src="/ui/prefs.js"></script>
-<script src="/js/ui.js"></script>
-<link rel="icon" href="/icon.svg">
-<link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css">
-<link rel="stylesheet" href="/lib/fontawesome/css/all.min.css">
-<link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/dark-mode.css">
-@if (tool != null) { <link rel="stylesheet" href="/css/cs-toolapp.css"> }
-<link rel="stylesheet" href="/css/bench.css">
-<link rel="stylesheet" href="/css/ui.css">
+<script src="/js/ui.js?v=@V"></script>
+<link rel="icon" href="/icon.svg?v=@V">
+<link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css?v=@V">
+<link rel="stylesheet" href="/lib/fontawesome/css/all.min.css?v=@V">
+<link rel="stylesheet" href="/css/site.css?v=@V">
+<link rel="stylesheet" href="/css/dark-mode.css?v=@V">
+@if (tool != null) { <link rel="stylesheet" href="/css/cs-toolapp.css?v=@V"> }
+<link rel="stylesheet" href="/css/bench.css?v=@V">
+<link rel="stylesheet" href="/css/ui.css?v=@V">
+@if (ViewBag.Dock != true) { <link rel="stylesheet" href="/css/frame.css?v=@V"> }
 <script>(j=>{try{j?localStorage.setItem('cs-active-job',JSON.stringify(j)):localStorage.removeItem('cs-active-job')}catch{}})(@Html.Raw(job))</script>
-<script src="/js/app.js"></script>
+@if (tool != null) { <script src="/js/steady.js?v=@V"></script> }
+<script src="/js/app.js?v=@V"></script>
 </head>
-<body class="cs-authed @(ViewBag.Dock == true ? "rb-dock" : "") @(tool != null ? "cs-toolapp" : "")" data-tool="@tool">
+<body class="cs-authed @(ViewBag.Dock == true ? "rb-dock" : "rb-f") @(tool != null ? "cs-toolapp" : "")" data-tool="@tool">
 <a class="ui-skip" href="#main">Skip to the page</a>
 @if (ViewBag.Dock == true)
 {
 <nav class="rb-docktabs"><a href="/dock">Live</a><a href="/dock/style" class="on">Style</a><button type="button" data-ui>Display</button></nav>
-}
-else
-{
-<nav class="rb-nav" aria-label="Main">
-  <b translate="no">CircuitScope OBS Repair Bench</b>
-  <a href="/" class="@On("/")">Repairs</a>
-  <a href="/tools" class="@On("/tools")">Tools</a>
-  <a href="/stream" class="@On("/stream")">Stream</a>
-  <a href="/report" class="@On("/report")">Report design</a>
-  <a href="/circuitscope" class="@On("/circuitscope")" translate="no">CircuitScope</a>
-  <a href="/setup" class="@On("/setup")">Setup</a>
-  <div class="rb-now" id="rbNow"></div>
-  <button type="button" class="rb-uibtn" data-ui title="Display and accessibility"><i class="fas fa-universal-access"></i></button>
-</nav>
 }
 <main class="app-main" id="main" tabindex="-1">
 @RenderBody()
 </main>
 @if (tool != null)
 {
-<script src="/js/cs-repair.js"></script>
-<script src="/js/cs-toolapp.js"></script>
+<script src="/js/cs-repair.js?v=@V"></script>
+<script src="/js/cs-toolapp.js?v=@V"></script>
 }
 @await RenderSectionAsync("Scripts", required: false)
-@if (tool != null) { <script src="/js/glue.js"></script> }
+@if (tool != null) { <script src="/js/glue.js?v=@V"></script> }
+<script src="/js/panels.js?v=@V"></script>
 </body>
 </html>

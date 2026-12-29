@@ -9,6 +9,7 @@ namespace RepairBench;
 public sealed class Obs(Store store)
 {
     static readonly byte[] Salt = "repair-bench-obs"u8.ToArray();
+    internal static readonly bool TestAnyway = Environment.GetEnvironmentVariable("BENCH_OBS_TEST") == "1";
 
     internal static string Protect(string s) => OperatingSystem.IsWindows() ? "w:" + Win(Encoding.UTF8.GetBytes(s), true) : "p:" + Convert.ToBase64String(Encoding.UTF8.GetBytes(s));
 
@@ -28,13 +29,14 @@ public sealed class Obs(Store store)
     public JsonObject Config()
     {
         var c = store.Setting("obs") as JsonObject ?? new JsonObject();
-        return new JsonObject { ["port"] = (int?)c["port"] ?? 4455, ["clean"] = (string?)c["clean"] ?? "", ["hasPassword"] = !string.IsNullOrEmpty((string?)c["secret"]) };
+        return new JsonObject { ["port"] = (int?)c["port"] ?? 4455, ["clean"] = (string?)c["clean"] ?? "", ["auto"] = (bool?)c["auto"] != false, ["hasPassword"] = !string.IsNullOrEmpty((string?)c["secret"]) };
     }
 
     public void Save(JsonObject body)
     {
         var c = (store.Setting("obs") as JsonObject ?? new JsonObject()).DeepClone().AsObject();
         if (body["port"] is JsonValue p && int.TryParse(p.ToString(), out var port) && port is > 0 and < 65536) c["port"] = port;
+        if (body["auto"] is JsonValue au) c["auto"] = au.ToString() == "true";
         if (body.ContainsKey("clean")) c["clean"] = Store.Cut((string?)body["clean"], 200);
         if (body["password"] is JsonValue s) c["secret"] = s.ToString() == "" ? "" : Protect(s.ToString());
         store.SaveSetting("obs", c);
@@ -119,7 +121,7 @@ public sealed class Obs(Store store)
     public async Task Watch(Session s, CancellationToken ct)
     {
         var c = store.Setting("obs") as JsonObject;
-        await s.Connect((int?)c?["port"] ?? 4455, Unprotect((string?)c?["secret"] ?? ""), ct, 4);
+        await s.Connect((int?)c?["port"] ?? 4455, Unprotect((string?)c?["secret"] ?? ""), ct, 4 | 64);
     }
 
     public Task<JsonObject> Status() => With(async (s, ct) =>
@@ -137,6 +139,8 @@ public sealed class Obs(Store store)
         return new JsonObject { ["ok"] = true, ["version"] = (string?)v["obsVersion"], ["scene"] = scene, ["width"] = (int?)video["baseWidth"], ["height"] = (int?)video["baseHeight"], ["sources"] = names, ["scenes"] = new JsonArray([.. ((JsonArray)(await s.Call("GetSceneList", null, ct))["scenes"]!).OfType<JsonObject>().Reverse().Select(x => JsonValue.Create((string?)x["sceneName"]))]) };
     });
 
+    public Task<bool> Scene(string name) => With(async (s, ct) => { await s.Call("SetCurrentProgramScene", new JsonObject { ["sceneName"] = name }, ct); return true; });
+
     static readonly string[] Cameras = ["dshow_input", "v4l2_input", "av_capture_input", "macos-avcapture", "decklink-input"];
 
     public Task<(byte[] Png, string From)> Shot(bool overlays) => With(async (s, ct) =>
@@ -152,8 +156,8 @@ public sealed class Obs(Store store)
                 source = list.Count switch
                 {
                     1 => (string)list[0]["inputName"]!,
-                    0 => throw new ObsError("Choose which OBS source is your camera or microscope, under Stream > OBS connection."),
-                    _ => throw new ObsError("OBS has more than one camera. Choose which one to save, under Stream > OBS connection."),
+                    0 => throw new ObsError("Choose which OBS source is your camera or microscope, under Stream > OBS."),
+                    _ => throw new ObsError("OBS has more than one camera. Choose which one to save, under Stream > OBS."),
                 };
             }
         }
@@ -164,9 +168,23 @@ public sealed class Obs(Store store)
 
     public const string OverlayName = "Repair Bench overlay";
 
-    public Task<string> AddOverlay(string url) => With(async (s, ct) =>
+    public const string SceneName = "Repair Bench";
+
+    public Task<string> AddOverlay(string url, bool fresh = false) => With(async (s, ct) =>
     {
         var scene = (string)(await s.Call("GetCurrentProgramScene", null, ct))["currentProgramSceneName"]!;
+        if (fresh)
+        {
+            var names = ((JsonArray)(await s.Call("GetSceneList", null, ct))["scenes"]!).OfType<JsonObject>().Select(x => (string)x["sceneName"]!).ToHashSet();
+            var inputs = ((JsonArray)(await s.Call("GetInputList", null, ct))["inputs"]!).OfType<JsonObject>().ToList();
+            scene = SceneName;
+            for (var n = 2; names.Contains(scene) || inputs.Any(i => (string?)i["inputName"] == scene); n++) scene = SceneName + " " + n;
+            await s.Call("CreateScene", new JsonObject { ["sceneName"] = scene }, ct);
+            var cam = (string?)(store.Setting("obs") as JsonObject)?["clean"] ?? "";
+            var cams = inputs.Where(i => Cameras.Contains((string?)i["unversionedInputKind"])).ToList();
+            if (cam == "" && cams.Count == 1) cam = (string)cams[0]["inputName"]!;
+            if (inputs.Any(i => (string?)i["inputName"] == cam)) await s.Call("CreateSceneItem", new JsonObject { ["sceneName"] = scene, ["sourceName"] = cam }, ct);
+        }
         var v = await s.Call("GetVideoSettings", null, ct);
         var cfg = new JsonObject { ["url"] = url, ["width"] = (int)v["baseWidth"]!, ["height"] = (int)v["baseHeight"]!, ["css"] = "", ["shutdown"] = false };
         var have = ((JsonArray)(await s.Call("GetInputList", null, ct))["inputs"]!).OfType<JsonObject>().Any(i => (string?)i["inputName"] == OverlayName);
@@ -177,6 +195,7 @@ public sealed class Obs(Store store)
             if (!items.Any(i => (string?)i["sourceName"] == OverlayName)) await s.Call("CreateSceneItem", new JsonObject { ["sceneName"] = scene, ["sourceName"] = OverlayName }, ct);
         }
         else await s.Call("CreateInput", new JsonObject { ["sceneName"] = scene, ["inputName"] = OverlayName, ["inputKind"] = "browser_source", ["inputSettings"] = cfg }, ct);
+        if (fresh && (bool?)(await s.Call("GetStreamStatus", null, ct))["outputActive"] != true && (bool?)(await s.Call("GetRecordStatus", null, ct))["outputActive"] != true) await s.Call("SetCurrentProgramScene", new JsonObject { ["sceneName"] = scene }, ct);
         return scene;
     });
 }

@@ -1,0 +1,68 @@
+@inject RepairBench.Store store
+@{ Layout = null; var V = RepairBench.Updates.Current.ToString(3) + "-" + RepairBench.ApiController.Build; }
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair Bench</title>
+<script src="/ui/prefs.js"></script>
+<script src="/js/ui.js?v=@V"></script>
+<link rel="icon" href="/icon.svg?v=@V">
+<link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css?v=@V">
+<link rel="stylesheet" href="/lib/fontawesome/css/all.min.css?v=@V">
+<link rel="stylesheet" href="/css/site.css?v=@V">
+<link rel="stylesheet" href="/css/dark-mode.css?v=@V">
+<link rel="stylesheet" href="/css/bench.css?v=@V">
+<link rel="stylesheet" href="/css/ui.css?v=@V">
+<link rel="stylesheet" href="/css/shell.css?v=@V">
+<script>window.RBLAYOUT=@Html.Raw((store.Setting("layouts")?.ToJsonString() ?? "null").Replace("<", "\u003c"));</script>
+<script src="/js/app.js?v=@V"></script>
+</head>
+<body class="sh">
+<a class="ui-skip" href="#view">Skip to the page</a>
+<nav class="sh-side" id="side" aria-label="Main">
+  <div class="sh-brand"><button type="button" id="fold" title="Show icons only"><i class="fas fa-bars"></i></button><h1 translate="no">Repair Bench</h1></div>
+  <div class="sh-links">
+    <a href="/home" title="Home"><i class="fas fa-house"></i><span>Home</span></a>
+    <a href="/repairs" title="Repairs"><i class="fas fa-clipboard-list"></i><span>Repairs</span></a>
+    <a href="/stream" title="Stream"><i class="fas fa-tower-broadcast"></i><span>Stream</span></a>
+    <a href="/report" title="Report design"><i class="fas fa-file-lines"></i><span>Report design</span></a>
+    <h2>Tools <button type="button" id="pick" title="Choose your tools"><i class="fas fa-pen"></i></button></h2>
+    <a href="/tools/meter" title="Multimeter"><i class="fas fa-gauge-high"></i><span>Multimeter</span></a>
+    <a href="/tools/power" title="Amp meter and supply"><i class="fas fa-bolt"></i><span>Amp meter and supply</span></a>
+    <a href="/tools/scope" title="Oscilloscope"><i class="fas fa-wave-square"></i><span>Oscilloscope</span></a>
+    <a href="/tools/controller" title="Controller tester"><i class="fas fa-gamepad"></i><span>Controller tester</span></a>
+    <a href="/tools/uart/ps5" title="UART readers" data-group="/tools/uart"><i class="fas fa-terminal"></i><span>UART readers</span></a>
+    <a href="/tools/flash" title="NOR and BIOS"><i class="fas fa-microchip"></i><span>NOR and BIOS</span></a>
+    <a href="/tools/nor-checker" title="Dump checker"><i class="fas fa-list-check"></i><span>Dump checker</span></a>
+    <a href="/tools/emmc" title="eMMC"><i class="fas fa-hard-drive"></i><span>eMMC</span></a>
+    <a href="/tools/microscope" title="Microscope"><i class="fas fa-magnifying-glass"></i><span>Microscope</span></a>
+    <a href="/tools/thermal" title="Thermal camera"><i class="fas fa-temperature-half"></i><span>Thermal camera</span></a>
+    <button type="button" class="sh-more" id="moreTools" title="More tools" hidden><i class="fas fa-ellipsis"></i><span>More tools</span></button>
+    <h2>More</h2>
+    <a href="/circuitscope" title="CircuitScope"><i class="fas fa-globe"></i><span translate="no">CircuitScope</span></a>
+    <a href="/setup" title="Setup"><i class="fas fa-gear"></i><span>Setup</span></a>
+    <a href="/help" title="Help and about"><i class="fas fa-circle-question"></i><span>Help and about</span></a>
+  </div>
+  <button type="button" class="sh-fold" id="fold2"><i class="fas fa-angles-left"></i><span>Show icons only</span></button>
+  <div class="sh-sidegrip" id="sideGrip" role="separator" aria-orientation="vertical" aria-label="Width of the menu" aria-valuemin="150" aria-valuemax="380" aria-valuenow="212" tabindex="0" title="Drag to change the width. Double-click to reset"></div>
+</nav>
+<dialog class="rb-dlg" id="pickDlg" aria-label="Choose your tools"></dialog>
+<main class="sh-main" aria-label="Page">
+  <div id="notes"></div>
+  <div class="sh-view" id="view" tabindex="-1"><div id="deskSnap" hidden></div><div class="sh-empty" id="deskEmpty" hidden>Click a page or tool in the menu to open it in a window.</div><div class="sh-wait" id="wait" hidden><span class="spinner-border spinner-border-sm"></span> Opening</div></div>
+</main>
+<footer class="sh-foot" aria-label="Status">
+  <button type="button" id="obsPill"><span class="dot"></span><span id="obsText">OBS</span><b id="obsAir"></b></button>
+  <div class="rb-now" id="rbNow"></div>
+  <button type="button" id="footTime" hidden><i class="fas fa-stopwatch"></i> <span translate="no"></span></button>
+  <button type="button" id="footBrb"><i class="fas fa-mug-hot"></i> <span>Be right back</span></button>
+  <button type="button" id="layBtn" title="Windows, panels and saved layouts" aria-haspopup="dialog"><i class="fas fa-table-columns"></i> <span>Layout</span></button>
+  <button type="button" data-ui title="Display and accessibility"><i class="fas fa-universal-access"></i> <span>Display</span></button>
+</footer>
+<script src="/js/shell.js?v=@V"></script>
+<script src="/js/layouts.js?v=@V"></script>
+</body>
+</html>

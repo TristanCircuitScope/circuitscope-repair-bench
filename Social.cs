@@ -80,10 +80,14 @@ public sealed partial class Social(Store store, Live live) : BackgroundService
         PushCounts();
     }
 
-    public void Chat(JsonObject m)
+    public event Action<JsonObject>? Heard;
+    public string? YouTubeChatId { get; private set; }
+
+    public void Chat(JsonObject m, bool fresh = true)
     {
         lock (_lock) { _chat.Add(m); if (_chat.Count > 60) _chat.RemoveAt(0); }
         live.Send("chat", m);
+        if (fresh) Heard?.Invoke(m);
     }
 
     void Remove(string? id, string? user, string from)
@@ -269,6 +273,7 @@ public sealed partial class Social(Store store, Live live) : BackgroundService
         var video = VideoId().Match(link) is { Success: true } m ? m.Groups[1].Value : link;
         var chat = (string?)(await YouTube("videos?part=liveStreamingDetails&id=" + Uri.EscapeDataString(video), key, ct))["items"]?.AsArray().FirstOrDefault()?["liveStreamingDetails"]?["activeLiveChatId"] ?? throw new SocialError("That video has no live chat right now. Press Save again once you are live.", true);
         string? page = null;
+        YouTubeChatId = chat;
         while (true)
         {
             var r = await YouTube("liveChat/messages?part=snippet,authorDetails&maxResults=200&liveChatId=" + Uri.EscapeDataString(chat) + (page == null ? "" : "&pageToken=" + Uri.EscapeDataString(page)), key, ct);
@@ -289,7 +294,7 @@ public sealed partial class Social(Store store, Live live) : BackgroundService
             case "messageDeletedEvent": Remove((string?)s["messageDeletedDetails"]?["deletedMessageId"], null, "youtube"); break;
             case "userBannedEvent": Remove(null, (string?)s["userBannedDetails"]?["bannedUserDetails"]?["channelId"], "youtube"); break;
             case "textMessageEvent" or "superChatEvent":
-                Chat(Message((string?)i["id"] ?? "", (string?)a?["channelId"] ?? "", who, text, "", "youtube", "", (bool?)a?["isChatOwner"] == true ? "broadcaster" : (bool?)a?["isChatModerator"] == true ? "moderator" : ""));
+                Chat(Message((string?)i["id"] ?? "", (string?)a?["channelId"] ?? "", who, text, "", "youtube", "", (bool?)a?["isChatOwner"] == true ? "broadcaster" : (bool?)a?["isChatModerator"] == true ? "moderator" : ""), fresh);
                 if (fresh && (string?)s["type"] == "superChatEvent") Alert("cheer", who, $"{who} sent {(string?)s["superChatDetails"]?["amountDisplayString"]}", "youtube");
                 break;
             case "newSponsorEvent" when fresh: Alert("sub", who, who + " became a member", "youtube"); break;

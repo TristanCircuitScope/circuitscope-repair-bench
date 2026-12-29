@@ -2,7 +2,7 @@
     ViewData["Title"] = "Multimeter";
     bool signedIn = true;
 }
-<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<link rel="stylesheet" href="/css/tools-quick.css?v=@RepairBench.ApiController.Build" />
 <style>
   .mt-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 1rem; align-items: start; }
   @@media (max-width: 1050px) { .mt-wrap { grid-template-columns: 1fr; } }
@@ -91,7 +91,26 @@
         <canvas class="mt-graph" id="mtGraph"></canvas>
         <p class="tq-note" data-guide>Changing the function (V, Ω, A…) starts the graph again. To watch the current a whole board draws, especially as it starts up, the <a href="/tools/power">power supply tool</a> captures it.</p>
       </div>
+    </div>
 
+    <div class="mt-side">
+      <div class="tq-card">
+        <h2><i class="fas fa-plug"></i> Meter <span class="mt-dot" id="mtDot" data-app-dot style="margin-left:auto;"></span></h2>
+        <label for="mtKind">Connection</label>
+        <select class="form-select form-select-sm" id="mtKind"></select>
+        <div id="mtKindHint" class="tq-note" style="margin-top:.3rem;"></div>
+        <div id="mtSerialOpts" hidden>
+          <label for="mtBaud">Speed (baud)</label>
+          <select class="form-select form-select-sm" id="mtBaud"><option>2400</option><option selected>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select>
+          <div id="mtScpiOpts" hidden><label for="mtCmd">Reading command</label><input class="form-control form-control-sm" id="mtCmd" value="MEAS?" /></div>
+        </div>
+        <div class="mt-row" style="margin-top:.7rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="mtConnect"><i class="fas fa-link"></i> Connect</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="mtDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="mtDemo" title="Try the page with a pretend meter">Try a demo</button>
+        </div>
+        <div class="mt-msg" id="mtStatus" data-app-status></div>
+      </div>
       <div class="tq-card">
         <h2><i class="fas fa-list-check"></i> Logged readings <small id="mtLogN"></small></h2>
         <div class="mt-row">
@@ -124,25 +143,10 @@
           @if (!signedIn) { <text>To save your readings to a repair log, <a href="/account/register?returnUrl=%2Ftools%2Fmeter">register</a> or <a href="/account/login?returnUrl=%2Ftools%2Fmeter">sign in</a> — it's free. Until then, download them before you leave the page.</text> }
         </div>
       </div>
-    </div>
 
-    <div class="mt-side">
       <div class="tq-card">
-        <h2><i class="fas fa-plug"></i> Meter <span class="mt-dot" id="mtDot" data-app-dot style="margin-left:auto;"></span></h2>
-        <label for="mtKind">Connection</label>
-        <select class="form-select form-select-sm" id="mtKind"></select>
-        <div id="mtKindHint" class="tq-note" style="margin-top:.3rem;"></div>
-        <div id="mtSerialOpts" hidden>
-          <label for="mtBaud">Speed (baud)</label>
-          <select class="form-select form-select-sm" id="mtBaud"><option>2400</option><option selected>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select>
-          <div id="mtScpiOpts" hidden><label for="mtCmd">Reading command</label><input class="form-control form-control-sm" id="mtCmd" value="MEAS?" /></div>
-        </div>
-        <div class="mt-row" style="margin-top:.7rem;">
-          <button type="button" class="btn btn-primary btn-sm" id="mtConnect"><i class="fas fa-link"></i> Connect</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="mtDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
-          <button type="button" class="btn btn-outline-secondary btn-sm" id="mtDemo" title="Try the page with a pretend meter">Try a demo</button>
-        </div>
-        <div class="mt-msg" id="mtStatus" data-app-status></div>
+        <h2><i class="fas fa-scale-balanced"></i> What it should read</h2>
+        <div id="mtKnown" aria-live="polite"></div>
       </div>
 
       <div class="tq-card" id="mtKeysCard" hidden>
@@ -160,29 +164,19 @@
           <li><b>Any other meter:</b> point a webcam, USB microscope or any camera at its screen — the site reads the digits.</li>
         </ul>
         <p class="tq-note">Bluetooth, USB and serial need Chrome or Edge on a computer (Bluetooth also works in Chrome on Android). The camera works in any modern browser. Readings stay in your browser unless you save them.</p>
-        <p class="tq-note">Streaming? Turn on the live reading box on the <a href="/stream">Stream</a> page to show this in OBS.</p>
+        <p class="tq-note">Streaming? Add this tool to the overlay on the <a href="/stream">Stream</a> page to show it in OBS.</p>
       </div>
     </div>
   </div>
-  <section class="cs-credits" aria-label="Sources and credits">
-    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
-    <ul>
-      <li>OWON B35T / B41T / OW18B over Bluetooth: <a href="https://github.com/DeanCording/owonb35" target="_blank" rel="noopener">DeanCording/owonb35</a> and <a href="https://github.com/inflex/owon-b35" target="_blank" rel="noopener">inflex/owon-b35</a>.</li>
-      <li>ZOYI, Aneng, BSIDE and other "Bluetooth DMM" meters: <a href="https://github.com/ludwich66/Bluetooth-DMM" target="_blank" rel="noopener">ludwich66/Bluetooth-DMM</a> and <a href="https://gist.github.com/bendtherules/4500b2c02ef6bc2f236828ed22af8844" target="_blank" rel="noopener">bendtherules' decoder</a>.</li>
-      <li>UNI-T UT61E+ / UT61B+ / UT61D+ / UT161: <a href="https://github.com/mwuertinger/ut61ep" target="_blank" rel="noopener">mwuertinger/ut61ep</a>; the button commands from <a href="https://github.com/ljakob/unit_ut61eplus" target="_blank" rel="noopener">ljakob/unit_ut61eplus</a> (GPL-3.0).</li>
-      <li>UNI-T UT61E: <a href="https://sigrok.org/wiki/UNI-T_UT61E" target="_blank" rel="noopener">sigrok — UNI-T UT61E</a> and <a href="https://github.com/Bo-M/ut61e_py" target="_blank" rel="noopener">Bo-M/ut61e_py</a>.</li>
-      <li>Reading a meter's screen with a camera works the same way as <a href="https://www.unix-ag.uni-kl.de/~auerswal/ssocr/" target="_blank" rel="noopener">ssocr by Erik Auerswald</a> — by which of the seven segments are lit.</li>
-      <li>Talking to meters: the browser's <a href="https://webbluetoothcg.github.io/web-bluetooth/" target="_blank" rel="noopener">Web Bluetooth</a>, <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial</a> and <a href="https://wicg.github.io/webhid/" target="_blank" rel="noopener">WebHID</a> APIs.</li>
-    </ul>
-    <p>This tool is original code, built on what these people and projects worked out and published — thank you.</p>
-  </section>
 </div>
 
 @section Scripts {
-  <script src="~/js/bench.js?v=1"></script>
-  <script src="~/js/cs-sounds.js?v=1"></script>
-  <script src="~/js/meter-camera.js?v=2"></script>
-  <script src="~/js/live-relay.js?v=1"></script>
-  <script src="~/js/meters.js?v=5"></script>
-  <script src="~/js/tool-meter.js?v=2" defer></script>
+  <script src="/js/bench.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/cs-sounds.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/meter-camera.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/live-relay.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/meters.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/readings.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/known.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/tool-meter.js?v=@RepairBench.ApiController.Build" defer></script>
 }

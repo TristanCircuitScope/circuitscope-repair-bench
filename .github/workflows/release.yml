@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      SIGN: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check the version
+        id: version
+        shell: pwsh
+        run: |
+          $v = ([xml](Get-Content RepairBench.csproj -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          if ($env:GITHUB_REF -like 'refs/tags/*' -and $env:GITHUB_REF_NAME -ne "v$v") { throw "The tag is $env:GITHUB_REF_NAME but the project says $v." }
+          if (-not (Select-String -Path setup/bench.nsi -SimpleMatch "!define V `"$v`"")) { throw "setup/bench.nsi has a different version." }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build the app
+        shell: pwsh
+        run: |
+          dotnet publish -c Release -r win-x64 --self-contained -o out/app
+          if ($LASTEXITCODE) { exit 1 }
+          Copy-Item LICENSE out/app/LICENSE.txt
+          New-Item -ItemType Directory -Force out/unsigned | Out-Null
+          Copy-Item out/app/RepairBench.exe, out/app/RepairBench.dll out/unsigned
+
+      - name: Send the app for signing
+        id: app
+        if: env.SIGN == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-unsigned
+          path: out/unsigned
+
+      - name: Sign the app
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: app
+          github-artifact-id: ${{ steps.app.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: out/app
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress }
+          & $nsis /V2 setup\bench.nsi
+          if ($LASTEXITCODE) { exit 1 }
+
+      - name: Keep the installer
+        id: setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: out/Repair-Bench-Setup.exe
+
+      - name: Sign the installer
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.setup.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: out
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.version.outputs.version }}
+        run: |
+          $file = 'out/Repair-Bench-Setup.exe'
+          $log = (Get-Content CHANGELOG.md -Raw) -split '(?m)^## ' | Where-Object { $_ -like "$env:V*" } | Select-Object -First 1
+          $body = if ($log) { ($log -split "`n", 2)[1].Trim() } else { "Version $env:V" }
+          $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+          Set-Content notes.md ($body + "`n`nInstaller SHA-256: ``$hash``")
+          gh release create "v$env:V" $file --title "Repair Bench $env:V" --notes-file notes.md
+          if ($LASTEXITCODE) { exit 1 }

@@ -298,7 +298,7 @@
   function decimate(v, max) { if (v.length <= max) return Array.from(v, x => +x.toPrecision(5)); const out = [], st = v.length / max; for (let i = 0; i < max; i++) out.push(+v[Math.floor(i * st)].toPrecision(5)); return out; }
 
   function pushLive() {
-    const now = Date.now(); if (now - liveAt < 500 || !shown) return; liveAt = now;
+    const now = Date.now(); if (now - liveAt < (window.csLiveGap || 500) || !shown) return; liveAt = now;
     B.live("scope", { info: shown.f.info || "", tdiv: shown.dur / DIVX, ch: shown.slices.map((v, k) => chCfg[k] && chCfg[k].on ? { name: shown.f.ch[k].name, color: S.COL[k], v: decimate(v, 240), sc: scaleFor(k, v), m: lastMeas[k] && { pp: lastMeas[k].pp, freq: lastMeas[k].freq, avg: lastMeas[k].avg } } : null).filter(Boolean) });
   }
 

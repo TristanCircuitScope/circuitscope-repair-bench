@@ -204,7 +204,7 @@
   function logNow(how) {
     if (!cur) return null;
     const s = show(held || cur), r = held || cur;
-    const row = { t: Date.now(), label: $("mtLabel").value.trim(), display: s.txt + (s.unit ? " " + s.unit : ""), value: r.ol ? null : r.value - (rel || 0), unit: r.unit, mode: r.mode, how: how || "hand", note: "" };
+    const row = { t: Date.now(), label: $("mtLabel").value.trim(), display: r.ol ? "OL" : s.txt + (s.unit ? " " + s.unit : ""), value: r.ol ? null : r.value - (rel || 0), unit: r.unit, mode: r.mode, how: how || "hand", note: "" };
     logs.push(row); if (logs.length > 2000) logs.shift();
     drawRows(); setLogEnabled();
     B.live("meter-log", { label: row.label, display: row.display, mode: MODE_NAMES[row.mode] || row.mode, t: row.t });

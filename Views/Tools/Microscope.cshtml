@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "USB microscope viewer";
 }
-<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<link rel="stylesheet" href="/css/tools-quick.css?v=@RepairBench.ApiController.Build" />
 <style>
   .ms-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1rem; align-items: start; }
   @@media (max-width: 1000px) { .ms-wrap { grid-template-columns: 1fr; } }
@@ -24,6 +24,10 @@
   @@media (max-width: 600px) { .ms-view { grid-template-columns: minmax(0, 1fr); } .ms-vgrip, .ms-corner { display: none; } .ms-stage { border-radius: 10px 10px 0 0; } .ms-grip { border-radius: 0 0 10px 10px; } }
   @@media (min-width: 1001px) { .ms-wrap:not(.full) .ms-side { position: sticky; top: calc(var(--cs-nav-h, 56px) + 12px); } }
   .ms-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  .ms-twin { position: absolute; left: 50%; right: 0; top: 0; bottom: 0; border-left: 3px solid #0f172a; }
+  .ms-twin .btn { position: absolute; right: .5rem; top: .5rem; background: rgba(15,23,42,.75); color: #fff; border: 1px solid rgba(255,255,255,.25); z-index: 3; }
+  .ms-pick { position: absolute; inset: 0; background: #0f172af2; color: #e2e8f0; padding: 1rem; overflow: auto; z-index: 2; text-align: center; } .ms-pick .btn { position: static; background: #2563eb; } .ms-pick .btn-secondary { background: #334155; }
+  .ms-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: .5rem; margin-top: .9rem; } .ms-thumbs button { background: none; border: 0; padding: 0; color: inherit; } .ms-thumbs img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; display: block; } .ms-thumbs small { font-size: .72rem; }
   .ms-stage canvas.measuring { cursor: crosshair; }
   .ms-stage video { display: none; }
   .ms-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #cbd5e1; gap: .6rem; text-align: center; padding: 1rem; }
@@ -53,12 +57,14 @@
         <video id="msVideo" playsinline muted></video>
         <canvas id="msCanvas"></canvas>
         <div class="ms-empty" id="msEmpty"><i class="fas fa-microscope fa-3x"></i><div>Plug in a USB microscope (or use any camera), then</div><button type="button" class="btn btn-primary" id="msStart"><i class="fas fa-video"></i> Start the camera</button><small id="msErr" style="color:#fca5a5;"></small></div>
+        <div class="ms-twin" id="msTwinWrap" hidden><canvas id="msRef"></canvas><button type="button" class="btn btn-sm" id="msOther">Change</button><div class="ms-pick" id="msPick" hidden></div></div>
         <div class="ms-bar" id="msBar" hidden>
           <button type="button" class="btn btn-sm" id="msFreeze" title="Freeze (Space)"><i class="fas fa-pause"></i> Freeze</button>
           <button type="button" class="btn btn-sm" id="msSnap" title="Snapshot (S)"><i class="fas fa-camera"></i> Snapshot</button>
           <button type="button" class="btn btn-sm" id="msMeasure" title="Measure (M)"><i class="fas fa-ruler"></i> Measure</button>
           <button type="button" class="btn btn-sm" id="msGrid" title="Grid (G)"><i class="fas fa-border-all"></i></button>
           <button type="button" class="btn btn-sm" id="msCross" title="Crosshair (C)"><i class="fas fa-crosshairs"></i></button>
+          <button type="button" class="btn btn-sm" id="msTwin" title="Compare with another picture"><i class="fas fa-table-columns"></i> Side by side</button>
           <button type="button" class="btn btn-sm" id="msFit" title="Reset zoom (0)"><i class="fas fa-expand"></i> Fit</button>
           <button type="button" class="btn btn-sm" id="msFull" title="Full screen (F)"><i class="fas fa-maximize"></i></button>
         </div>
@@ -109,5 +115,5 @@
 </div>
 
 @section Scripts {
-  <script src="~/js/tool-microscope.js?v=4" defer></script>
+  <script src="/js/tool-microscope.js?v=@RepairBench.ApiController.Build" defer></script>
 }

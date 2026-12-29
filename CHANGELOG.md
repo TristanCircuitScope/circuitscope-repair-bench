@@ -1,5 +1,85 @@
 # Changes
 
+## 1.0.0, 29 December 2026
+
+**Chat**
+- Your own chat commands, such as !website and !discord. !repair, !fault, !time, !website and !commands are ready to use.
+- Reminders posted by themselves, such as your website or a competition. Choose how often, and how many chat messages there must be first.
+- Post answers in Twitch or YouTube chat, on the overlay, or both.
+- Viewer polls on the overlay. Viewers vote by typing a number.
+
+**Streaming**
+- Repair Bench adds its own dock to OBS for you.
+- Clips from the OBS replay buffer, and chapters marked as you open and finish repairs, ready to paste into YouTube.
+- An end of stream summary card.
+
+**The look of your overlay**
+- One style for everything. The ticket, the bar, the timer, the meters, chat and every other box now match, and change together.
+- Every item has the same style controls. Give one its own style, or put its style on everything with one button.
+- Set the size, colour and font of each piece of text by itself, and the colour of each box and line.
+- Your own text beside the logo.
+- A reset for the timer, on the Stream page, on the repair, in the OBS dock and as a hotkey.
+
+**Windows**
+- Windows line up next to each other instead of opening on top of one another. Drag one onto another to swap them, or onto its edge to sit beside it.
+- Joined windows move and resize together. A button on the bar takes one out of the group.
+
+**Repairs**
+- Photos from your phone: scan a code and they go straight into the repair.
+- Booking-in checks, with a note of its condition and marks.
+- Checks before a device goes back, with lists for consoles, handhelds, controllers, phones and laptops. Edit them or add your own.
+- See what past repairs of the same model measured, beside the meter and on the repair.
+- Repair Bench tells you when it has seen a serial number before, and if your warranty still covers it.
+
+**CircuitScope**
+- Link your free account to see what other repairers measured on the same board.
+- Share a finished repair and its readings. You see everything first, a moderator checks it, and you can take it down. Customer details and serial numbers are never sent.
+
+**Tools**
+- Thermal camera page with the hottest point, markers and colours, and a box for the overlay.
+- Microscope pictures side by side, with a photo, an earlier repair or a second camera.
+
+## 0.10.1, 28 December 2026
+
+- Fixed: a wide shop logo pushed the report heading off the page.
+- Fixed: the Show icons only label ran over the page in some languages.
+
+## 0.10.0, 28 December 2026
+
+- Several windows: open pages and tools side by side, drag them where you want, and resize them from any edge or corner. They snap to each other and to the sides of the screen. Turn it on under Layout, at the bottom right.
+- Move panels: rearrange or hide the panels on Home, repairs and the tools. Drag the bar between two columns to change their width, or the lower edge of a panel to make it taller.
+- Drag the edge of the menu to change its width.
+- Save layouts by name and switch between them. Your last layout comes back when you open the app.
+- Reports in any paper size: A3 to A6, US Letter and Legal, landscape, your own sizes in millimetres or inches, and receipt rolls that are as long as the report needs.
+- Installers are now built by GitHub from the public source code, ready for code signing.
+
+## 0.9.0, 28 December 2026
+
+- Fixed: the overlay was blank in OBS in 0.8.0.
+- Tools on the Stream page: open up to three beside the preview and use them there.
+- A separate overlay box for the multimeter, amp meter, oscilloscope trace, UART text and microscope picture. Move, resize and style each one. They replace the single live reading box, and yours is moved over for you.
+- Bench layouts: switch the open tools and the overlay together from a list, a hotkey or an OBS scene. Four are included and you can save your own.
+- Stream page: a bigger preview, one list of settings instead of ten buttons, and click anything in the preview to change it. Drag the bar beside the preview to change the width.
+- A bar at the top of the Stream page with the OBS scene, bench layout, timer, screenshots and Be right back. It shows when you are live or recording.
+- A home page with the repair on the bench, OBS, your tools and recent repairs.
+- Shrink the menu to icons, and hide tools you do not use. A green dot marks tools that are connected.
+- The connection box on tool pages shrinks to one line once you are connected.
+- Tools keep reading at full speed when another window covers Repair Bench.
+
+## 0.8.0, 28 December 2026
+
+- Fixed: the app could stop responding for up to a minute after moving between several pages.
+- One window with a menu down the side, sized to fit the screen. Long pages are split into tabs.
+- Tools stay open when you switch to another page, so a connected meter or serial adapter keeps running.
+- Connects to OBS by itself when both are open, using the port and password from the OBS settings on your PC. If OBS is not allowing connections, it can turn that on for you.
+- Add the overlay to the scene you are on, or to a new scene with your camera.
+- Credits and sources have moved from the tools to Help and about, with a short guide to getting started.
+
+## 0.7.1, 28 December 2026
+
+- Opens in your default browser when that is Chrome, Edge, Brave or Vivaldi. Otherwise it uses Chrome, then Edge. It used to open in Edge first.
+- The app and installer now carry their name, version and publisher in the file details.
+
 ## 0.7.0, 28 December 2026
 
 - Quotes: make a quote PDF from the charges, then record who approved or declined it, how and when. It warns you if the charges change afterwards. There is a new "Waiting for approval" stage.

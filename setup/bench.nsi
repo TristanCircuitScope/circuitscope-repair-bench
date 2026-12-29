@@ -1,13 +1,20 @@
 Unicode true
 !include MUI2.nsh
 !define N "CircuitScope OBS Repair Bench"
-!define V "0.7.0"
+!define V "1.0.0"
 !define K "Software\Microsoft\Windows\CurrentVersion\Uninstall\CircuitScopeRepairBench"
 Name "${N}"
 OutFile "..\out\Repair-Bench-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\CircuitScope OBS Repair Bench"
 InstallDirRegKey HKCU "${K}" "InstallLocation"
 RequestExecutionLevel user
+VIProductVersion "${V}.0"
+VIAddVersionKey "ProductName" "${N}"
+VIAddVersionKey "CompanyName" "CircuitScope"
+VIAddVersionKey "FileDescription" "${N} installer"
+VIAddVersionKey "FileVersion" "${V}"
+VIAddVersionKey "ProductVersion" "${V}"
+VIAddVersionKey "LegalCopyright" "CircuitScope, GPL version 3"
 SetCompressor /SOLID lzma
 !define MUI_ICON "..\app.ico"
 !define MUI_UNICON "..\app.ico"

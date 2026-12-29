@@ -2,7 +2,7 @@
     ViewData["Title"] = "Flash chip programmer";
     bool signedIn = true;
 }
-<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<link rel="stylesheet" href="/css/tools-quick.css?v=@RepairBench.ApiController.Build" />
 <style>
   .fl-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1rem; align-items: start; }
   @@media (max-width: 1050px) { .fl-wrap { grid-template-columns: 1fr; } }
@@ -171,21 +171,12 @@
       </div>
     </div>
   </div>
-  <section class="cs-credits" aria-label="Sources and credits">
-    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
-    <ul>
-      <li><a href="https://github.com/flashrom/flashrom" target="_blank" rel="noopener">flashrom</a> (GPL-2.0): its serprog protocol specification, its CH341A driver (how the programmer is driven) and its chip list (chip names and sizes).</li>
-      <li>Raspberry Pi Pico programmer firmware: <a href="https://github.com/stacksmashing/pico-serprog" target="_blank" rel="noopener">pico-serprog by stacksmashing</a>.</li>
-      <li>Talking to programmers: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial</a> and <a href="https://wicg.github.io/webusb/" target="_blank" rel="noopener">WebUSB</a> APIs.</li>
-    </ul>
-    <p>This tool is original code, built on what these people and projects worked out and published — thank you.</p>
-  </section>
 </div>
 
 @section Scripts {
-  <script src="~/js/bench.js?v=1"></script>
-  <script src="~/js/tool-nor.js?v=1"></script>
-  <script src="~/js/flash-chips.js?v=1"></script>
-  <script src="~/js/flash-prog.js?v=1"></script>
-  <script src="~/js/tool-flash.js?v=1" defer></script>
+  <script src="/js/bench.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/tool-nor.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/flash-chips.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/flash-prog.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/tool-flash.js?v=@RepairBench.ApiController.Build" defer></script>
 }

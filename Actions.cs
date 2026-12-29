@@ -6,7 +6,7 @@ using System.Text.Json.Nodes;
 
 namespace RepairBench;
 
-public sealed class Actions(Store store, Live live, Obs obs)
+public sealed class Actions(Store store, Live live, Obs obs, Marks marks)
 {
     public static readonly string[] Banners = ["", "headline", "ticket", "diagnosis", "update", "complete", "brb"];
     readonly Lock _lock = new();
@@ -28,6 +28,15 @@ public sealed class Actions(Store store, Live live, Obs obs)
 
     public void Show(string banner) => Overlay(o => { o["banner"] = banner; o["seq"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); });
 
+    public bool Bench(string id)
+    {
+        JsonObject? hit = null;
+        Overlay(o => hit = Benches.Apply(o, Benches.List(store), id));
+        if (hit == null) return false;
+        live.Send("bench", new JsonObject { ["id"] = id, ["tools"] = hit["tools"]?.DeepClone() });
+        return true;
+    }
+
     void Say(string text, bool bad = false) => live.Send("say", new JsonObject { ["text"] = text, ["bad"] = bad });
 
     public async Task<string?> Do(string what)
@@ -35,12 +44,23 @@ public sealed class Actions(Store store, Live live, Obs obs)
         try
         {
             if (what.StartsWith("show") && Banners.Contains(what[4..].TrimStart('-'))) { Show(what[4..].TrimStart('-')); return null; }
+            if (what.StartsWith("bench-")) return Bench(what[6..]) ? null : Fail("That bench layout no longer exists.");
             switch (what)
             {
-                case "live": Overlay(o => o["live"] = (bool?)o["live"] != true); return null;
-                case "timer":
+                case "live":
+                    var found = false;
+                    Overlay(o => found = Benches.ToggleBoxes(o));
+                    return found ? null : Fail("There are no tool boxes on the overlay yet. Add one under Stream.");
+                case "clip": Say(await marks.Clip()); return null;
+                case "chapter": Say(await marks.Add(null)); return null;
+                case "summary":
+                    var shown = false;
+                    Overlay(o => shown = Marks.Toggle(o));
+                    Say(shown ? "Stream summary shown" : "Stream summary hidden");
+                    return null;
+                case "timer" or "timerreset":
                     if (store.ActiveId is not long id) return Fail("Open a repair first.");
-                    store.Timer(id, "toggle", 0);
+                    store.Timer(id, what == "timer" ? "toggle" : "reset", 0);
                     Push();
                     return null;
                 case "shot" or "shotclean":
@@ -145,60 +165,6 @@ public sealed class Hotkeys(Store store, Actions actions, ILogger<Hotkeys> log) 
                 else if (m.Message == 0x0312 && (int)m.W is > 0 and var n && n <= ids.Count) { var what = ids[n - 1]; _ = Task.Run(() => actions.Do(what)); }
             }
             catch (Exception e) { log.LogError(e, "Hotkey failed"); }
-        }
-    }
-}
-
-public sealed class SceneWatch(Store store, Obs obs, Actions actions, ILogger<SceneWatch> log) : BackgroundService
-{
-    CancellationTokenSource _change = new();
-    public string Status { get; private set; } = "off";
-    public string Scene { get; private set; } = "";
-    string? _before, _set;
-
-    public void Reload() { var old = Interlocked.Exchange(ref _change, new CancellationTokenSource()); old.Cancel(); }
-
-    void Apply(string scene)
-    {
-        Scene = scene;
-        var map = (store.Setting("scenes") as JsonObject)?["map"] as JsonObject;
-        var now = actions.Banner;
-        if (map?[scene]?.ToString() is { } want && want != "keep" && Actions.Banners.Contains(want))
-        {
-            if (_set == null) _before = now;
-            _set = want;
-            if (now != want) actions.Show(want);
-        }
-        else if (_set != null)
-        {
-            if (now == _set && _before != null && _before != now) actions.Show(_before);
-            _set = _before = null;
-        }
-    }
-
-    protected override async Task ExecuteAsync(CancellationToken stop)
-    {
-        while (!stop.IsCancellationRequested)
-        {
-            using var both = CancellationTokenSource.CreateLinkedTokenSource(stop, _change.Token);
-            var ct = both.Token;
-            try
-            {
-                if ((bool?)(store.Setting("scenes") as JsonObject)?["on"] != true) { Status = "off"; await Task.Delay(Timeout.Infinite, ct); }
-                await using var s = new Obs.Session();
-                using (var quick = CancellationTokenSource.CreateLinkedTokenSource(ct)) { quick.CancelAfter(8000); await obs.Watch(s, quick.Token); }
-                Status = "on";
-                Apply((string)(await s.Call("GetCurrentProgramScene", null, ct))["currentProgramSceneName"]!);
-                while (true)
-                {
-                    var m = await s.Next(ct);
-                    if ((int?)m["op"] == 5 && (string?)m["d"]?["eventType"] == "CurrentProgramSceneChanged") Apply((string?)m["d"]!["eventData"]?["sceneName"] ?? "");
-                }
-            }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested) { continue; }
-            catch (Exception e) when (e is ObsError or WebSocketException or OperationCanceledException) { Status = "waiting"; }
-            catch (Exception e) { Status = "waiting"; log.LogError(e, "Scene watching failed"); }
-            try { await Task.Delay(5000, ct); } catch (OperationCanceledException) { }
         }
     }
 }

@@ -1,0 +1,41 @@
+@{ ViewData["Title"] = "Thermal camera"; var V = RepairBench.ApiController.Build; }
+<link rel="stylesheet" href="/css/tools-quick.css?v=@V" />
+<style>
+  .th-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1rem; align-items: start; }
+  @@media (max-width: 1000px) { .th-wrap { grid-template-columns: 1fr; } }
+  .th-stage { position: relative; background: #000; border-radius: 10px; overflow: hidden; height: clamp(260px, calc(100vh - 190px), 70vw); }
+  .th-stage canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .th-empty { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .6rem; align-items: center; justify-content: center; text-align: center; color: #cbd5e1; padding: 1rem; }
+  .th-bar { position: absolute; left: .5rem; right: .5rem; bottom: .5rem; display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; }
+  .th-bar .btn { background: rgba(15,23,42,.75); color: #fff; border: 1px solid rgba(255,255,255,.2); } .th-bar .btn.on { background: #2563eb; }
+  .th-side label { font-size: .8rem; color: var(--text2); display: block; margin: .5rem 0 .15rem; }
+  .th-big { font: 700 1.9rem/1.1 ui-monospace, Consolas, monospace; } .th-big small { display: block; font: 500 .78rem/1.3 system-ui; color: var(--text3); }
+</style>
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row"><div><h1 class="page-title"><i class="fas fa-temperature-half"></i> Thermal camera</h1><p class="page-subtitle">Power the board, then look for the part that gets hot first. A short to ground often shows up in a few seconds. Works with thermal cameras that Windows sees as a webcam. Phone-only cameras will not show up.</p></div></div>
+  <div class="th-wrap">
+    <div class="th-stage" id="thStage">
+      <video id="thVideo" playsinline muted hidden></video><canvas id="thCv"></canvas>
+      <div class="th-empty" id="thEmpty"><i class="fas fa-temperature-half fa-3x"></i><div>Plug in a USB thermal camera, then</div><button type="button" class="btn btn-primary" id="thStart">Start the camera</button><button type="button" class="btn btn-outline-light btn-sm" id="thDemo">Try a demo</button><small id="thErr" style="color:#fca5a5;"></small></div>
+      <div class="th-bar" id="msBar" hidden>
+        <button type="button" class="btn btn-sm" id="thFreeze"><i class="fas fa-pause"></i> <span>Freeze</span></button>
+        <button type="button" class="btn btn-sm" id="thSnap"><i class="fas fa-camera"></i> <span>Snapshot</span></button>
+        <button type="button" class="btn btn-sm on" id="thHot"><i class="fas fa-crosshairs"></i> <span>Hottest point</span></button>
+        <button type="button" class="btn btn-sm" id="thStop"><i class="fas fa-stop"></i> <span>Stop</span></button>
+      </div>
+    </div>
+    <div class="th-side">
+      <div class="tq-card"><h2><i class="fas fa-fire"></i> Hottest point</h2><div class="th-big"><span id="thMax" translate="no">-</span><small id="thMaxNote"></small></div><div id="thSpots" class="ms-read" style="margin-top:.5rem"></div>
+        <button type="button" class="btn btn-sm btn-success" id="thLog" style="margin-top:.5rem" disabled>Save to the repair</button></div>
+      <div class="tq-card"><h2><i class="fas fa-sliders"></i> Camera</h2>
+        <label for="thCam">Camera</label><select class="form-select form-select-sm" id="thCam" disabled><option>-</option></select>
+        <label for="thKind">Camera type</label><select class="form-select form-select-sm" id="thKind"><option value="auto">Work it out</option><option value="raw">256 x 192 with temperatures (Topdon TC001, InfiRay P2 Pro and similar)</option><option value="plain">Any other: picture only</option></select>
+        <label for="thPal">Colours</label><select class="form-select form-select-sm" id="thPal"><option value="iron">Iron</option><option value="rainbow">Rainbow</option><option value="white">White is hot</option><option value="black">Black is hot</option><option value="own">As the camera sends it</option></select>
+        <label for="thUnit">Temperatures in</label><select class="form-select form-select-sm" id="thUnit"><option value="C">Celsius</option><option value="F">Fahrenheit</option></select>
+        <p class="tq-note" style="margin:.6rem 0 0">Click the picture to add a marker, and click a marker to take it off. Shiny metal reads colder than it is: put a small piece of tape on it for a true reading.</p>
+        <p class="tq-note" style="margin:.4rem 0 0">Temperatures only show for cameras that send them. Others still show which part is hottest.</p></div>
+    </div>
+  </div>
+</div>
+@section Scripts { <script src="/js/tool-thermal.js?v=@V"></script> }

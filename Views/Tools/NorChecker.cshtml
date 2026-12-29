@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "NOR / NAND dump checker";
 }
-<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<link rel="stylesheet" href="/css/tools-quick.css?v=@RepairBench.ApiController.Build" />
 <style>
   .nr-drop { border: 2px dashed var(--border); border-radius: 12px; padding: 2rem 1rem; text-align: center; cursor: pointer; color: var(--text2); transition: border-color .15s, background .15s; }
   .nr-drop.on, .nr-drop:hover { border-color: var(--cs-primary, #4361ee); background: rgba(67,97,238,.05); }
@@ -64,7 +64,7 @@
       </select>
       <button type="button" class="btn btn-secondary btn-sm" id="nrClear" hidden><i class="fas fa-xmark"></i> Clear</button>
     </div>
-    <div class="tq-note"><i class="fas fa-lock"></i> Your files stay on your computer — they're checked in this browser tab and never uploaded. Only the structure is checked: nothing is decrypted.</div>
+    <div class="tq-note"><i class="fas fa-lock"></i> Your files stay on your computer — they're checked on this PC and never uploaded. Only the structure is checked: nothing is decrypted.</div>
   </div>
 
   <div id="nrOut"></div>
@@ -79,4 +79,4 @@
     </ol>
   </div>
 </div>
-<script src="~/js/tool-nor.js?v=1"></script>
+<script src="/js/tool-nor.js?v=@RepairBench.ApiController.Build"></script>

@@ -3,7 +3,7 @@
     bool signedIn = true;
     RepairBench.BoardPick? board = null;
 }
-<link rel="stylesheet" href="~/css/tools-quick.css?v=4" />
+<link rel="stylesheet" href="/css/tools-quick.css?v=@RepairBench.ApiController.Build" />
 <style>
   .pw-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 1rem; align-items: start; }
   @@media (max-width: 1050px) { .pw-wrap { grid-template-columns: 1fr; } }
@@ -94,7 +94,28 @@
         </div>
         <div class="pw-msg" id="pwSaved">@if (!signedIn) { <text>To save captures to a repair log or share them, <a href="/account/register?returnUrl=%2Ftools%2Fpower">register</a> or <a href="/account/login?returnUrl=%2Ftools%2Fpower">sign in</a>. Captures you keep stay in this browser.</text> }</div>
       </div>
+    </div>
 
+    <div class="pw-side">
+      <div class="tq-card">
+        <h2><i class="fas fa-plug"></i> Supply or meter <span id="pwDot" data-app-dot style="margin-left:auto;" class="pw-flag">off</span></h2>
+        <label for="pwKind">Connection</label>
+        <select class="form-select form-select-sm" id="pwKind"></select>
+        <div class="tq-note" id="pwKindHint" style="margin-top:.3rem;"></div>
+        <div id="pwScpi" hidden>
+          <label for="pwProf">Commands</label><select class="form-select form-select-sm" id="pwProf"></select>
+          <div id="pwBaudWrap"><label for="pwBaud">Speed (baud)</label><select class="form-select form-select-sm" id="pwBaud"><option>9600</option><option>19200</option><option>38400</option><option selected>115200</option></select></div>
+        </div>
+        <div id="pwMeterOpts" hidden>
+          <label for="pwMeterKind">Meter</label><select class="form-select form-select-sm" id="pwMeterKind"></select>
+          <label for="pwSupplyV">Supply voltage (for watts)</label><input class="form-control form-control-sm" id="pwSupplyV" placeholder="e.g. 12" inputmode="decimal" />
+        </div>
+        <div class="pw-row" style="margin-top:.7rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="pwConnect"><i class="fas fa-link"></i> Connect</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="pwDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
+        </div>
+        <div class="pw-msg" id="pwStatus" data-app-status></div>
+      </div>
       <div class="tq-card">
         <h2><i class="fas fa-code-compare"></i> Compare</h2>
         <div class="pw-row" hidden>
@@ -122,28 +143,6 @@
           </details>
         }
       </div>
-    </div>
-
-    <div class="pw-side">
-      <div class="tq-card">
-        <h2><i class="fas fa-plug"></i> Supply or meter <span id="pwDot" data-app-dot style="margin-left:auto;" class="pw-flag">off</span></h2>
-        <label for="pwKind">Connection</label>
-        <select class="form-select form-select-sm" id="pwKind"></select>
-        <div class="tq-note" id="pwKindHint" style="margin-top:.3rem;"></div>
-        <div id="pwScpi" hidden>
-          <label for="pwProf">Commands</label><select class="form-select form-select-sm" id="pwProf"></select>
-          <div id="pwBaudWrap"><label for="pwBaud">Speed (baud)</label><select class="form-select form-select-sm" id="pwBaud"><option>9600</option><option>19200</option><option>38400</option><option selected>115200</option></select></div>
-        </div>
-        <div id="pwMeterOpts" hidden>
-          <label for="pwMeterKind">Meter</label><select class="form-select form-select-sm" id="pwMeterKind"></select>
-          <label for="pwSupplyV">Supply voltage (for watts)</label><input class="form-control form-control-sm" id="pwSupplyV" placeholder="e.g. 12" inputmode="decimal" />
-        </div>
-        <div class="pw-row" style="margin-top:.7rem;">
-          <button type="button" class="btn btn-primary btn-sm" id="pwConnect"><i class="fas fa-link"></i> Connect</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="pwDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
-        </div>
-        <div class="pw-msg" id="pwStatus" data-app-status></div>
-      </div>
       <div class="tq-card" data-guide>
         <h2><i class="fas fa-circle-info"></i> What works</h2>
         <ul class="tq-steps">
@@ -154,31 +153,19 @@
           <li><b>Any multimeter used as an ammeter</b> — on its A or mA range, in series between the supply and the board — or a DC clamp meter, including one read with a camera.</li>
         </ul>
         <p class="tq-note">Needs Chrome or Edge on a computer (the camera-read meter works anywhere). Nothing about your supply is sent to the site unless you save or share a capture.</p>
-        <p class="tq-note">Streaming? Turn on the live reading box on the <a href="/stream">Stream</a> page to show this in OBS.</p>
+        <p class="tq-note">Streaming? Add this tool to the overlay on the <a href="/stream">Stream</a> page to show it in OBS.</p>
       </div>
     </div>
   </div>
-  <section class="cs-credits" aria-label="Sources and credits">
-    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
-    <ul>
-      <li>Riden RD6006 / RD6012 / RD6018 / RD6024: the register map from sigrok's <a href="https://github.com/sigrokproject/libsigrok/tree/master/src/hardware/rdtech-dps" target="_blank" rel="noopener">rdtech-dps driver</a> (GPL-3.0) and <a href="https://github.com/Baldanos/rd6006" target="_blank" rel="noopener">Baldanos/rd6006</a> (Apache-2.0).</li>
-      <li>Korad KA3005P and its twins (Tenma, RND, Velleman): sigrok's <a href="https://sigrok.org/wiki/Korad_KAxxxxP_series" target="_blank" rel="noopener">Korad KAxxxxP driver</a> (GPL-3.0).</li>
-      <li>FNIRSI FNB48 / C1 / FNB58 USB testers: <a href="https://github.com/baryluk/fnirsi-usb-power-data-logger" target="_blank" rel="noopener">baryluk/fnirsi-usb-power-data-logger</a> (MIT).</li>
-      <li>SCPI supplies (Rigol, Siglent, OWON, Keysight): the makers' programming manuals.</li>
-      <li>A multimeter used as an ammeter: the same protocols as the <a href="/tools/meter">multimeter</a> page, credited there.</li>
-      <li>Talking to supplies: the browser's <a href="https://wicg.github.io/serial/" target="_blank" rel="noopener">Web Serial</a>, <a href="https://wicg.github.io/webhid/" target="_blank" rel="noopener">WebHID</a> and <a href="https://wicg.github.io/webusb/" target="_blank" rel="noopener">WebUSB</a> APIs.</li>
-    </ul>
-    <p>This tool is original code, built on what these people and projects worked out and published — thank you.</p>
-  </section>
 </div>
 
 @section Scripts {
   <script>window.CS_POWER = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { board = board == null ? null : new { id = board.Id, name = board.Name }, curve = Context.Request.Query["curve"].ToString() }));</script>
-  <script src="~/js/bench.js?v=1"></script>
-  <script src="~/js/meter-camera.js?v=2"></script>
-  <script src="~/js/live-relay.js?v=1"></script>
-  <script src="~/js/meters.js?v=5"></script>
-  <script src="~/js/usbtmc.js?v=1"></script>
-  <script src="~/js/power-devices.js?v=2"></script>
-  <script src="~/js/tool-power.js?v=1" defer></script>
+  <script src="/js/bench.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/meter-camera.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/live-relay.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/meters.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/usbtmc.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/power-devices.js?v=@RepairBench.ApiController.Build"></script>
+  <script src="/js/tool-power.js?v=@RepairBench.ApiController.Build" defer></script>
 }

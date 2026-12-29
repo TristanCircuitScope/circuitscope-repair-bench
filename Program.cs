@@ -20,10 +20,14 @@ using (var probe = new HttpClient { Timeout = TimeSpan.FromSeconds(2) })
 var root = Environment.GetEnvironmentVariable("BENCH_DATA") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "CircuitScope OBS Repair Bench");
 var store = new Store(root);
 
+Benches.Upgrade(store);
+
 var b = WebApplication.CreateBuilder(new WebApplicationOptions { ContentRootPath = AppContext.BaseDirectory, WebRootPath = "wwwroot" });
 b.Logging.ClearProviders();
 b.Logging.AddProvider(new FileLog(Path.Combine(root, "bench.log")));
 b.Logging.SetMinimumLevel(LogLevel.Warning);
+b.Logging.AddFilter("Microsoft.AspNetCore.Antiforgery", LogLevel.Error);
+b.Logging.AddFilter("Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware", LogLevel.None);
 b.WebHost.ConfigureKestrel(k => { k.Listen(IPAddress.Loopback, port); if (System.Net.Sockets.Socket.OSSupportsIPv6) k.Listen(IPAddress.IPv6Loopback, port); k.Limits.MaxRequestBodySize = 2L << 30; });
 b.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(o => { o.MultipartBodyLengthLimit = 2L << 30; });
 b.Services.AddSingleton(store);
@@ -34,13 +38,22 @@ b.Services.AddSingleton<Social>();
 b.Services.AddSingleton<Actions>();
 b.Services.AddSingleton<Updates>();
 b.Services.AddSingleton<Hotkeys>();
-b.Services.AddSingleton<SceneWatch>();
+b.Services.AddSingleton<ObsLink>();
+b.Services.AddSingleton<Marks>();
+b.Services.AddSingleton<Phone>();
+b.Services.AddSingleton<Site>();
+b.Services.AddSingleton<Bot>();
 b.Services.AddHostedService(p => p.GetRequiredService<Updates>());
 b.Services.AddHostedService(p => p.GetRequiredService<Hotkeys>());
-b.Services.AddHostedService(p => p.GetRequiredService<SceneWatch>());
+b.Services.AddHostedService(p => p.GetRequiredService<ObsLink>());
 b.Services.AddHostedService(p => p.GetRequiredService<Social>());
+b.Services.AddHostedService(p => p.GetRequiredService<Bot>());
+b.Services.AddHostedService(p => p.GetRequiredService<Phone>());
 b.Services.AddControllersWithViews();
 var app = b.Build();
+var slow = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("slow");
+slow.LogWarning("Started version {Version}", Updates.Current.ToString(3));
+app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(20) });
 
 app.Use(async (x, next) =>
 {
@@ -50,22 +63,35 @@ app.Use(async (x, next) =>
     var ours = origin == "" || origin == $"http://localhost:{port}" || origin == $"http://127.0.0.1:{port}";
     var read = HttpMethods.IsGet(x.Request.Method) || HttpMethods.IsHead(x.Request.Method);
     var pageLoad = read && x.Request.Headers["Sec-Fetch-Mode"] == "navigate";
-    if (host is not ("localhost" or "127.0.0.1") || !ours || site is "cross-site" or "same-site" && !pageLoad) { x.Response.StatusCode = 403; return; }
+    var back = pageLoad && x.Request.Path == "/api/bot/youtube/back";
+    if (host is not ("localhost" or "127.0.0.1") || !ours || !back && ( site is "cross-site" or "same-site" && !pageLoad)) { x.Response.StatusCode = 403; return; }
     x.Response.Headers["X-Content-Type-Options"] = "nosniff";
-    x.Response.Headers["Cache-Control"] = "no-cache";
+    x.Response.Headers["Cache-Control"] = x.Request.Query.ContainsKey("v") ? "public, max-age=31536000, immutable" : pageLoad ? "no-store" : "no-cache";
     x.Response.Headers["Content-Security-Policy"] = "frame-ancestors 'self'";
+    var t = Stopwatch.GetTimestamp();
     await next();
+    var took = Stopwatch.GetElapsedTime(t);
+    if (took.TotalSeconds > 1.5 && !x.WebSockets.IsWebSocketRequest && !x.Request.Path.StartsWithSegments("/api/obs") && !x.Request.Path.Value!.EndsWith("/pdf")) slow.LogWarning("Slow: {Method} {Path} took {Seconds:0.0} s", x.Request.Method, x.Request.Path.Value, took.TotalSeconds);
 });
 app.UseExceptionHandler(e => e.Run(async x =>
 {
     var err = x.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
     var known = err is ObsError or InvalidOperationException or IOException;
+    if (!known) slow.LogError(err, "{Method} {Path} failed", x.Request.Method, x.Request.Path.Value);
     x.Response.StatusCode = known ? 400 : 500;
     await x.Response.WriteAsJsonAsync(new { ok = false, error = known ? err!.Message : "Something went wrong. Details are in bench.log." });
 }));
 app.UseStaticFiles();
 app.MapControllers();
-app.Lifetime.ApplicationStarted.Register(() => Browser.Show(home));
+app.Lifetime.ApplicationStarted.Register(() => { Browser.Show(home); _ = Warm(); });
+
+async Task Warm()
+{
+    using var c = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+    c.DefaultRequestHeaders.Add("Sec-Fetch-Dest", "iframe");
+    try { foreach (var p in ToolsController.Pages) { await Task.Delay(60); using var r = await c.GetAsync(home + p, app.Lifetime.ApplicationStopping); } }
+    catch (Exception e) when (e is HttpRequestException or OperationCanceledException) { }
+}
 try { app.Run(); }
 catch (IOException)
 {

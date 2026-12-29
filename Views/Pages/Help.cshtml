@@ -1,0 +1,136 @@
+@{ ViewData["Title"] = "Help and about"; }
+<div class="rb-page rb-help">
+  <div class="rb-head"><h1>Help and about</h1><span class="rb-dim">Version @RepairBench.Updates.Current.ToString(3)</span></div>
+  <div id="help" class="rb-tabset"></div>
+  <div hidden>
+    <div data-k="start" data-t="Getting started"><div class="rb-card rb-read">
+      <h2>Your first repair</h2>
+      <ol><li>Open Setup and add your shop details and logo.</li><li>On Home, press New repair. It opens on the bench, and its name shows at the bottom of the window.</li><li>Use any tool. Readings, screenshots and backups go into the repair on the bench.</li><li>Add your work, parts and charges, then press Make PDF for the customer.</li></ol>
+      <h2>Booking in and handing back</h2>
+      <p>The Checks tab on a repair has a list for when it arrives and one for before it goes back. Note any marks when it is booked in, and edit the lists to suit you.</p>
+      <h2>Photos from your phone</h2>
+      <p>On a repair, open Photos and press From your phone, then scan the code. Your phone and this PC need to be on the same Wi-Fi.</p>
+      <h2>Moving around</h2>
+      <p>Tools stay open when you switch to another page, so a connected meter keeps running. Each tool has a Guide button with wiring and steps.</p>
+      <h2>Arranging the screen</h2>
+      <p>Press Layout at the bottom right. Several windows opens pages and tools side by side. Move panels rearranges the page you are on.</p>
+      <p>Drag a window onto another to swap them, or onto its edge to sit beside it. Joined windows move and resize together. Hold Alt while you drag to place a window anywhere.</p>
+      <p>Drag the bar between two columns to change their width, or the lower edge of a panel to make it taller. Double-click either one to reset it.</p>
+    </div></div>
+    <div data-k="obs" data-t="OBS"><div class="rb-card rb-read">
+      <h2>Connecting</h2>
+      <p>Repair Bench looks for OBS and connects by itself when both are open. The bottom left corner shows how it is going.</p>
+      <p>OBS has to allow it once. If it says the connection is off, open Stream, then OBS, and press Turn it on for me. You can also do it in OBS under Tools, WebSocket Server Settings, by ticking Enable WebSocket server.</p>
+      <h2>Adding the overlay</h2>
+      <p>Choose Add to this scene, or Add in a new scene to leave your own scenes as they are. A new scene also gets your camera if OBS has one.</p>
+      <h2>Showing a tool to viewers</h2>
+      <p>On Stream, open Tools and pick up to three. Press Show on stream on each one viewers should see, then drag its box in the preview.</p>
+      <h2>Controls inside OBS</h2>
+      <p>The first time you connect, Repair Bench adds its own dock to OBS. OBS only reads its docks when it opens, so close OBS once and the dock is there the next time you open it. If you close it by mistake, find it in OBS under Docks.</p>
+      <p>You can turn this off, or add it again, under Stream, OBS. Your other docks are left alone.</p>
+      <h2>Clips and chapters</h2>
+      <p>The film button saves the last moments using the OBS replay buffer. The bookmark marks a chapter. Repair Bench also marks one each time you open or finish a repair while you are live or recording.</p>
+      <p>Afterwards, press Clips and chapters to copy the list for your YouTube description.</p>
+    </div></div>
+    <div data-k="chat" data-t="Chat"><div class="rb-card rb-read">
+      <h2>Commands</h2>
+      <p>On Stream, open Commands. Viewers type a command such as !website or !repair and get your answer. Change the ones that are there or add your own.</p>
+      <h2>Reminders</h2>
+      <p>Reminders are posted by themselves, such as your website or a competition. Choose how often, and how many chat messages there must be first, so a quiet chat does not fill up.</p>
+      <h2>Posting in chat</h2>
+      <p>Answers show on the overlay straight away. To post them in chat too, sign in to Twitch or YouTube under Commands. You can use a separate account for the bot.</p>
+      <h2>Polls</h2>
+      <p>Start a poll under Commands. Viewers vote by typing a number, and the overlay shows the result as it changes.</p>
+      <h2>End of the stream</h2>
+      <p>Press the flag at the top of Stream to show what was on the bench today. Customer names are never shown.</p>
+    </div></div>
+    <div data-k="share" data-t="CircuitScope"><div class="rb-card rb-read">
+      <h2>What a point should read</h2>
+      <p>Link your free account on the CircuitScope page, then choose the board on a repair. The meter and the Results tab show what other repairers measured, next to your own past repairs of the same model.</p>
+      <h2>Sharing a repair</h2>
+      <p>Open the repair, then Results, and press Share this repair. You see everything before it is sent. A moderator checks it before it goes on the website, and you can take it down.</p>
+      <h2>What is never sent</h2>
+      <p>Customer names, phone numbers, emails, addresses, serial numbers and private notes are never sent. Nothing is sent unless you press Share.</p>
+    </div></div>
+    <div data-k="fix" data-t="Problems"><div class="rb-card rb-read">
+      <h2>A tool does not find my device</h2>
+      <p>Press Guide on that tool for wiring and drivers. Only one program can use a USB or serial device at a time, so close the maker's own software first.</p><p>USB scopes on Windows need the WinUSB driver. <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Get Zadig to set it up</a></p>
+      <h2>My phone does not open the page</h2>
+      <p>Check the phone is on the same Wi-Fi and not on mobile data. If Windows asked about the network and you chose Cancel, allow Repair Bench in Windows Security, Firewall and network protection, Allow an app through firewall.</p>
+      <h2>Something went wrong</h2>
+      <p>Open Setup, About and updates, then Report a problem. It makes a text file with recent errors and takes customer details out.</p>
+      <h2>I need to go back</h2>
+      <p>Open Setup, Files and backups, then Restore a backup.</p>
+    </div></div>
+    <div data-k="credits" data-t="Credits and licences"><div class="rb-card rb-read rb-credits" translate="no">
+      <p>CircuitScope OBS Repair Bench. Copyright 2026 CircuitScope. Free software under the GNU General Public License version 3, with no warranty. It is not made or endorsed by the OBS Project, Sony, Microsoft, Nintendo, Twitch or YouTube.</p>
+      <p>The tools are built on what these people and projects worked out and published. Thank you. The <a href="/credits.txt" target="_blank">full list of licences</a> is also in the app folder.</p>
+<h2 class="sm">Multimeter</h2>
+<ul>
+      <li>OWON B35T / B41T / OW18B over Bluetooth: <a href="https://github.com/DeanCording/owonb35" target="_blank" rel="noopener">DeanCording/owonb35</a> and <a href="https://github.com/inflex/owon-b35" target="_blank" rel="noopener">inflex/owon-b35</a>.</li>
+      <li>ZOYI, Aneng, BSIDE and other "Bluetooth DMM" meters: <a href="https://github.com/ludwich66/Bluetooth-DMM" target="_blank" rel="noopener">ludwich66/Bluetooth-DMM</a> and <a href="https://gist.github.com/bendtherules/4500b2c02ef6bc2f236828ed22af8844" target="_blank" rel="noopener">bendtherules' decoder</a>.</li>
+      <li>UNI-T UT61E+ / UT61B+ / UT61D+ / UT161: <a href="https://github.com/mwuertinger/ut61ep" target="_blank" rel="noopener">mwuertinger/ut61ep</a>; the button commands from <a href="https://github.com/ljakob/unit_ut61eplus" target="_blank" rel="noopener">ljakob/unit_ut61eplus</a> (GPL-3.0).</li>
+      <li>UNI-T UT61E: <a href="https://sigrok.org/wiki/UNI-T_UT61E" target="_blank" rel="noopener">sigrok — UNI-T UT61E</a> and <a href="https://github.com/Bo-M/ut61e_py" target="_blank" rel="noopener">Bo-M/ut61e_py</a>.</li>
+      <li>Reading a meter's screen with a camera works the same way as <a href="https://www.unix-ag.uni-kl.de/~auerswal/ssocr/" target="_blank" rel="noopener">ssocr by Erik Auerswald</a> — by which of the seven segments are lit.</li>
+    </ul>
+<h2 class="sm">Amp meter and power supply</h2>
+<ul>
+      <li>Riden RD6006 / RD6012 / RD6018 / RD6024: the register map from sigrok's <a href="https://github.com/sigrokproject/libsigrok/tree/master/src/hardware/rdtech-dps" target="_blank" rel="noopener">rdtech-dps driver</a> (GPL-3.0) and <a href="https://github.com/Baldanos/rd6006" target="_blank" rel="noopener">Baldanos/rd6006</a> (Apache-2.0).</li>
+      <li>Korad KA3005P and its twins (Tenma, RND, Velleman): sigrok's <a href="https://sigrok.org/wiki/Korad_KAxxxxP_series" target="_blank" rel="noopener">Korad KAxxxxP driver</a> (GPL-3.0).</li>
+      <li>FNIRSI FNB48 / C1 / FNB58 USB testers: <a href="https://github.com/baryluk/fnirsi-usb-power-data-logger" target="_blank" rel="noopener">baryluk/fnirsi-usb-power-data-logger</a> (MIT).</li>
+      <li>SCPI supplies (Rigol, Siglent, OWON, Keysight): the makers' programming manuals.</li>
+    </ul>
+<h2 class="sm">Oscilloscope</h2>
+<ul>
+      <li>Hantek 6022BE / 6022BL: the open-source firmware and protocol from <a href="https://github.com/Ho-Ro/Hantek6022API" target="_blank" rel="noopener">Ho-Ro/Hantek6022API</a> (GPL-3.0) — the firmware is used unchanged.</li>
+      <li>Rigol, Keysight / Agilent and Siglent bench scopes: SCPI commands from the makers' programming guides.</li>
+      <li>On Windows, USB scopes need the WinUSB driver — <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> sets it up.</li>
+    </ul>
+<h2 class="sm">Controller tester</h2>
+    <ul>
+      <li><a href="https://w3c.github.io/gamepad/" target="_blank" rel="noopener">W3C Gamepad API</a> — the standard controller layout every browser uses.</li>
+      <li><a href="https://github.com/torvalds/linux/blob/master/drivers/hid/hid-playstation.c" target="_blank" rel="noopener">Linux kernel <code>hid-playstation</code> driver</a> (GPL-2.0) — DualSense and DualShock 4 report layouts: touchpad, motion sensors, battery and lights.</li>
+      <li><a href="https://gist.github.com/Nielk1/6d54cc2c00d2201ccb8c2720ad7538db" target="_blank" rel="noopener">DualSense trigger effect generator by John “Nielk1” Klein</a> (MIT) — the adaptive trigger effects.</li>
+      <li><a href="https://github.com/torvalds/linux/blob/master/drivers/hid/hid-sony.c" target="_blank" rel="noopener">Linux kernel <code>hid-sony</code> driver</a> (GPL-2.0), Buzz! support by Colin Leitner — buzzer lights and button order.</li>
+      <li><a href="https://wiibrew.org/wiki/Wiimote" target="_blank" rel="noopener">WiiBrew: Wii Remote</a> and <a href="https://wiibrew.org/wiki/Wiimote/Extension_Controllers/Nunchuck" target="_blank" rel="noopener">Nunchuk</a> — the Wii Remote's reports, lights, rumble and battery.</li>
+      <li><a href="https://github.com/dualshock-tools/dualshock-tools.github.io" target="_blank" rel="noopener">DualShock Calibration GUI by “the_al” and contributors</a> (MIT) — the DualShock 4, DualSense, DualSense Edge and PS VR2 Sense calibration, save and restart commands, and its checks for genuine controllers.</li>
+      <li><a href="https://github.com/dekuNukem/Nintendo_Switch_Reverse_Engineering" target="_blank" rel="noopener">Nintendo Switch reverse-engineering notes by dekuNukem and contributors</a> — the Switch controller commands, memory map and stick calibration format used to calibrate Pro Controllers and Joy-Con.</li>
+      <li><a href="https://github.com/torvalds/linux/blob/master/drivers/hid/hid-nintendo.c" target="_blank" rel="noopener">Linux kernel <code>hid-nintendo</code> driver</a> (GPL-2.0) — how a Switch controller's user calibration takes priority over its factory calibration.</li>
+      <li><a href="http://www.linux-usb.org/usb.ids" target="_blank" rel="noopener">The USB ID list</a> — vendor and product numbers used to recognise devices.</li>
+    </ul>
+<h2 class="sm">PS5 and PS4 error reader</h2>
+<ul>
+      <li>The UART commands, checksum and error code list come from <a href="https://github.com/TheCod3rYouTube/PS5NorModifier" target="_blank" rel="noopener">PS5 NOR Modifier by TheCod3r</a> (GPL-2.0). Thank you!</li>
+      <li>PS4 EMC commands and answer layout: <a href="https://www.psdevwiki.com/ps4/Southbridge" target="_blank" rel="noopener">psdevwiki — PS4 Southbridge</a>.</li>
+      <li>Wiring pictures: <a href="https://consoleservicetool.com/tsb/sony/playstation5/uart/gettingstarted" target="_blank" rel="noopener">Cod3rs — PS5 UART getting started</a>.</li>
+    </ul>
+<h2 class="sm">PS3 error reader</h2>
+<ul>
+      <li>Syscon protocol and authentication: <a href="https://github.com/db260179/ps3syscon" target="_blank" rel="noopener">db260179's PS3 syscon guide and script</a>, and <a href="https://github.com/MrYadro/go-ps3syscon" target="_blank" rel="noopener">go-ps3syscon by Yaroslav Yadryshnikov</a> (MIT).</li>
+      <li>What the codes mean: <a href="https://www.psdevwiki.com/ps3/Syscon_Error_Codes" target="_blank" rel="noopener">psdevwiki — Syscon Error Codes</a> and db260179's notes (summarised in our own words).</li>
+    </ul>
+<h2 class="sm">Xbox One and Series code reader</h2>
+<ul>
+      <li>Reading the POST bus: <a href="https://github.com/xboxoneresearch/PicoDurangoPOST" target="_blank" rel="noopener">PicoDurangoPOST</a> by the Xbox One Research Project (MIT).</li>
+      <li>What the codes mean: the <a href="https://github.com/xboxoneresearch/errorcodes" target="_blank" rel="noopener">xboxresearch error code list</a> (MIT, © 2025 Xbox One Research Project) — also at <a href="https://errors.xboxresearch.com" target="_blank" rel="noopener">errors.xboxresearch.com</a>.</li>
+      <li>How POST codes work: <a href="https://xboxoneresearch.github.io/wiki/hardware/post/" target="_blank" rel="noopener">xboxresearch wiki — POST bus</a>.</li>
+      <li>Prefer a desktop app? Their <a href="https://github.com/xboxoneresearch/XboxPostcodeMonitor" target="_blank" rel="noopener">XboxPostcodeMonitor</a> does the same on Windows, macOS and Linux.</li>
+    </ul>
+<h2 class="sm">Xbox 360 code reader</h2>
+<ul>
+      <li>POST codes, test points and voltages: <a href="https://free60.org/POST/" target="_blank" rel="noopener">free60 — POST</a>.</li>
+      <li>Arduino reader: <a href="https://github.com/DrSchottky/POSTduino" target="_blank" rel="noopener">POSTduino by DrSchottky</a> — this page reads its output.</li>
+      <li>The Pico script and this page are original code.</li>
+    </ul>
+<h2 class="sm">Thermal camera</h2>
+<ul><li>How 256 x 192 cameras send temperatures: <a href="https://github.com/leswright1977/PyThermalCamera" target="_blank" rel="noopener">PyThermalCamera by Les Wright</a> and the EEVblog forum members who worked it out. The code here is our own.</li></ul>
+<h2 class="sm">NOR and BIOS programmer</h2>
+<ul>
+      <li><a href="https://github.com/flashrom/flashrom" target="_blank" rel="noopener">flashrom</a> (GPL-2.0): its serprog protocol specification, its CH341A driver (how the programmer is driven) and its chip list (chip names and sizes).</li>
+      <li>Raspberry Pi Pico programmer firmware: <a href="https://github.com/stacksmashing/pico-serprog" target="_blank" rel="noopener">pico-serprog by stacksmashing</a>.</li>
+    </ul>
+
+    </div></div>
+  </div>
+</div>
+@section Scripts { <script>(()=>{const h=$('#help'),s=$$('[data-t]').map(n=>[n.dataset.k,n.dataset.t,n]);tabset(s,'help',h);h.querySelector('.rb-panes').tabIndex=0;const at=()=>location.hash&&h.show(location.hash.slice(1));at();addEventListener('hashchange',at)})()</script> }

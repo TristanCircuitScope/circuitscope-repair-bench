@@ -104,18 +104,10 @@
     </div>
 
   </div>
-  <section class="cs-credits" aria-label="Sources and credits">
-    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
-    <ul>
-      <li>POST codes, test points and voltages: <a href="https://free60.org/POST/" target="_blank" rel="noopener">free60 — POST</a>.</li>
-      <li>Arduino reader: <a href="https://github.com/DrSchottky/POSTduino" target="_blank" rel="noopener">POSTduino by DrSchottky</a> — this page reads its output.</li>
-      <li>The Pico script and this page are original code.</li>
-    </ul>
-  </section>
 </div>
 
 @section Scripts {
-<script src="~/js/console-codes.js?v=1"></script>
+<script src="/js/console-codes.js?v=@RepairBench.ApiController.Build"></script>
 <script>window.UART_CFG = { mode: 'x360' };</script>
-<script src="~/js/uart-tools.js?v=7"></script>
+<script src="/js/uart-tools.js?v=@RepairBench.ApiController.Build"></script>
 }

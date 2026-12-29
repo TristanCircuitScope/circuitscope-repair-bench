@@ -6,6 +6,13 @@
   let s = 1, ox = 0, oy = 0, fitted = false, flipH = false, flipV = false, rot = 0;
   let grid = false, cross = false, measuring = false, lines = [], draft = null, mmPerPx = null, shots = [];
   let fps = 0, frames = 0, fpsT = performance.now();
+  let fresh = null, reader = null; const out = document.createElement("canvas");
+  async function follow(track) {
+    if (reader) { reader.cancel().catch(() => { }); reader = null; } if (fresh) { fresh.close(); fresh = null; }
+    if (!window.MediaStreamTrackProcessor) return;
+    const mine = reader = new MediaStreamTrackProcessor({ track: track.clone() }).readable.getReader();
+    try { for (;;) { const r = await mine.read(); if (r.done || mine !== reader) { if (r.value) r.value.close(); break; } if (fresh) fresh.close(); fresh = r.value; } } catch (e) { }
+  }
   const ptrs = new Map(); let pinch = null, drag = null;
 
   document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="msSharpen"><feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0"/></filter></svg>');
@@ -20,7 +27,7 @@
       if (stream) stream.getTracks().forEach((t) => t.stop());
       const [w, h] = $("msRes").value.split("x").map(Number);
       stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: deviceId ? { exact: deviceId } : undefined, width: { ideal: w }, height: { ideal: h } }, audio: false });
-      video.srcObject = stream; await video.play();
+      video.srcObject = stream; await video.play(); follow(stream.getVideoTracks()[0]);
       $("msEmpty").hidden = true; $("msBar").hidden = false; frozen = false; still = null; fitted = false;
       const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
       const cur = stream.getVideoTracks()[0].getSettings().deviceId;
@@ -31,8 +38,9 @@
       $("msErr").textContent = e && e.name === "NotAllowedError" ? "Camera access was blocked — allow it in the address bar and try again." : "No camera could be opened" + (e && e.name ? " (" + e.name + ")" : "") + ".";
     }
   }
+  const area = () => cv.getBoundingClientRect();
   function fit() {
-    const r = stage.getBoundingClientRect();
+    const r = area();
     s = Math.min(r.width / imgW(), r.height / imgH()); ox = (r.width - imgW() * s) / 2; oy = (r.height - imgH() * s) / 2;
   }
   function toImg(x, y) { return [(x - ox) / s, (y - oy) / s]; }
@@ -40,7 +48,7 @@
   function frame() {
     requestAnimationFrame(frame);
     if (!stream) return;
-    const r = stage.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    const r = area(), dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); fitted = false; }
     if (!fitted && video.videoWidth) { fit(); fitted = true; }
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#000"; g.fillRect(0, 0, cv.width, cv.height);
@@ -60,7 +68,7 @@
     ctx.save();
     ctx.filter = "brightness(" + $("msBright").value + "%) contrast(" + $("msContrast").value + "%)" + ($("msSharp").checked ? " url(#msSharpen)" : "");
     ctx.translate(imgW() / 2, imgH() / 2); ctx.rotate(rot * Math.PI / 180); ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
-    ctx.drawImage(frozen && still ? still : video, -W / 2, -H / 2, W, H);
+    ctx.drawImage(frozen && still ? still : document.hidden && fresh ? fresh : video, -W / 2, -H / 2, W, H);
     ctx.restore();
   }
   function drawLines(ctx, px) {
@@ -120,7 +128,7 @@
   function snapshot() {
     if (!stream) return;
     const c = document.createElement("canvas"); c.width = imgW(); c.height = imgH();
-    const ctx = c.getContext("2d"); drawPicture(ctx); drawLines(ctx, Math.max(1, c.width / 1200));
+    const ctx = c.getContext("2d"); if (twin) { twin.jpeg(1920); c.width = out.width; c.height = out.height; ctx.drawImage(out, 0, 0); } else { drawPicture(ctx); drawLines(ctx, Math.max(1, c.width / 1200)); }
     const stamp = new Date(), name = "microscope-" + stamp.toISOString().slice(0, 19).replace(/[-:T]/g, "").replace(/(\d{8})(\d{6})/, "$1-$2") + ".png";
     c.toBlob((blob) => {
       if (!blob) return;
@@ -205,5 +213,44 @@
   dragger($("msVGrip"), true, false);
   dragger($("msCorner"), true, true);
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("msStart").disabled = true; $("msErr").textContent = "This browser can't open a camera (it needs a secure https page)."; }
+  let twin = null;
+  function side() {
+    if (twin) { twin.stop(); twin = null; cv.style.width = ""; $("msTwinWrap").hidden = true; fitted = false; toggle($("msTwin"), false); return; }
+    const w = $("msTwinWrap"), c2 = $("msRef"), g2 = c2.getContext("2d"), ref = { img: null, cam: null, s: 1, x: 0, y: 0, fit: true, name: "" };
+    cv.style.width = "50%"; w.hidden = false; fitted = false; toggle($("msTwin"), true);
+    const pic = () => ref.cam && ref.cam.videoWidth ? [ref.cam, ref.cam.videoWidth, ref.cam.videoHeight] : ref.img ? [ref.img, ref.img.naturalWidth, ref.img.naturalHeight] : null;
+    const paint = () => { const r = c2.getBoundingClientRect(), d = devicePixelRatio || 1, W = Math.max(2, Math.round(r.width * d)), H = Math.max(2, Math.round(r.height * d)); if (c2.width !== W || c2.height !== H) { c2.width = W; c2.height = H; ref.fit = true; } g2.setTransform(1, 0, 0, 1, 0, 0); g2.fillStyle = "#0b1220"; g2.fillRect(0, 0, W, H); const p = pic(); if (!p) return; if (ref.fit) { ref.s = Math.min(r.width / p[1], r.height / p[2]); ref.x = (r.width - p[1] * ref.s) / 2; ref.y = (r.height - p[2] * ref.s) / 2; ref.fit = false; } g2.setTransform(ref.s * d, 0, 0, ref.s * d, ref.x * d, ref.y * d); g2.drawImage(p[0], 0, 0); };
+    const t = setInterval(paint, 60); let from = null;
+    c2.onpointerdown = (e) => { c2.setPointerCapture(e.pointerId); from = [e.clientX - ref.x, e.clientY - ref.y]; }; c2.onpointermove = (e) => { if (from) { ref.x = e.clientX - from[0]; ref.y = e.clientY - from[1]; } }; c2.onpointerup = c2.onpointercancel = () => { from = null; };
+    c2.onwheel = (e) => { e.preventDefault(); const r = c2.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, n = Math.max(0.03, Math.min(40, ref.s * Math.pow(1.0015, -e.deltaY))), k = n / ref.s; ref.x = x - (x - ref.x) * k; ref.y = y - (y - ref.y) * k; ref.s = n; };
+    const off = () => { if (ref.cam) { ref.cam.srcObject.getTracks().forEach((q) => q.stop()); ref.cam = null; } };
+    const show = (url, name) => { off(); const i = new Image(); i.onload = () => { ref.img = i; ref.fit = true; ref.name = name || ""; $("msPick").hidden = true; }; i.src = url; };
+    const choose = async () => {
+      const box = $("msPick"); box.hidden = false; box.replaceChildren(el("p", { textContent: "Choose what to compare with" }));
+      const s = await api("state").catch(() => ({})), now = s.active ? await api("repairs/" + s.active.id) : null, L = now ? [[now.number, now.files]] : [];
+      if (now) for (const o of [...new Set((await api("repairs/" + now.id + "/past").catch(() => [])).map((x) => x.id))].slice(0, 4)) { const r = await api("repairs/" + o); L.push([r.number, r.files]); }
+      const pics = L.flatMap(([n, f]) => f.filter((x) => x.kind === "photo" || x.kind === "screenshot").slice(-12).map((x) => [n, x])), file = el("input", { type: "file", accept: "image/*", hidden: true, onchange: () => file.files[0] && show(URL.createObjectURL(file.files[0]), "") });
+      const cams = (await navigator.mediaDevices.enumerateDevices()).filter((x) => x.kind === "videoinput"), used = stream && stream.getVideoTracks()[0].getSettings().deviceId;
+      box.append(el("div", { className: "rb-acts", style: "justify-content:center" }, el("button", { type: "button", className: "btn btn-sm btn-primary", textContent: "Open a picture", onclick: () => file.click() }), el("button", { type: "button", className: "btn btn-sm btn-secondary", textContent: "Use the picture now", disabled: !stream, onclick: () => { const c = document.createElement("canvas"); c.width = imgW(); c.height = imgH(); drawPicture(c.getContext("2d")); show(c.toDataURL("image/jpeg", 0.92), ""); } }), ...cams.filter((x) => x.deviceId !== used).map((x) => el("button", { type: "button", className: "btn btn-sm btn-secondary", translate: false, textContent: x.label || "Camera", onclick: run(async () => { off(); const z = document.createElement("video"); z.muted = true; z.srcObject = await navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: x.deviceId } } }); await z.play(); ref.cam = z; ref.fit = true; box.hidden = true; }) })), file),
+        el("div", { className: "ms-thumbs" }, ...pics.map(([n, x]) => el("button", { type: "button", title: x.note || x.name, onclick: () => show(x.url, n) }, el("img", { src: x.url, alt: "" }), el("small", { textContent: n, translate: false })))));
+    };
+    $("msOther").onclick = () => run(choose)();
+    twin = {
+      stop() { clearInterval(t); off(); },
+      jpeg(width) { const a = area(), c = out, h = Math.round(width * a.height / (a.width * 2)); c.width = width; c.height = h; const q = c.getContext("2d"); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(cv, 0, 0, width / 2 - 2, h); q.drawImage(c2, width / 2 + 2, 0, width / 2 - 2, h); return new Promise((r) => c.toBlob(r, "image/jpeg", 0.82)); }
+    };
+    run(choose)();
+  }
+  $("msTwin").addEventListener("click", side);
   window.csScope = { size: () => ({ w: Math.round(view.getBoundingClientRect().width), h: Math.round(stage.getBoundingClientRect().height), mode: wrap.className }), state: () => ({ s, ox, oy, lines: lines.length, mmPerPx, frozen, shots: shots.length, w: video.videoWidth }) };
+  window.csMicro = {
+    on: () => !!stream && !!video.videoWidth,
+    jpeg(width) {
+      if (twin) return twin.jpeg(width);
+      const r = area(), x0 = Math.max(0, ox), y0 = Math.max(0, oy), W = Math.max(20, Math.min(r.width, ox + imgW() * s) - x0), H = Math.max(20, Math.min(r.height, oy + imgH() * s) - y0), k = width / W;
+      out.width = width; out.height = Math.max(2, Math.round(H * k)); const c = out.getContext("2d");
+      c.fillStyle = "#000"; c.fillRect(0, 0, out.width, out.height); c.setTransform(s * k, 0, 0, s * k, (ox - x0) * k, (oy - y0) * k); drawPicture(c); drawLines(c, 1 / s); c.setTransform(1, 0, 0, 1, 0, 0);
+      const b = atob(out.toDataURL("image/jpeg", 0.8).split(",")[1]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return Promise.resolve(new Blob([a], { type: "image/jpeg" }));
+    }
+  };
 })();
