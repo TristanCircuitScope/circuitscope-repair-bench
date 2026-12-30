@@ -3,6 +3,7 @@
 ## 1.1.0, 30 December 2026
 
 - Other apps, such as Verkly, can send repairs to Repair Bench and read back the status, diagnosis, readings, photos and reports. Turn it on under Setup, Connections. It is off until you do, and each app has its own code that you can remove. The other app needs to support it: see [Connecting an app](docs/CONNECTING_AN_APP.md).
+- The suggestion to try Verkly no longer shows once Verkly is connected.
 - The installer now has its version in the file name.
 
 **Fixed**

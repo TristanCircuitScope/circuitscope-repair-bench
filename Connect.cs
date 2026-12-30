@@ -143,6 +143,8 @@ public sealed partial class Connect(Store store, Live live, Marks marks, ILogger
 
     public string? NameOf(string app) => (string?)Apps(Saved()).FirstOrDefault(a => (string?)a["id"] == app)?["name"];
 
+    public bool Has(string name) { var s = Saved(); return (bool?)s["on"] == true && Apps(s).Any(a => ((string?)a["name"] ?? "").Contains(name, StringComparison.OrdinalIgnoreCase)); }
+
     public JsonObject State()
     {
         var s = Saved();
@@ -153,7 +155,7 @@ public sealed partial class Connect(Store store, Live live, Marks marks, ILogger
         };
     }
 
-    public async Task Turn(bool on) { lock (_wrong) { var s = Saved(); s["on"] = on; store.SaveSetting("connect", s); } await Apply(); }
+    public async Task Turn(bool on) { lock (_wrong) { var s = Saved(); s["on"] = on; store.SaveSetting("connect", s); } await Apply(); Tell(); }
 
     string Code(string token) => "RB1." + Convert.ToBase64String(Encoding.UTF8.GetBytes(new JsonObject { ["v"] = 1, ["urls"] = new JsonArray([.. Phone.Addresses().Append(Environment.MachineName).Select(a => JsonValue.Create($"http://{a}:{Port}"))]), ["token"] = token, ["name"] = Environment.MachineName }.ToJsonString())).TrimEnd('=').Replace('+', '-').Replace('/', '_');
 
@@ -178,6 +180,7 @@ public sealed partial class Connect(Store store, Live live, Marks marks, ILogger
             store.SaveSetting("connect", s);
         }
         await Apply();
+        Tell();
         return new JsonObject { ["code"] = Code(token), ["error"] = _error };
     }
 
@@ -191,6 +194,7 @@ public sealed partial class Connect(Store store, Live live, Marks marks, ILogger
             store.DropLinks(id);
         }
         await Apply();
+        Tell();
     }
 
     async Task Apply()
@@ -218,6 +222,8 @@ public sealed partial class Connect(Store store, Live live, Marks marks, ILogger
         }
         finally { _gate.Release(); }
     }
+
+    void Tell() => live.Send("connect", null);
 
     protected override async Task ExecuteAsync(CancellationToken stop)
     {

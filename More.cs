@@ -180,8 +180,9 @@ public sealed class MoreController(Store store, Live live, Obs obs, Social socia
     [HttpPost("obs/turn-on")] public async Task<IActionResult> TurnOn() { var e = await scenes.TurnOn(); return e == null ? J(scenes.State()) : No(e); }
 
     [HttpGet("verkly")]
-    public IActionResult Verkly()
+    public IActionResult Verkly([FromServices] Connect link)
     {
+        if (link.Has("verkly")) return J(null);
         var dir = Path.Combine(env.WebRootPath, "img", "verkly");
         return J(new JsonArray(Directory.Exists(dir) ? [.. Directory.GetFiles(dir).Where(f => Path.GetExtension(f).ToLowerInvariant() is ".webp" or ".png" or ".jpg").Order().Select(f => JsonValue.Create("/img/verkly/" + Path.GetFileName(f)))] : []));
     }
