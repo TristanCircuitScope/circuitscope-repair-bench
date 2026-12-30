@@ -8,7 +8,7 @@ function upgradeLook(l,template){if(!l||!('wgpat' in l)&&!('bartextsize' in l)&&
 function upgradeItem(w){const o=w.own;if(!o||o.v==2)return w;const n={on:!!o.on,v:2};if(!o.on)return {...w,own:n};const put=(k,v)=>{if(v!==undefined&&v!=='')n[k]=v};
  for(const x of ['','fill','2','ang','img','fit'])put('card'+x,o['bg'+x]);for(const x of ['pat','patsize','patline','patalpha','patcol','patimg'])put('card'+x,o['bg'+x]);if(!n.cardpat)n.cardpat='none';for(const k of ['head','ink','boxtext'])put(k,o.text);put('boxlabel',o.label);put('accent',o.accent);put('dark',o.dark);if(o.dark)n.darkfill='colour';put('edgecol',o.edge);put('alpha',o.alpha??100);put('radius',o.radius);if(o.line!==undefined)n.edge=Math.round(o.line/.43);return {...w,own:n}}
 function worn(S,o){if(!o?.on)return S;const n={...S};for(const k in o)if(k!='on'&&k!='v'&&o[k]!==undefined&&o[k]!=='')n[k]=o[k];return n}
-function strip(S,o){const n=worn(S,o),k=n.cardpat??(n.traces===false?'none':'circuit');n.cardpat=k=='circuit'&&!(o?.on&&o.cardpat)?'none':k;n.cardpatsize=(n.cardpatsize??100)*.57;n.cardpatline=(n.cardpatline??4)*.6;return n}
+function strip(S,o){const n={...worn(S,o)},k=n.cardpat??(n.traces===false?'none':'circuit');n.cardpat=k=='circuit'&&!(o?.on&&o.cardpat)?'none':k;n.cardpatsize=(n.cardpatsize??100)*.57;n.cardpatline=(n.cardpatline??4)*.6;return n}
 function tx(c,S,k,col,draw){const g=q=>S['tx_'+k+'_'+q],was=[HF,HS,HZ,BF,BS,BZ],z=(g('s')??100)/100;HF=g('f')||HF;BF=g('f')||BF;HS=g('w')||HS;BS=g('w')||BS;HZ*=z;BZ*=z;c.fillStyle=g('c')||col;const r=draw();[HF,HS,HZ,BF,BS,BZ]=was;return r}
 let HF='Repair Bench',HS='standard',BF='Repair Bench',BS='standard',HZ=1,BZ=1;
 function F(c,s,w){const body=w==400,f=body?BF:HF,st=body?BS:HS,own=!f||f=='Repair Bench';let wt=body?400:w==600?600:700;
@@ -36,7 +36,7 @@ function traces(c,H,col,lw=4){c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw;c
 const PATTERNS={none:'None',circuit:'Circuit edges',board:'Circuit board',dots:'Dots',grid:'Grid',graph:'Graph paper',diagonal:'Diagonal stripes',hazard:'Wide stripes',cross:'Crosshatch',hex:'Hexagons',chevron:'Chevrons',plus:'Plus signs',waves:'Waves',bricks:'Bricks',carbon:'Carbon',scan:'Scan lines',triangles:'Triangles',topo:'Contours',image:'My picture'};
 const patOf=(S,p)=>S[p+'pat']??(p=='card'?S.traces===false?'none':'circuit':'none');
 function drawPat(c,S,p,x,y,w,h,r,art){
- const kind=patOf(S,p);if(kind=='none')return;const z=(S[p+'patsize']??100)/100,al=(S[p+'patalpha']??100)/100,col=S[p+'patcol']||S.line,g0=c.globalAlpha;
+ const kind=patOf(S,p);if(kind=='none')return;const z=Math.max(.1,(+S[p+'patsize']||100)/100),al=(S[p+'patalpha']??100)/100,col=S[p+'patcol']||S.line,g0=c.globalAlpha;
  c.save();c.beginPath();c.roundRect(x,y,w,h,r);c.clip();c.globalAlpha=g0*al;c.strokeStyle=c.fillStyle=col;c.lineWidth=S[p+'patline']??4;c.lineJoin=c.lineCap='round';
  const X=x+w,Y=y+h,line=(...q)=>{c.beginPath();q.forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](a,b));c.stroke()},cells=(sx,sy,f)=>{for(let j=0,b=y;b<Y+sy;b+=sy,j++)for(let i=0,a=x;a<X+sx;a+=sx,i++)f(a,b,i,j)};
  if(kind=='circuit'&&art){traces(c,h+2*y,col,c.lineWidth)}

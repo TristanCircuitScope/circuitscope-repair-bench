@@ -1,5 +1,16 @@
 # Changes
 
+## 1.1.0, 30 December 2026
+
+- Other apps, such as Verkly, can send repairs to Repair Bench and read back the status, diagnosis, readings, photos and reports. Turn it on under Setup, Connections. It is off until you do, and each app has its own code that you can remove. The other app needs to support it: see [Connecting an app](docs/CONNECTING_AN_APP.md).
+- The installer now has its version in the file name.
+
+**Fixed**
+- The Stream page and the overlay could slow down and then freeze with a background pattern and several items on screen.
+- The circuit pattern on the ticket could disappear.
+- The microscope and thermal camera pages could keep the camera in use after you changed its settings or pressed Stop.
+- The Pico script on the Xbox 360 page did not download.
+
 ## 1.0.0, 29 December 2026
 
 **Chat**

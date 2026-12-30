@@ -1,10 +1,10 @@
 Unicode true
 !include MUI2.nsh
 !define N "CircuitScope OBS Repair Bench"
-!define V "1.0.0"
+!define V "1.1.0"
 !define K "Software\Microsoft\Windows\CurrentVersion\Uninstall\CircuitScopeRepairBench"
 Name "${N}"
-OutFile "..\out\Repair-Bench-Setup.exe"
+OutFile "..\out\Repair-Bench-Setup-${V}.exe"
 InstallDir "$LOCALAPPDATA\Programs\CircuitScope OBS Repair Bench"
 InstallDirRegKey HKCU "${K}" "InstallLocation"
 RequestExecutionLevel user

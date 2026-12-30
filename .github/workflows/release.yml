@@ -73,7 +73,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: installer
-          path: out/Repair-Bench-Setup.exe
+          path: out/Repair-Bench-Setup-${{ steps.version.outputs.version }}.exe
 
       - name: Sign the installer
         if: env.SIGN == 'true'
@@ -95,7 +95,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           V: ${{ steps.version.outputs.version }}
         run: |
-          $file = 'out/Repair-Bench-Setup.exe'
+          $file = "out/Repair-Bench-Setup-$env:V.exe"
           $log = (Get-Content CHANGELOG.md -Raw) -split '(?m)^## ' | Where-Object { $_ -like "$env:V*" } | Select-Object -First 1
           $body = if ($log) { ($log -split "`n", 2)[1].Trim() } else { "Version $env:V" }
           $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()

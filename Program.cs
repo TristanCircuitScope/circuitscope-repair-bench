@@ -9,6 +9,7 @@ using RepairBench;
 if (args.Length == 7 && args[0] == "--read-disk") return Emmc.Helper(args);
 if (args.Length == 6 && args[0] == "--write-disk") return Emmc.WriteHelper(args);
 
+System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
 var port = int.TryParse(Environment.GetEnvironmentVariable("BENCH_PORT"), out var pn) ? pn : 47800;
 var home = $"http://localhost:{port}/";
 using (var probe = new HttpClient { Timeout = TimeSpan.FromSeconds(2) })
@@ -42,6 +43,7 @@ b.Services.AddSingleton<ObsLink>();
 b.Services.AddSingleton<Marks>();
 b.Services.AddSingleton<Phone>();
 b.Services.AddSingleton<Site>();
+b.Services.AddSingleton<Connect>();
 b.Services.AddSingleton<Bot>();
 b.Services.AddHostedService(p => p.GetRequiredService<Updates>());
 b.Services.AddHostedService(p => p.GetRequiredService<Hotkeys>());
@@ -49,6 +51,7 @@ b.Services.AddHostedService(p => p.GetRequiredService<ObsLink>());
 b.Services.AddHostedService(p => p.GetRequiredService<Social>());
 b.Services.AddHostedService(p => p.GetRequiredService<Bot>());
 b.Services.AddHostedService(p => p.GetRequiredService<Phone>());
+b.Services.AddHostedService(p => p.GetRequiredService<Connect>());
 b.Services.AddControllersWithViews();
 var app = b.Build();
 var slow = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("slow");
@@ -81,7 +84,9 @@ app.UseExceptionHandler(e => e.Run(async x =>
     x.Response.StatusCode = known ? 400 : 500;
     await x.Response.WriteAsJsonAsync(new { ok = false, error = known ? err!.Message : "Something went wrong. Details are in bench.log." });
 }));
-app.UseStaticFiles();
+var kinds = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+kinds.Mappings[".py"] = "text/x-python";
+app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = kinds });
 app.MapControllers();
 app.Lifetime.ApplicationStarted.Register(() => { Browser.Show(home); _ = Warm(); });
 

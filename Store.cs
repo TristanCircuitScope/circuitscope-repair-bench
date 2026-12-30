@@ -34,6 +34,8 @@ public sealed partial class Store
             CREATE INDEX IF NOT EXISTS ix_entries ON entries(repair_id);
             CREATE TABLE IF NOT EXISTS files(id INTEGER PRIMARY KEY, repair_id INTEGER, at TEXT NOT NULL, kind TEXT NOT NULL, path TEXT NOT NULL, name TEXT NOT NULL, size INTEGER NOT NULL, sha256 TEXT NOT NULL, note TEXT, in_report INTEGER NOT NULL DEFAULT 0);
             CREATE INDEX IF NOT EXISTS ix_files ON files(repair_id);
+            CREATE TABLE IF NOT EXISTS links(repair_id INTEGER NOT NULL, app TEXT NOT NULL, ref TEXT NOT NULL, url TEXT, sent TEXT NOT NULL, PRIMARY KEY(app, ref));
+            CREATE INDEX IF NOT EXISTS ix_links ON links(repair_id);
             CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             """);
     }
@@ -224,7 +226,7 @@ public sealed partial class Store
         {
             var o = new JsonObject();
             foreach (var t in text) o[t] = Cut((string?)x[t], 300);
-            foreach (var t in nums) o[t] = x[t] is JsonValue v && decimal.TryParse(v.ToString(), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var d) ? d : 0m;
+            foreach (var t in nums) o[t] = x[t] is JsonValue v && decimal.TryParse(v.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var d) ? d : 0m;
             if (text.Any(t => ((string?)o[t]) != "") || nums.Contains("price") && (decimal)o["price"]! != 0) arr.Add(o);
         }
         return arr;

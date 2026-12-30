@@ -32,5 +32,5 @@ $('#scan').onclick=run(async()=>{const d=$('#exp'),v=el('video',{muted:true,play
  s.onchange=run(()=>start(s.value));d.replaceChildren(el('h2',{textContent:'Scan a label'}),v,n,field('Camera',s),el('div',{className:'rb-acts',style:'justify-content:flex-end;margin-top:1rem'},el('button',{type:'button',className:'btn btn-secondary',textContent:'Close',onclick:()=>d.close()})));d.onclose=()=>{stop();d.onclose=null};d.showModal();
  try{await start()}catch(e){d.close();throw e}const c=el('canvas'),x=c.getContext('2d',{willReadFrequently:true});let last='';while(on){if(v.videoWidth){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;x.drawImage(v,0,0,c.width,c.height);const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(r?.data&&r.data!=last){last=r.data;if(await openNumber(r.data).catch(()=>false))return stop()}}await new Promise(r=>setTimeout(r,120))}});
 q.onkeydown=e=>{if(e.key=='Enter'&&q.value.trim())run(async()=>{const r=await api('repairs/find?number='+encodeURIComponent(q.value.trim()));if(r.id)go('/repair/'+r.id)})()};
-run(load)();
+run(load)();Hub.on('incoming',run(load));
 const isNew=()=>{if(location.hash=='#new'){history.replaceState(null,'',location.pathname);$('#add').click()}};addEventListener('hashchange',isNew);isNew();

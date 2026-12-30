@@ -6,11 +6,12 @@
   let s = 1, ox = 0, oy = 0, fitted = false, flipH = false, flipV = false, rot = 0;
   let grid = false, cross = false, measuring = false, lines = [], draft = null, mmPerPx = null, shots = [];
   let fps = 0, frames = 0, fpsT = performance.now();
-  let fresh = null, reader = null; const out = document.createElement("canvas");
+  let fresh = null, reader = null, copy = null, turn = 0; const out = document.createElement("canvas");
   async function follow(track) {
-    if (reader) { reader.cancel().catch(() => { }); reader = null; } if (fresh) { fresh.close(); fresh = null; }
-    if (!window.MediaStreamTrackProcessor) return;
-    const mine = reader = new MediaStreamTrackProcessor({ track: track.clone() }).readable.getReader();
+    if (reader) { reader.cancel().catch(() => { }); reader = null; } if (copy) { copy.stop(); copy = null; } if (fresh) { fresh.close(); fresh = null; }
+    if (!window.MediaStreamTrackProcessor || track.readyState !== "live") return;
+    copy = track.clone();
+    const mine = reader = new MediaStreamTrackProcessor({ track: copy }).readable.getReader();
     try { for (;;) { const r = await mine.read(); if (r.done || mine !== reader) { if (r.value) r.value.close(); break; } if (fresh) fresh.close(); fresh = r.value; } } catch (e) { }
   }
   const ptrs = new Map(); let pinch = null, drag = null;
@@ -23,11 +24,13 @@
   const imgH = () => rot % 180 ? srcW() : srcH();
 
   async function start(deviceId) {
+    const mine = ++turn;
     try {
-      if (stream) stream.getTracks().forEach((t) => t.stop());
+      if (stream) stream.getTracks().forEach((t) => t.stop()); if (copy) { copy.stop(); copy = null; }
       const [w, h] = $("msRes").value.split("x").map(Number);
-      stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: deviceId ? { exact: deviceId } : undefined, width: { ideal: w }, height: { ideal: h } }, audio: false });
-      video.srcObject = stream; await video.play(); follow(stream.getVideoTracks()[0]);
+      const next = await navigator.mediaDevices.getUserMedia({ video: { deviceId: deviceId ? { exact: deviceId } : undefined, width: { ideal: w }, height: { ideal: h } }, audio: false });
+      if (mine !== turn) { next.getTracks().forEach((t) => t.stop()); return; }
+      stream = next; video.srcObject = stream; await video.play(); if (mine !== turn) return; follow(stream.getVideoTracks()[0]);
       $("msEmpty").hidden = true; $("msBar").hidden = false; frozen = false; still = null; fitted = false;
       const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
       const cur = stream.getVideoTracks()[0].getSettings().deviceId;
@@ -35,6 +38,7 @@
       $("msCam").disabled = devs.length < 2;
       if (!running) { running = true; requestAnimationFrame(frame); }
     } catch (e) {
+      if (mine !== turn) return;
       $("msErr").textContent = e && e.name === "NotAllowedError" ? "Camera access was blocked — allow it in the address bar and try again." : "No camera could be opened" + (e && e.name ? " (" + e.name + ")" : "") + ".";
     }
   }

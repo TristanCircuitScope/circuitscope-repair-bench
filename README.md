@@ -4,7 +4,7 @@ A free Windows app for people who repair consoles, controllers and electronics. 
 
 Your repairs stay on your own PC, and it works offline with no account. If you want to, you can link a free CircuitScope account to share repairs and readings. Once a day it looks for a new version, which sends nothing about you and can be turned off in Setup.
 
-**[Download the installer](../../releases/latest)** | [CircuitScope](https://circuitscope.co.uk) | [Ask in the forums](https://circuitscope.co.uk/forums) | [Report a bug](../../issues) | [Buy me a coffee on Ko-fi](https://ko-fi.com/circuitscope)
+**[Download the installer](../../releases/latest)** | [CircuitScope](https://circuitscope.co.uk) | [Ask in the forums](https://circuitscope.co.uk/forums) | [Report a bug](../../issues)
 
 ![The Stream page, with tools beside the preview](docs/screenshots/stream.jpg)
 
@@ -88,7 +88,7 @@ Your repairs stay on your own PC, and it works offline with no account. If you w
 
 You need Windows 10 or 11 (64-bit) and Microsoft Edge or Google Chrome.
 
-1. Download **Repair-Bench-Setup.exe** from [Releases](../../releases/latest) and run it.
+1. Download the newest **Repair-Bench-Setup** file from [Releases](../../releases/latest) and run it.
 2. Windows may say it is from an unknown publisher, because the installer is [not signed yet](CODE_SIGNING.md). Choose **More info**, then **Run anyway**.
 3. Open **CircuitScope OBS Repair Bench** from the Start menu.
 
@@ -113,6 +113,12 @@ Open **Stream > Commands**. Answers show on the overlay straight away. To post t
 
 Sign-ins are stored encrypted on your PC. Repair Bench only uses them to post your chat messages.
 
+## Connect another app
+
+Repair Bench has an API, so a workshop app such as Verkly can add a **Send to Repair Bench** button, then read back the status, diagnosis, readings, photos and reports. It is off until you turn it on under **Setup, Connections**.
+
+Developers: see the [API guide](docs/CONNECTING_AN_APP.md).
+
 ## Still being tested
 
 The hardware tools, including the thermal camera, were built from published protocols and tested with stand-ins, so reports from real equipment are very welcome. Please say the make and model.
@@ -133,10 +139,6 @@ dotnet publish -c Release -r win-x64 --self-contained -o out\app
 ## Code signing policy
 
 Releases are built from this source code by GitHub Actions. Who can release, how files are signed and what the app sends over the internet are in the [code signing policy](CODE_SIGNING.md).
-
-## Support Repair Bench
-
-Repair Bench is free and open source. If it saves you time on the bench, you can [buy me a coffee on Ko-fi](https://ko-fi.com/circuitscope) to help keep it going. The **Sponsor** button at the top of this page goes there too.
 
 ## Licence
 
