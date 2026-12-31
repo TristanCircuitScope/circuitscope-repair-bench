@@ -83,7 +83,7 @@
       var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.defaultPrevented) return;
       var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
       if (u.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; return; }
-      if (/^\/tools\//.test(u.pathname) && !/^\/tools\/(log|boardview)/.test(u.pathname)) { if (!u.searchParams.has('embed')) { u.searchParams.set('embed', '1'); a.href = u.pathname + u.search + u.hash; } }
+      if (/^\/tools\//.test(u.pathname) && !/^\/tools\/(log|board)/.test(u.pathname)) { if (!u.searchParams.has('embed')) { u.searchParams.set('embed', '1'); a.href = u.pathname + u.search + u.hash; } }
       else if (!u.hash || u.pathname !== location.pathname) { a.target = '_blank'; }
     }, true);
   }

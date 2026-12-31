@@ -8,9 +8,11 @@
   let cur = null, all = [], cap = null, lastCap = null, board = CFG.board || null, refs = [], picked = new Set();
   const graph = B.Graph($("pwGraph"), { window: 30, unit: "A", unit2: "V", color: "#f59e0b", color2: "#4cc9f0" });
 
-  const sup = P.support();
-  $("pwKind").innerHTML = Object.keys(P.KINDS).map(k => { const K = P.KINDS[k], ok = sup[K.needs]; return `<option value="${k}"${ok ? "" : " disabled"}>${esc(K.label)}${ok ? "" : " (not in this browser)"}</option>`; }).join("");
-  const lk = P.lastKind(); $("pwKind").value = lk && P.KINDS[lk] && sup[P.KINDS[lk].needs] ? lk : (Object.keys(P.KINDS).find(k => sup[P.KINDS[k].needs]) || "demo");
+  const sup = P.support(), GROUP = window.CS_POWER_GROUP || "power", LAST = "cs-psu-kind-" + GROUP;
+  const SETS = { usb: ["fnirsi", "atorch", "rdum"], plug: ["pluglan", "plugble", "plugha"] };
+  const KS = SETS[GROUP] || Object.keys(P.KINDS).filter(k => !SETS.usb.includes(k) && !SETS.plug.includes(k));
+  $("pwKind").innerHTML = KS.map(k => { const K = P.KINDS[k], ok = sup[K.needs]; return `<option value="${k}"${ok ? "" : " disabled"}>${esc(K.label)}${ok ? "" : " (not in this browser)"}</option>`; }).join("");
+  const lk = (() => { try { return localStorage.getItem(LAST); } catch (e) { return null; } })() || P.lastKind(); $("pwKind").value = KS.includes(lk) && sup[P.KINDS[lk].needs] ? lk : (KS.find(k => sup[P.KINDS[k].needs]) || KS[0]);
   $("pwProf").innerHTML = Object.keys(P.SCPI_PROFILES).map(k => `<option value="${k}">${esc(P.SCPI_PROFILES[k].label)}</option>`).join("");
   const M = typeof CsMeter !== "undefined" ? CsMeter : null;
   if (M) { const ms = M.support(); $("pwMeterKind").innerHTML = Object.keys(M.KINDS).map(k => `<option value="${k}"${ms[M.KINDS[k].needs] ? "" : " disabled"}>${esc(M.KINDS[k].label)}</option>`).join(""); }
@@ -28,7 +30,7 @@
     const h = {}; HAF.forEach(f => h[f] = $("pwHa" + f).value.trim()); if ($("pwHaKeep").checked) h.Token = $("pwHaToken").value.trim(); h.Lan = $("pwLanHost").value.trim();
     try { localStorage.setItem(HAK, JSON.stringify(h)); } catch (e) { }
   }
-  $("pwKind").addEventListener("change", kindUi); kindUi();
+  $("pwKind").addEventListener("change", () => { kindUi(); try { localStorage.setItem(LAST, $("pwKind").value); } catch (e) { } }); kindUi();
   $("pwConnect").addEventListener("click", async () => {
     $("pwStatus").textContent = "Connecting…";
     const k = $("pwKind").value; if (k === "plugha" || k === "pluglan") keepPlug();

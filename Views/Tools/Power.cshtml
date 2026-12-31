@@ -1,5 +1,7 @@
 @{
-    ViewData["Title"] = "Power supply and current draw";
+    string group = ViewBag.Group as string ?? "power";
+    bool usb = group == "usb", plug = group == "plug", supply = !usb && !plug;
+    ViewData["Title"] = usb ? "USB meters" : plug ? "Smart plugs" : "Power supply and current draw";
     bool signedIn = true;
     RepairBench.BoardPick? board = null;
 }
@@ -40,8 +42,10 @@
   @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
   <div class="page-header-row">
     <div>
-      <h1 class="page-title"><i class="fas fa-car-battery"></i> Power supply and current draw</h1>
-      <p class="page-subtitle">Connect your bench power supply, a USB tester, or your multimeter used as an ammeter to watch the current a board draws, capture what it does as it starts up, and compare it with a known-good board.</p>
+      <h1 class="page-title"><i class="@(usb ? "fab fa-usb" : plug ? "fas fa-plug" : "fas fa-car-battery")"></i> @(usb ? "USB meters" : plug ? "Smart plugs" : "Power supply and current draw")</h1>
+      @if (usb) { <p class="page-subtitle">Connect a USB meter to see the voltage, current and power a phone, console or charger draws, capture what it does as it starts up, and compare it with a known-good one.</p> }
+      else if (plug) { <p class="page-subtitle">Connect a smart plug to see the power a device draws from the wall, switch it off and on from here, and run a test that repeats the start-up.</p> }
+      else { <p class="page-subtitle">Connect your bench power supply, or your multimeter used as an ammeter, to watch the current a board draws, capture what it does as it starts up, and compare it with a known-good board.</p> }
     </div>
   </div>
   @Html.AntiForgeryToken()
@@ -98,7 +102,7 @@
 
     <div class="pw-side">
       <div class="tq-card">
-        <h2><i class="fas fa-plug"></i> Supply or meter <span id="pwDot" data-app-dot style="margin-left:auto;" class="pw-flag">off</span></h2>
+        <h2><i class="fas fa-plug"></i> @(usb ? "USB meter" : plug ? "Smart plug" : "Supply or meter") <span id="pwDot" data-app-dot style="margin-left:auto;" class="pw-flag">off</span></h2>
         <label for="pwKind">Connection</label>
         <select class="form-select form-select-sm" id="pwKind"></select>
         <div class="tq-note" id="pwKindHint" style="margin-top:.3rem;"></div>
@@ -131,9 +135,9 @@
         </div>
         <div class="pw-msg" id="pwStatus" data-app-status></div>
       </div>
-      <div class="tq-card" id="pwRunCard">
+      <div class="tq-card" id="pwRunCard" hidden="@usb">
         <h2><i class="fas fa-rotate"></i> Test run</h2>
-        <p class="tq-note" style="margin-top:0;" data-guide>Switches the supply or smart plug off and on as many times as you like, and records what it draws each time. Use it to check a repair holds up: a console that fails one start in ten shows up here. Needs a supply or plug that can be switched from this page.</p>
+        <p class="tq-note" style="margin-top:0;" data-guide>Switches the @(plug ? "smart plug" : "supply") off and on as many times as you like, and records what it draws each time. Use it to check a repair holds up: a console that fails one start in ten shows up here. Needs a @(plug ? "plug" : "supply") that can be switched from this page.</p>
         <div class="pw-row" style="margin-top:.5rem;">
           <label class="pw-row" style="margin:0;">Starts <input class="form-control form-control-sm" id="pwRunN" value="10" inputmode="numeric" style="width:4.5rem;" /></label>
           <label class="pw-row" style="margin:0;">On (seconds) <input class="form-control form-control-sm" id="pwRunOn" value="60" inputmode="numeric" style="width:4.5rem;" /></label>
@@ -178,13 +182,21 @@
       <div class="tq-card" data-guide>
         <h2><i class="fas fa-circle-info"></i> What works</h2>
         <ul class="tq-steps">
+          @if (supply) {
           <li><b>Riden</b> RD6006, RD6006P, RD6012(P), RD6018, RD6024 — read and control.</li>
           <li><b>Korad</b> KA3005P / KD3005P and clones (Tenma 72-2540, RND 320, Velleman PS3005D) — read and control.</li>
           <li><b>SCPI supplies</b> — Rigol DP800, Siglent SPD, OWON SPE / ODP, Keysight E36xx — over USB or a serial port.</li>
+          }
+          @if (usb) {
           <li><b>FNIRSI</b> FNB48, C1, FNB58, FNB48S USB testers (USB power meters) — for USB-powered devices and chargers.</li>
           <li><b>ATORCH</b> UD18, UD24 and J7-C USB testers, DL24 loads and AC power meters (Bluetooth), and <b>RuiDeng</b> UM24C, UM25C and UM34C (Bluetooth, paired as a serial port) USB testers.</li>
+          }
+          @if (plug) {
           <li><b>Smart plugs</b> for the power from the wall: <b>Shelly</b> and <b>Tasmota</b> plugs on your network (type the plug's address), any plug in your <b>Home Assistant</b>, or a Shelly plug over Bluetooth.</li>
+          }
+          @if (supply) {
           <li><b>Any multimeter used as an ammeter</b> — on its A or mA range, in series between the supply and the board — or a DC clamp meter, including one read with a camera.</li>
+          }
         </ul>
         <p class="tq-note">Needs Chrome or Edge on a computer (the camera-read meter works anywhere). Nothing about your supply is sent to the site unless you save or share a capture.</p>
         <p class="tq-note">Streaming? Add this tool to the overlay on the <a href="/stream">Stream</a> page to show it in OBS.</p>
@@ -200,7 +212,7 @@
   <script src="/js/live-relay.js?v=@RepairBench.ApiController.Build"></script>
   <script src="/js/meters.js?v=@RepairBench.ApiController.Build"></script>
   <script src="/js/usbtmc.js?v=@RepairBench.ApiController.Build"></script>
-  <script>window.CS_BENCH_LAN = true;</script>
+  <script>window.CS_BENCH_LAN = true; window.CS_POWER_GROUP = "@group";</script>
   <script src="/js/power-devices.js?v=@RepairBench.ApiController.Build"></script>
   <script src="/js/tool-power.js?v=@RepairBench.ApiController.Build" defer></script>
 }

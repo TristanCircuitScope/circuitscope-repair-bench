@@ -3,3 +3,6 @@ obj/
 .vs/
 out/
 *.user
+xzz.key
+*.key
+Move the key.cmd

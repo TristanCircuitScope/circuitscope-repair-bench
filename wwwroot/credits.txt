@@ -50,6 +50,8 @@ Published work the tools are based on
   Smart plugs: Home Assistant REST API (developers.home-assistant.io/docs/api/rest), Shelly API and Bluetooth guide
     (shelly-api-docs.shelly.cloud, shelly.com), Tasmota commands (tasmota.github.io/docs/Commands)
   Pinecil / IronOS Bluetooth: ralim.github.io/IronOS/Bluetooth (IronOS is GPL-3.0; knowledge only)
+  Board files: OpenBoardView (MIT; format knowledge only), KiCad and Eagle file documentation, IPC-2581, IPC-D-356A, GenCAD 1.4,
+    PADS ASCII, ODB++ (Siemens), Gerber (Ucamco), EasyEDA document format; OpenBoardData (openboarddata.org) for expected readings
   Dump checks: psdevwiki; free60
 
 MIT licence (applies to the parts marked MIT above; copyright their respective authors)

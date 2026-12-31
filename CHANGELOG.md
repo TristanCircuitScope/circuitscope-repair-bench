@@ -1,5 +1,18 @@
 # Changes
 
+## 1.3.0, 31 December 2026
+
+**New tool: Board viewer**
+- Open a boardview or PCB design file and look round it: find parts and nets, flip sides, follow a net, measure, and see the board in 3D.
+- Reads BRD, BRD2, OpenBoardView ASCII, BVR, KiCad, Eagle and Fusion 360, Altium and Protel, PADS, GenCAD, IPC-2581, EasyEDA, ODB++, Gerber X2 and X3 with part attributes, Allegro extracts, IPC-D-356 and pick-and-place files, or a zip of one. Encrypted files (.fz and XZZ .pcb) cannot be opened.
+- Pick a net and add a reading to the repair that is open. With the multimeter connected, one button fills in what it shows.
+- Load known-good readings from an OpenBoardData file and see yours marked against them.
+- Add a picture of the board to the repair, pin notes on the board, and save it all as one package.
+- Files stay on your PC and are never uploaded.
+
+**Tools menu**
+- USB meters and Smart plugs now have their own pages, separate from the amp meter and power supply.
+
 ## 1.2.0, 30 December 2026
 
 **Amp meter and power supply**

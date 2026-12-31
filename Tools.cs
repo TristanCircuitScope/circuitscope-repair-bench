@@ -18,7 +18,7 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
     static readonly BoardPick[] X3 = [new(6, "Xbox 360")];
     static BoardPick? Pick(int id) => Ps5.Concat(Ps4).Concat(Ps3).Concat(Xb).Concat(X3).FirstOrDefault(b => b.Id == id);
 
-    public static readonly string[] Pages = ["home", "repairs", "tools/scope", "tools/meter", "tools/power", "tools/uart", "tools/uart/ps5", "tools/uart/ps4", "tools/uart/ps3", "tools/uart/xbox", "tools/uart/x360", "tools/controller", "tools/flash", "tools/nor-checker", "tools/microscope", "tools/thermal", "tools/iron", "tools/emmc", "stream", "report", "setup", "help", "circuitscope", "tools"];
+    public static readonly string[] Pages = ["home", "repairs", "tools/scope", "tools/meter", "tools/power", "tools/usb", "tools/plug", "tools/uart", "tools/uart/ps5", "tools/uart/ps4", "tools/uart/ps3", "tools/uart/xbox", "tools/uart/x360", "tools/controller", "tools/flash", "tools/nor-checker", "tools/microscope", "tools/thermal", "tools/iron", "tools/board", "tools/emmc", "stream", "report", "setup", "help", "circuitscope", "tools"];
 
     static readonly bool Bare = Environment.GetEnvironmentVariable("BENCH_BARE") == "1";
     IActionResult Page(string view) => Bare || Request.Headers["Sec-Fetch-Dest"].ToString() is "iframe" or "frame" ? View(view) : View("~/Views/Pages/Shell.cshtml");
@@ -34,12 +34,16 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
 
     [HttpGet("tools/controller")] public IActionResult Controller_() => Tool("Controller", "controller");
     [HttpGet("tools/meter")] public IActionResult Meter() => Tool("Meter", "meter");
-    [HttpGet("tools/power")] public IActionResult Power() => Tool("Power", "power");
+    [HttpGet("tools/power")] public IActionResult Power() => PowerPage("power");
+    [HttpGet("tools/usb")] public IActionResult Usb() => PowerPage("usb");
+    [HttpGet("tools/plug")] public IActionResult Plug() => PowerPage("plug");
+    IActionResult PowerPage(string group) { ViewBag.Group = group; return Tool("Power", "power"); }
     [HttpGet("tools/flash")] public IActionResult Flash() => Tool("Flash", "flash");
     [HttpGet("tools/nor-checker")] public IActionResult Nor() => Tool("NorChecker", "nor");
     [HttpGet("tools/microscope")] public IActionResult Microscope() => Tool("Microscope", "microscope");
     [HttpGet("tools/thermal")] public IActionResult Thermal() => Tool("Thermal", "thermal");
     [HttpGet("tools/iron")] public IActionResult Iron() => Tool("Iron", "iron");
+    [HttpGet("tools/board")] public IActionResult BoardPage() => Tool("Board", "board");
     [HttpGet("tools/scope")] public IActionResult Scope() => Tool("Scope", "scope");
     [HttpGet("tools/emmc")] public IActionResult EmmcPage() => Tool("Emmc", "emmc");
     [HttpGet("tools/uart")] public IActionResult Monitor() => Tool("UartMonitor", "monitor");
@@ -66,7 +70,7 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
 
     public sealed class SaveReq { public string? Tool { get; set; } public string? DeviceName { get; set; } public string? Serial { get; set; } public string? Summary { get; set; } public string? Data { get; set; } public string? Notes { get; set; } }
 
-    static readonly Dictionary<string, string> Names = new() { ["controller"] = "Controller test", ["meter"] = "Meter readings", ["power"] = "Current draw", ["scope"] = "Oscilloscope", ["flash"] = "Flash chip", ["ps5"] = "PS5 error log", ["ps4"] = "PS4 error log", ["ps3"] = "PS3 error log", ["xbox"] = "Xbox POST codes", ["x360"] = "Xbox 360 POST codes", ["uart"] = "UART log" };
+    static readonly Dictionary<string, string> Names = new() { ["controller"] = "Controller test", ["meter"] = "Meter readings", ["power"] = "Current draw", ["scope"] = "Oscilloscope", ["flash"] = "Flash chip", ["ps5"] = "PS5 error log", ["ps4"] = "PS4 error log", ["ps3"] = "PS3 error log", ["xbox"] = "Xbox POST codes", ["x360"] = "Xbox 360 POST codes", ["board"] = "Board viewer", ["uart"] = "UART log" };
 
     static JsonNode? Parse(string? s) { try { return string.IsNullOrEmpty(s) ? null : JsonNode.Parse(s); } catch (JsonException) { return null; } }
 
@@ -114,6 +118,31 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
         await using var s = file.OpenReadStream();
         var o = await store.SaveFile(store.ActiveId, "photo", file.FileName, s, null, true);
         return Json(new { url = (string)o["url"]! });
+    }
+
+    public const long BoardMax = 120_000_000;
+    public static readonly string[] BoardTypes = [".brd", ".bdv", ".bvr", ".obv", ".txt", ".csv", ".tsv", ".pcb", ".pcbdoc", ".kicad_pcb", ".asc", ".cad", ".gcd", ".pos", ".xy", ".ipc", ".356", ".d356", ".xml", ".cvg", ".json", ".epro", ".zip", ".tgz", ".tar", ".gz", ".gbr", ".fz"];
+    static readonly SemaphoreSlim BoardTurn = new(1, 1);
+
+    [HttpPost("tools/board/open")]
+    [RequestFormLimits(MultipartBodyLengthLimit = BoardMax + 1_000_000)]
+    public async Task<IActionResult> OpenBoard([FromForm] IFormFile? file)
+    {
+        IActionResult Bad(string why) => Json(new { ok = false, error = why });
+        if (file is not { Length: > 0 }) return Bad("Choose a file first.");
+        if (file.Length > BoardMax) return Bad("That file is too big. The viewer takes files up to 120 MB.");
+        var name = Path.GetFileName(file.FileName);
+        if (!BoardTypes.Contains(Path.GetExtension(name).ToLowerInvariant())) return Bad("The viewer does not read that kind of file. It reads boardview files, PCB design files, pick-and-place CSVs, and zips of them.");
+        await BoardTurn.WaitAsync(HttpContext.RequestAborted);
+        try
+        {
+            using var ms = new MemoryStream((int)file.Length);
+            await file.CopyToAsync(ms, HttpContext.RequestAborted);
+            var r = await Task.Run(() => new Boards.BoardViewImportService().Parse(name, ms.ToArray()));
+            return !r.Success || r.Components.Count == 0 ? Bad(r.Error ?? "No parts with positions were found in that file.") : Json(Boards.BoardPayload.From(name, r));
+        }
+        catch (Exception e) when (e is not OperationCanceledException) { return Bad("That file could not be read. It may be damaged, or in a format the viewer does not know."); }
+        finally { if (file.Length > 10_000_000) HttpContext.Response.OnCompleted(() => { GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, true, true); return Task.CompletedTask; }); BoardTurn.Release(); }
     }
 
     [HttpGet("tools/controller/match")] public IActionResult Match() => Json(new { ok = true, boards = Array.Empty<object>() });

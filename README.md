@@ -41,6 +41,7 @@ Your repairs stay on your own PC, and it works offline with no account. If you w
 - USB thermal cameras, with the hottest point marked.
 - Smart plugs (Shelly, Tasmota, Home Assistant) for the power from the wall, with test runs that switch the device off and on and record every start.
 - USB testers: FNIRSI, ATORCH and RuiDeng. LCR / ESR: the DER EE DE-5000.
+- Board viewer for your own boardview and PCB design files: parts, nets, 3D, and readings that go straight into the repair.
 - Pinecil V2 soldering iron over Bluetooth: tip temperature, power, and setting the temperature.
 
 **OBS**

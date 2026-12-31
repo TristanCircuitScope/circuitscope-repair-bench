@@ -1,0 +1,175 @@
+@{ ViewData["Title"] = "Board viewer"; var V = RepairBench.ApiController.Build; }
+<link rel="stylesheet" href="/css/tool-board.css?v=@V" />
+<div class="page-container" style="width:100%;">
+    <div class="page-header-row bv-viewer-head">
+        <div>
+            @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+            <h1 class="page-title" style="font-size:1.5rem;"><i class="fas fa-diagram-project"></i> <span id="bv-title">Board viewer</span> <small id="bv-summary"></small></h1>
+            <p class="page-subtitle">Open a boardview or PCB design file, find parts and nets, and add readings to your repair.</p>
+        </div>
+        <div class="bv-head-actions" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <input type="file" id="bv-own-file" hidden data-max="@RepairBench.ToolsController.BoardMax" accept="@string.Join(",", RepairBench.ToolsController.BoardTypes),.csbv" />
+            <button type="button" class="btn btn-primary" data-own-open><i class="fas fa-folder-open"></i> Open a file</button>
+            <button type="button" class="btn btn-secondary" id="bv-own-export" hidden title="Save the board with your notes and readings as one .csbv file"><i class="fas fa-box-archive"></i> Save package</button>
+            <button type="button" class="btn btn-secondary" id="bv-own-obdata" hidden title="Load an OpenBoardData (.obdata) file with known-good readings for this board"><i class="fas fa-list-check"></i> Add expected readings</button>
+            <input type="file" id="bv-own-obfile" hidden accept=".obdata,.txt" />
+            <a href="/tools/board" class="btn btn-secondary" id="bv-own-recentbtn" hidden><i class="fas fa-clock-rotate-left"></i> Recent files</a>
+        </div>
+    </div>
+    <div class="bv-viewer-layout bv-own-empty" data-tool-area>
+        <div class="bv-viewer-stage">
+            <div class="bv-viewer-toolbar">
+                <div class="bv-side-switch btn-group" role="group">
+                    <button type="button" id="v-front" class="btn btn-sm btn-primary">Front side</button>
+                    <button type="button" id="v-back"  class="btn btn-sm btn-outline-secondary">Back side</button>
+                </div>
+                <label class="bv-tool-check"><input type="checkbox" id="v-mirror" /> Mirror</label>
+                <span class="bv-tool-sep"></span>
+                <div class="btn-group" role="group" aria-label="2D or 3D">
+                    <button type="button" id="v-2d" class="btn btn-sm btn-primary">2D</button>
+                    <button type="button" id="v-3d" class="btn btn-sm btn-outline-secondary" title="3-D view: drag to turn, pinch or scroll to zoom, double-tap to reset">3D</button>
+                </div>
+                <span class="bv-tool-sep"></span>
+                <button type="button" id="v-zoom-out" class="btn btn-sm btn-secondary" title="Zoom out"><i class="fas fa-minus"></i></button>
+                <button type="button" id="v-zoom-in"  class="btn btn-sm btn-secondary" title="Zoom in"><i class="fas fa-plus"></i></button>
+                <button type="button" id="v-rot-l" class="btn btn-sm btn-secondary" title="Turn the board left (Shift + R)"><i class="fas fa-rotate-left"></i></button>
+                <button type="button" id="v-rot-r" class="btn btn-sm btn-secondary" title="Turn the board right (R), or twist two fingers, or Shift + scroll"><i class="fas fa-rotate-right"></i></button>
+                <button type="button" id="v-rot-0" class="btn btn-sm btn-outline-secondary" title="Straighten the board" hidden style="min-width:3.2rem;"></button>
+                <button type="button" id="v-reset"    class="btn btn-sm btn-secondary" title="Reset view"><i class="fas fa-expand"></i></button>
+                <span class="bv-tool-sep"></span>
+                <button type="button" id="v-ghost" class="btn btn-sm btn-secondary" title="Show the other side faintly, as if the board were see-through (G)"><i class="fas fa-clone"></i></button>
+                <button type="button" id="v-measure" class="btn btn-sm btn-secondary" title="Measure between two points (M)"><i class="fas fa-ruler"></i></button>
+                <button type="button" id="v-note" class="btn btn-sm btn-secondary" title="Pin your own note on the board (P)"><i class="fas fa-thumbtack"></i><span class="bvc-count"></span></button>
+                <button type="button" id="v-full" class="btn btn-sm btn-secondary" title="Full screen"><i class="fas fa-expand-arrows-alt"></i></button>
+                <div class="bv-menu">
+                    <button type="button" id="v-layers" class="btn btn-sm btn-secondary" title="Layers: show or hide kinds of parts, pins and names (L)" aria-expanded="false" aria-controls="v-layers-pop"><i class="fas fa-layer-group"></i></button>
+                    <div class="bv-menu-pop" id="v-layers-pop" hidden>
+                        <strong>Show on the board</strong>
+                        <div id="v-layers-list" class="bv-layers"></div>
+                    </div>
+                </div>
+                <div class="bv-menu bv-more-item">
+                    <button type="button" id="v-colours" class="btn btn-sm btn-secondary" title="Colours (C)" aria-expanded="false" aria-controls="v-colours-pop"><i class="fas fa-palette"></i></button>
+                    <div class="bv-menu-pop bv-colours-pop" id="v-colours-pop" hidden>
+                        <strong>Colours</strong>
+                        <div id="v-schemes" class="bv-schemes" role="radiogroup" aria-label="Colour scheme"></div>
+                        <div id="v-custom" class="bv-custom" hidden>
+                            <div class="bv-menu-sep"></div>
+                            <div class="bv-custom-grid" id="v-custom-grid"></div>
+                            <div class="bva-row">
+                                <button type="button" class="btn btn-sm btn-primary" id="v-col-save"><i class="fas fa-floppy-disk"></i> Save my colours</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="v-col-from" title="Start from the colours of another scheme">Copy from…</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="v-align" class="btn btn-sm btn-secondary" title="Line the board photo up with the layout" hidden><i class="fas fa-crosshairs"></i></button>
+                <div class="bv-menu bv-more-item">
+                    <button type="button" id="v-save" class="btn btn-sm btn-secondary" title="Save or print this view" aria-expanded="false" aria-controls="v-save-pop"><i class="fas fa-download"></i></button>
+                    <div class="bv-menu-pop" id="v-save-pop" hidden>
+                        <button type="button" class="bv-menu-item" data-act="png"><i class="fas fa-image"></i> Save as a picture</button>
+                        <button type="button" class="bv-menu-item" data-act="print"><i class="fas fa-print"></i> Print</button>
+                        <button type="button" class="bv-menu-item" data-act="repair"><i class="fas fa-screwdriver-wrench"></i> Add the picture to my repair</button>
+                    </div>
+                </div>
+                <div class="bv-menu bv-more">
+                    <button type="button" id="v-more" class="btn btn-sm btn-secondary" title="More" aria-label="More" aria-expanded="false" aria-controls="v-more-pop"><i class="fas fa-ellipsis"></i></button>
+                    <div class="bv-menu-pop" id="v-more-pop" hidden></div>
+                </div>
+                <span class="bv-side-count text-muted" id="v-count"></span>
+                <div class="bv-keys">
+                    <button type="button" id="v-keys" class="btn btn-sm btn-outline-secondary" title="Keyboard shortcuts" aria-expanded="false"><i class="fas fa-keyboard"></i></button>
+                    <div class="bv-keys-pop" id="v-keys-pop" hidden>
+                        <strong style="display:block;margin-bottom:.3rem;">Keyboard shortcuts</strong>
+                        <table><tbody>
+                            <tr><td><kbd>Space</kbd></td><td>Flip the board over</td></tr>
+                            <tr><td><kbd>/</kbd></td><td>Search parts and nets</td></tr>
+                            <tr><td><kbd>R</kbd> <kbd>⇧R</kbd></td><td>Turn right / left</td></tr>
+                            <tr><td><kbd>F</kbd></td><td>Fit the whole board</td></tr>
+                            <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Zoom in / out</td></tr>
+                            <tr><td><kbd>G</kbd></td><td>Ghost of the other side</td></tr>
+                            <tr><td><kbd>M</kbd></td><td>Measure</td></tr>
+                            <tr><td><kbd>N</kbd></td><td>Nets list</td></tr>
+                            <tr><td><kbd>P</kbd></td><td>Pin a note</td></tr>
+                            <tr><td><kbd>L</kbd></td><td>Layers</td></tr>
+                            <tr><td><kbd>C</kbd></td><td>Colours</td></tr>
+                            <tr><td><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td><td>Move the board (Shift: further)</td></tr>
+                            <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Previous / next part</td></tr>
+                            <tr><td><kbd>Esc</kbd></td><td>Clear / stop measuring</td></tr>
+                            <tr><td colspan="2" style="padding-top:.35rem;"><strong>In 3D</strong></td></tr>
+                            <tr><td><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td><td>Turn and tilt</td></tr>
+                            <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Move (or Shift + arrows)</td></tr>
+                            <tr><td><kbd>T</kbd></td><td>Look straight down</td></tr>
+                            <tr><td colspan="2" class="text-muted" style="font-size:.75rem;">Mouse: drag to turn, right-drag to move, scroll to zoom, double-click a part to zoom in.</td></tr>
+                        </tbody></table>
+                    </div>
+                </div>
+            </div>
+            <div class="bv-viewer-canvas">
+                <svg id="bv-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"
+                     style="display:block;width:100%;height:var(--bv-desk-h, max(360px, calc(100vh - 215px)));background:#0e1116;touch-action:none;">
+                    <image id="bv-image" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid meet" style="display:none;"></image>
+                </svg>
+                <svg id="bv-3d" class="bv-3d-view" style="display:none;"></svg>
+                <div class="bv-3d-nav" id="bv-3d-nav" hidden>
+                    <button type="button" data-n="left" title="Turn left (←)" aria-label="Turn left"><i class="fas fa-rotate-left"></i></button>
+                    <button type="button" data-n="up" title="Tilt up (↑)" aria-label="Tilt up"><i class="fas fa-chevron-up"></i></button>
+                    <button type="button" data-n="right" title="Turn right (→)" aria-label="Turn right"><i class="fas fa-rotate-right"></i></button>
+                    <button type="button" data-n="top" title="Look straight down (T)" aria-label="Look straight down"><i class="fas fa-square"></i></button>
+                    <button type="button" data-n="down" title="Tilt down (↓)" aria-label="Tilt down"><i class="fas fa-chevron-down"></i></button>
+                    <button type="button" data-n="reset" title="Start again (F)" aria-label="Reset the 3D view"><i class="fas fa-house"></i></button>
+                    <div class="bv-3d-hint">Drag: turn · Right-drag / two fingers: move · Scroll / pinch: zoom</div>
+                </div>
+                <div id="bv-loading" class="bv-loading" role="status" hidden><span class="spinner-border spinner-border-sm"></span> <span id="bv-loading-text">Loading the board…</span></div>
+                    <div class="bv-own-start" id="bv-own-start">
+                        <div class="bv-own-box">
+                            <i class="fas fa-diagram-project"></i>
+                            <h2>Open a boardview file</h2>
+                            <p>Drop a file here, or choose one. Boardview files (BRD, BRD2, .bdv), PCB design files (KiCad, Eagle, Altium, PADS, GenCAD, IPC-2581, ODB++, Gerber X2 / X3, EasyEDA Standard &amp; Pro, Allegro extracts, IPC-D-356), pick-and-place CSVs, or a zip of one. Up to 120 MB. Packages (.csbv) saved from here or from CircuitScope open too.</p>
+                            <button type="button" class="btn btn-primary" data-own-open><i class="fas fa-folder-open"></i> Choose a file</button>
+                            <div class="bv-own-msg" id="bv-own-msg" hidden></div>
+                            <div class="bv-own-bar" id="bv-own-bar" hidden><span></span></div>
+                            <div class="bv-own-recent" id="bv-own-recent" hidden><h3>Recent files</h3><div id="bv-own-list"></div></div>
+                            <p class="bv-own-small">Your files stay on this PC. Encrypted files (.fz, XZZ .pcb) cannot be opened.</p>
+                        </div>
+                    </div>
+                <div id="bv-toast" class="bv-toast" role="status" hidden></div>
+                <div id="bv-empty" class="bv-viewer-empty" style="display:none;">
+                    <i class="fas fa-diagram-project"></i>
+                    <p>No interactive overlay has been imported for this board yet.</p>
+                    <button type="button" id="bv-retry" class="btn btn-primary btn-sm" hidden><i class="fas fa-rotate-right"></i> Try again</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-own-open>Open another file</button>
+                </div>
+            </div>
+            <div class="bv-hgrip" id="bv-hgrip" role="separator" aria-orientation="horizontal" aria-label="Drag to make the board taller or shorter" tabindex="0" title="Drag to change the height · double-click to reset"></div>
+        </div>
+        <div class="bv-split" id="bv-split" role="separator" aria-orientation="vertical" aria-label="Drag to resize the board and the side panel" tabindex="0" title="Drag to resize · double-click to reset"></div>
+        <aside class="bv-viewer-panel" id="bv-sheet">
+            <button type="button" class="bv-sheet-handle" id="bv-sheet-handle" aria-expanded="false">
+                <span id="bv-sheet-label">Parts and nets</span> <i class="fas fa-chevron-up"></i>
+            </button>
+            <button type="button" class="bv-sheet-close" id="bv-sheet-close" aria-label="Close the parts list"><i class="fas fa-xmark"></i> Close</button>
+            <div id="bv-repair" aria-label="Repair session" hidden></div>
+            <div id="bv-panel-content"></div>
+        </aside>
+    </div>
+    <section class="bv-own-info" data-guide-panel aria-label="About the board viewer">
+        <h2><i class="fas fa-circle-info"></i> About the board viewer</h2>
+        <ul>
+            <li>Search parts and nets, flip sides, see the other side faintly, measure, change the colours and look at the board in 3D.</li>
+            <li>Pick a net to add a reading. With the multimeter connected, one button fills in the reading it shows.</li>
+            <li>Readings go into the repair that is open on the bench. They are also kept with the board file.</li>
+            <li>The last 8 files are kept on this PC, so you can open them again. Save package puts the board, notes and readings in one file to back up or pass on.</li>
+            <li>Add expected readings loads an OpenBoardData (.obdata) file. Your readings are then marked green, amber or red against it. <a href="https://openboarddata.org" target="_blank" rel="noopener">openboarddata.org</a></li>
+        </ul>
+        <p>Reads BRD, BRD2, OpenBoardView ASCII, BVR, KiCad, Eagle and Fusion 360, Altium and Protel, PADS, GenCAD, IPC-2581, EasyEDA Standard and Pro, ODB++, Gerber X2 and X3 with part attributes, Allegro extracts, IPC-D-356 and pick-and-place files, or a zip of one.</p>
+    </section>
+</div>
+@section Scripts {
+  <script src="/js/bench.js?v=@V"></script>
+  <script src="/js/board-layout.js?v=@V"></script>
+  <script src="/js/boardview.js?v=@V"></script>
+  <script src="/js/board3d.js?v=@V"></script>
+  <script src="/js/boardview-own.js?v=@V"></script>
+  <script src="/js/tool-board.js?v=@V"></script>
+}
