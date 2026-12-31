@@ -18,7 +18,7 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
     static readonly BoardPick[] X3 = [new(6, "Xbox 360")];
     static BoardPick? Pick(int id) => Ps5.Concat(Ps4).Concat(Ps3).Concat(Xb).Concat(X3).FirstOrDefault(b => b.Id == id);
 
-    public static readonly string[] Pages = ["home", "repairs", "tools/scope", "tools/meter", "tools/power", "tools/uart", "tools/uart/ps5", "tools/uart/ps4", "tools/uart/ps3", "tools/uart/xbox", "tools/uart/x360", "tools/controller", "tools/flash", "tools/nor-checker", "tools/microscope", "tools/thermal", "tools/emmc", "stream", "report", "setup", "help", "circuitscope", "tools"];
+    public static readonly string[] Pages = ["home", "repairs", "tools/scope", "tools/meter", "tools/power", "tools/uart", "tools/uart/ps5", "tools/uart/ps4", "tools/uart/ps3", "tools/uart/xbox", "tools/uart/x360", "tools/controller", "tools/flash", "tools/nor-checker", "tools/microscope", "tools/thermal", "tools/iron", "tools/emmc", "stream", "report", "setup", "help", "circuitscope", "tools"];
 
     static readonly bool Bare = Environment.GetEnvironmentVariable("BENCH_BARE") == "1";
     IActionResult Page(string view) => Bare || Request.Headers["Sec-Fetch-Dest"].ToString() is "iframe" or "frame" ? View(view) : View("~/Views/Pages/Shell.cshtml");
@@ -39,6 +39,7 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
     [HttpGet("tools/nor-checker")] public IActionResult Nor() => Tool("NorChecker", "nor");
     [HttpGet("tools/microscope")] public IActionResult Microscope() => Tool("Microscope", "microscope");
     [HttpGet("tools/thermal")] public IActionResult Thermal() => Tool("Thermal", "thermal");
+    [HttpGet("tools/iron")] public IActionResult Iron() => Tool("Iron", "iron");
     [HttpGet("tools/scope")] public IActionResult Scope() => Tool("Scope", "scope");
     [HttpGet("tools/emmc")] public IActionResult EmmcPage() => Tool("Emmc", "emmc");
     [HttpGet("tools/uart")] public IActionResult Monitor() => Tool("UartMonitor", "monitor");

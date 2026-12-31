@@ -1,0 +1,93 @@
+@{ ViewData["Title"] = "Soldering iron"; var V = RepairBench.ApiController.Build; }
+<link rel="stylesheet" href="/css/tools-quick.css?v=@V" />
+<style>
+  .ir-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1rem; align-items: start; }
+  @@media (max-width: 1000px) { .ir-wrap { grid-template-columns: 1fr; } }
+  .ir-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+  @@media (max-width: 600px) { .ir-big { grid-template-columns: 1fr 1fr; } }
+  .ir-big div { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: .6rem .8rem; }
+  .ir-big span { display: block; font-size: .72rem; color: var(--text3); }
+  .ir-big b { font: 700 clamp(1.3rem, 3.4vw, 2.2rem)/1.1 ui-monospace, monospace; }
+  .ir-big .t b { color: #f97316; font-size: clamp(1.8rem, 5vw, 3rem); }
+  .ir-graph { width: 100%; height: 230px; display: block; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; margin-top: .8rem; }
+  .pw-flag { font-size: .7rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; background: var(--bg4); color: var(--text2); }
+  .pw-flag.on { background: rgba(22,163,74,.16); color: #22c55e; }
+  .ir-row { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .ir-msg { font-size: .82rem; color: var(--text3); min-height: 1.2em; margin-top: .4rem; }
+</style>
+
+<div class="page-container tq-wrap">
+  @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
+  <div class="page-header-row">
+    <div>
+      <h1 class="page-title"><i class="fas fa-fire-flame-curved"></i> Soldering iron</h1>
+      <p class="page-subtitle">Connect a Pinecil V2 over Bluetooth to see the tip temperature, power and input voltage live, graph them while you work, and set the temperature from here.</p>
+    </div>
+  </div>
+  <div class="alert alert-warning" id="irNoBt" hidden>Bluetooth isn't available. Check that this computer's Bluetooth is on.</div>
+
+  <div class="ir-wrap">
+    <div>
+      <div class="tq-card">
+        <div class="ir-big">
+          <div class="t"><span>Tip</span><b id="irTemp">—</b></div>
+          <div><span>Set to</span><b id="irSet">—</b></div>
+          <div><span>Power</span><b id="irW">—</b></div>
+          <div><span>Input</span><b id="irV">—</b></div>
+          <div><span>Handle</span><b id="irHandle">—</b></div>
+          <div><span>Mode</span><b id="irMode" style="font-size:1.2rem;">—</b></div>
+        </div>
+        <canvas class="ir-graph" id="irGraph"></canvas>
+        <p class="tq-note">Orange: tip temperature (left scale) · blue: power in watts (right scale).</p>
+      </div>
+      <div class="tq-card" id="irCtl" hidden>
+        <h2><i class="fas fa-temperature-arrow-up"></i> Tip temperature</h2>
+        <div class="ir-row">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-ir-d="-10">−10</button>
+          <input class="form-control form-control-sm" id="irNew" type="number" min="10" max="450" step="5" value="320" style="width:6rem;" /><span>°C</span>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-ir-d="10">+10</button>
+          <button type="button" class="btn btn-sm btn-primary" id="irSetBtn">Set</button>
+          <span style="margin-left:.4rem;">Quick:</span>
+          <button type="button" class="btn btn-sm btn-secondary" data-ir-t="280">280</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-ir-t="320">320</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-ir-t="360">360</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-ir-t="400">400</button>
+        </div>
+        <label class="ir-row" style="margin:.5rem 0 0;font-size:.85rem;"><input type="checkbox" id="irKeep" /> Save it on the iron too (kept after it's switched off)</label>
+        <div class="ir-row" style="margin-top:.6rem;"><button type="button" class="btn btn-sm btn-outline-secondary" id="irSnap"><i class="fas fa-plus"></i> Add the reading to my repair</button></div>
+        <div class="ir-msg" id="irMsg"></div>
+      </div>
+    </div>
+    <div>
+      <div class="tq-card">
+        <h2><i class="fab fa-bluetooth-b"></i> Iron <span id="irDot" class="pw-flag" style="margin-left:auto;">off</span></h2>
+        <div class="ir-row">
+          <button type="button" class="btn btn-primary btn-sm" id="irConnect"><i class="fas fa-link"></i> Connect</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="irDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="irDemo">Try the demo</button>
+        </div>
+        <div class="ir-msg" id="irStatus"></div>
+      </div>
+      <div class="tq-card" data-guide>
+        <h2><i class="fas fa-circle-info"></i> What works</h2>
+        <ul class="tq-steps">
+          <li><b>Pinecil V2</b> with IronOS 2.21 or newer, and other irons running IronOS with Bluetooth.</li>
+          <li>On the iron, turn Bluetooth on in its settings. To change the temperature from here, set it to <b>On</b>, not read-only.</li>
+          <li>Nothing leaves this computer.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <section class="cs-credits" aria-label="Sources and credits">
+    <h2><i class="fas fa-book-open"></i> Sources and credits</h2>
+    <ul>
+      <li>The iron's Bluetooth services: <a href="https://ralim.github.io/IronOS/Bluetooth" target="_blank" rel="noopener">IronOS Bluetooth documentation</a> (IronOS is GPL-3.0; this page is our own code).</li>
+      <li>Talking to the iron: the browser's <a href="https://webbluetoothcg.github.io/web-bluetooth/" target="_blank" rel="noopener">Web Bluetooth</a>.</li>
+    </ul>
+  </section>
+</div>
+
+@section Scripts {
+  <script src="/js/bench.js?v=@V"></script>
+  <script src="/js/tool-iron.js?v=@V" defer></script>
+}

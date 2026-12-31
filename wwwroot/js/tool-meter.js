@@ -4,7 +4,7 @@
   const B = window.CsBench, M = typeof CsMeter !== "undefined" ? CsMeter : null;
   if (!B || !M) return;
   const esc = B.esc;
-  const MODE_NAMES = { dcv: "V DC", acv: "V AC", dca: "A DC", aca: "A AC", ohm: "Resistance", cont: "Continuity", diode: "Diode", cap: "Capacitance", hz: "Frequency", duty: "Duty cycle", tc: "Temperature", tf: "Temperature", hfe: "hFE" };
+  const MODE_NAMES = { dcv: "V DC", acv: "V AC", dca: "A DC", aca: "A AC", ohm: "Resistance", cont: "Continuity", diode: "Diode", cap: "Capacitance", ind: "Inductance", hz: "Frequency", duty: "Duty cycle", tc: "Temperature", tf: "Temperature", hfe: "hFE" };
   const PRE = { n: 1e-9, "µ": 1e-6, u: 1e-6, m: 1e-3, "": 1, k: 1e3, K: 1e3, M: 1e6 };
 
   let cur = null, held = null, rel = null, all = [], stats = null, logs = [], demoTimer = 0, modeKey = "";

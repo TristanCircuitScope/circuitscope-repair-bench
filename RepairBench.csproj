@@ -5,7 +5,7 @@
     <AssemblyName>RepairBench</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <AssemblyTitle>CircuitScope OBS Repair Bench</AssemblyTitle>
     <Description>Repair records, bench tools and OBS overlays</Description>
     <Copyright>CircuitScope, GPL version 3</Copyright>

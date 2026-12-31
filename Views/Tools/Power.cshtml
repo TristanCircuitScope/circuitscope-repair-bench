@@ -56,22 +56,22 @@
         </div>
         <div class="pw-flags" id="pwFlags"><span class="pw-flag">Not connected</span></div>
         <div class="pw-row" id="pwCtl" style="margin-top:.7rem;" hidden>
-          <span>Set</span>
-          <input class="form-control form-control-sm" id="pwVset" style="width:6rem;" inputmode="decimal" title="Output voltage" /><span>V</span>
-          <input class="form-control form-control-sm" id="pwIset" style="width:6rem;" inputmode="decimal" title="Current limit" /><span>A limit</span>
-          <button type="button" class="btn btn-sm btn-secondary" id="pwApply">Set</button>
+          <span class="pw-set">Set</span>
+          <input class="pw-set form-control form-control-sm" id="pwVset" style="width:6rem;" inputmode="decimal" title="Output voltage" /><span class="pw-set">V</span>
+          <input class="pw-set form-control form-control-sm" id="pwIset" style="width:6rem;" inputmode="decimal" title="Current limit" /><span class="pw-set">A limit</span>
+          <button type="button" class="pw-set btn btn-sm btn-secondary" id="pwApply">Set</button>
           <button type="button" class="btn btn-outline-secondary pw-out" id="pwOut"><i class="fas fa-power-off"></i> Output off</button>
         </div>
         <p class="tq-note" id="pwSafety" hidden>Start with a low current limit (e.g. 0.5–1 A) and raise it slowly — a shorted board then just sits in current limit instead of heating up.</p>
       </div>
 
       <div class="tq-card">
-        <h2><i class="fas fa-chart-line"></i> Current over time
+        <h2><i class="fas fa-chart-line"></i> <span id="pwGTitle">Current over time</span>
           <select class="form-select form-select-sm" id="pwWin" aria-label="Time shown on the graph" style="width:auto;margin-left:auto;"><option value="10">10 s</option><option value="30" selected>30 s</option><option value="120">2 min</option><option value="600">10 min</option></select>
           <button type="button" class="btn btn-sm btn-secondary" id="pwCsv" title="Download everything as CSV"><i class="fas fa-file-csv"></i></button>
         </h2>
         <canvas class="pw-graph" id="pwGraph"></canvas>
-        <p class="tq-note">Orange: current (left scale) · blue: voltage (right scale).</p>
+        <p class="tq-note" id="pwGNote">Orange: current (left scale) · blue: voltage (right scale).</p>
       </div>
 
       <div class="tq-card">
@@ -110,12 +110,44 @@
           <label for="pwMeterKind">Meter</label><select class="form-select form-select-sm" id="pwMeterKind"></select>
           <label for="pwSupplyV">Supply voltage (for watts)</label><input class="form-control form-control-sm" id="pwSupplyV" placeholder="e.g. 12" inputmode="decimal" />
         </div>
+        <div id="pwHaOpts" hidden>
+          <label for="pwHaUrl">Home Assistant address</label><input class="form-control form-control-sm" id="pwHaUrl" placeholder="https://myhome.duckdns.org:8123" autocomplete="off" spellcheck="false" />
+          <label for="pwHaToken">Long-lived access token</label><input class="form-control form-control-sm" id="pwHaToken" type="password" autocomplete="off" spellcheck="false" />
+          <label for="pwHaPower">Power sensor</label><input class="form-control form-control-sm" id="pwHaPower" placeholder="sensor.bench_plug_power" autocomplete="off" spellcheck="false" />
+          <label for="pwHaSwitch">Switch <span class="text-muted">(to turn it off and on)</span></label><input class="form-control form-control-sm" id="pwHaSwitch" placeholder="switch.bench_plug" autocomplete="off" spellcheck="false" />
+          <details style="margin-top:.4rem;"><summary style="font-size:.8rem;">Voltage and current sensors (optional)</summary>
+            <input class="form-control form-control-sm" id="pwHaVolt" placeholder="sensor.bench_plug_voltage" autocomplete="off" spellcheck="false" style="margin-top:.3rem;" />
+            <input class="form-control form-control-sm" id="pwHaCurr" placeholder="sensor.bench_plug_current" autocomplete="off" spellcheck="false" style="margin-top:.3rem;" />
+          </details>
+          <label class="pw-row" style="margin:.4rem 0 0;font-size:.8rem;"><input type="checkbox" id="pwHaKeep" /> Remember the token in this browser</label>
+          <p class="tq-note" style="margin:.3rem 0 0;">In Home Assistant, add <b class="pw-origin"></b> under Settings, System, Network, CORS allowed origins. The token goes only to your Home Assistant. A Shelly or Tasmota plug can also be used directly: pick "Shelly or Tasmota plug on your network".</p>
+        </div>
+        <div id="pwLanOpts" hidden>
+          <label for="pwLanHost">Plug's address on your network</label><input class="form-control form-control-sm" id="pwLanHost" placeholder="192.168.1.50" autocomplete="off" spellcheck="false" />
+        </div>
         <div class="pw-row" style="margin-top:.7rem;">
           <button type="button" class="btn btn-primary btn-sm" id="pwConnect"><i class="fas fa-link"></i> Connect</button>
           <button type="button" class="btn btn-secondary btn-sm" id="pwDisc" hidden><i class="fas fa-link-slash"></i> Disconnect</button>
         </div>
         <div class="pw-msg" id="pwStatus" data-app-status></div>
       </div>
+      <div class="tq-card" id="pwRunCard">
+        <h2><i class="fas fa-rotate"></i> Test run</h2>
+        <p class="tq-note" style="margin-top:0;" data-guide>Switches the supply or smart plug off and on as many times as you like, and records what it draws each time. Use it to check a repair holds up: a console that fails one start in ten shows up here. Needs a supply or plug that can be switched from this page.</p>
+        <div class="pw-row" style="margin-top:.5rem;">
+          <label class="pw-row" style="margin:0;">Starts <input class="form-control form-control-sm" id="pwRunN" value="10" inputmode="numeric" style="width:4.5rem;" /></label>
+          <label class="pw-row" style="margin:0;">On (seconds) <input class="form-control form-control-sm" id="pwRunOn" value="60" inputmode="numeric" style="width:4.5rem;" /></label>
+          <label class="pw-row" style="margin:0;">Off (seconds) <input class="form-control form-control-sm" id="pwRunOff" value="10" inputmode="numeric" style="width:4.5rem;" /></label>
+          <label class="pw-row" style="margin:0;" title="A start counts as working once it draws more than this">Started above (<span id="pwRunUnit">A</span>) <input class="form-control form-control-sm" id="pwRunMin" value="" placeholder="auto" inputmode="decimal" style="width:5rem;" /></label>
+          <button type="button" class="btn btn-primary btn-sm" id="pwRun" disabled><i class="fas fa-play"></i> Start the test run</button>
+        </div>
+        <div class="pw-msg" id="pwRunMsg"></div>
+        <div id="pwRunRes" hidden style="margin-top:.5rem;overflow-x:auto;">
+          <table class="table table-sm" style="font-size:.85rem;margin:0;"><thead><tr><th>#</th><th>Started</th><th>Peak</th><th>Average</th><th>Last</th><th></th></tr></thead><tbody id="pwRunRows"></tbody></table>
+          <div class="pw-row" style="margin-top:.4rem;"><span id="pwRunSum" style="font-weight:600;"></span><button type="button" class="btn btn-sm btn-outline-secondary" id="pwRunCsv" style="margin-left:auto;"><i class="fas fa-file-csv"></i> CSV</button></div>
+        </div>
+      </div>
+
       <div class="tq-card">
         <h2><i class="fas fa-code-compare"></i> Compare</h2>
         <div class="pw-row" hidden>
@@ -150,6 +182,8 @@
           <li><b>Korad</b> KA3005P / KD3005P and clones (Tenma 72-2540, RND 320, Velleman PS3005D) — read and control.</li>
           <li><b>SCPI supplies</b> — Rigol DP800, Siglent SPD, OWON SPE / ODP, Keysight E36xx — over USB or a serial port.</li>
           <li><b>FNIRSI</b> FNB48, C1, FNB58, FNB48S USB testers (USB power meters) — for USB-powered devices and chargers.</li>
+          <li><b>ATORCH</b> UD18, UD24 and J7-C USB testers, DL24 loads and AC power meters (Bluetooth), and <b>RuiDeng</b> UM24C, UM25C and UM34C (Bluetooth, paired as a serial port) USB testers.</li>
+          <li><b>Smart plugs</b> for the power from the wall: <b>Shelly</b> and <b>Tasmota</b> plugs on your network (type the plug's address), any plug in your <b>Home Assistant</b>, or a Shelly plug over Bluetooth.</li>
           <li><b>Any multimeter used as an ammeter</b> — on its A or mA range, in series between the supply and the board — or a DC clamp meter, including one read with a camera.</li>
         </ul>
         <p class="tq-note">Needs Chrome or Edge on a computer (the camera-read meter works anywhere). Nothing about your supply is sent to the site unless you save or share a capture.</p>
@@ -166,6 +200,7 @@
   <script src="/js/live-relay.js?v=@RepairBench.ApiController.Build"></script>
   <script src="/js/meters.js?v=@RepairBench.ApiController.Build"></script>
   <script src="/js/usbtmc.js?v=@RepairBench.ApiController.Build"></script>
+  <script>window.CS_BENCH_LAN = true;</script>
   <script src="/js/power-devices.js?v=@RepairBench.ApiController.Build"></script>
   <script src="/js/tool-power.js?v=@RepairBench.ApiController.Build" defer></script>
 }

@@ -9,6 +9,7 @@ const CsMeter = (() => {
         ut61eplus:  { label: "UNI-T UT61E+ / UT61B+ / UT61D+ / UT161 (USB cable)", hint: "The USB cable that came with the meter (CP2110)", needs: "hid" },
         ut61ehid:   { label: "UNI-T UT61E (UT-D04 USB cable)", hint: "The older UNI-T USB cable (WCH CH9325)", needs: "hid" },
         ut61eser:   { label: "UNI-T UT61E (serial cable)", hint: "RS-232 cable with a USB-serial adapter", needs: "serial" },
+        de5000:     { label: "DER EE DE-5000 LCR / ESR meter (IR-USB cable)", hint: "Its IR-USB cable (shows up as a serial port). Turn the meter's PC link on: hold its PC button until the icon shows.", needs: "serial" },
         fluke:      { label: "Fluke 287 / 289", hint: "Fluke IR USB cable", needs: "serial" },
         scpi:       { label: "Bench meter (SCPI)", hint: "Owon XDM, Rigol, Siglent and others over USB-serial", needs: "serial" },
         text:       { label: "Other meter that sends text", hint: "Any meter whose serial output is lines like “3.301 V”", needs: "serial" },
@@ -21,7 +22,7 @@ const CsMeter = (() => {
                  camera: !!(n.mediaDevices && n.mediaDevices.getUserMedia), remote: typeof fetch === "function" };
     }
 
-    const PREFIX = { n: 1e-9, "µ": 1e-6, u: 1e-6, m: 1e-3, "": 1, k: 1e3, M: 1e6, G: 1e9 };
+    const PREFIX = { p: 1e-12, n: 1e-9, "µ": 1e-6, u: 1e-6, m: 1e-3, "": 1, k: 1e3, M: 1e6, G: 1e9 };
     function kindOf(mode) {
         if (mode === "dcv") return "voltage";
         if (mode === "diode") return "diode";
@@ -29,7 +30,7 @@ const CsMeter = (() => {
         return null;
     }
     function unitOf(mode) {
-        return ({ dcv: "V", acv: "V", diode: "V", dca: "A", aca: "A", ohm: "Ω", cont: "Ω", cap: "F", hz: "Hz", duty: "%", tc: "°C", tf: "°F", hfe: "hFE" })[mode] || "";
+        return ({ dcv: "V", acv: "V", diode: "V", dca: "A", aca: "A", ohm: "Ω", cont: "Ω", cap: "F", ind: "H", hz: "Hz", duty: "%", tc: "°C", tf: "°F", hfe: "hFE" })[mode] || "";
     }
     function display(r) {
         if (r.ol) return "OL" + (r.unit ? " " + (r.prefix || "") + r.unit : "");
@@ -212,6 +213,26 @@ const CsMeter = (() => {
                       hold: !!(o4 & 0x02), auto: !!(o3 & 0x02), lowBat: !!(st & 0x02), src: "es51922" });
     }
 
+    const DE_FREQ = ["100 Hz", "120 Hz", "1 kHz", "10 kHz", "100 kHz"];
+    const DE_UNIT = { 1: ["ohm", ""], 2: ["ohm", "k"], 3: ["ohm", "M"], 5: ["ind", "µ"], 6: ["ind", "m"], 7: ["ind", ""], 8: ["ind", "k"], 9: ["cap", "p"], 10: ["cap", "n"], 11: ["cap", "µ"], 12: ["cap", "m"] };
+    const DE_SEC = { 1: "D", 2: "Q", 3: "ESR", 4: "θ" };
+    function decodeDe5000(b) {
+        if (!b || b.length < 17 || b[0] !== 0x00 || b[1] !== 0x0d) return null;
+        const u = DE_UNIT[(b[8] >> 3) & 0x0f], dp = b[8] & 0x07, raw = (b[6] << 8) | b[7];
+        if (!u) return null;
+        const prefix = u[1], digits = dp <= 4 ? dp : 0, n = raw / Math.pow(10, digits);
+        const r = make({ mode: u[0], prefix, value: n * PREFIX[prefix], digits, ol: raw === 0xffff, src: "de5000" });
+        const sm = DE_SEC[b[10] & 0x0f];
+        if (sm) {
+            const sdp = b[13] <= 4 ? b[13] : 0, sv = ((b[11] << 8) | b[12]) / Math.pow(10, sdp);
+            r.sec = { name: sm, value: sv, unit: sm === "ESR" ? "Ω" : sm === "θ" ? "°" : "" };
+            r.display += " · " + sm + " " + sv.toFixed(sdp) + (r.sec.unit ? " " + r.sec.unit : "");
+        }
+        r.freq = DE_FREQ[b[3] >> 5] || ""; r.parallel = !!(b[2] & 0x80);
+        if (r.freq) r.display += " · " + r.freq;
+        return r;
+    }
+
     const FLUKE_UNITS = { VDC: ["dcv", "V"], VAC: ["acv", "V"], "VAC+DC": ["acv", "V"], ADC: ["dca", "A"], AAC: ["aca", "A"], OHM: ["ohm", "Ω"],
                           F: ["cap", "F"], HZ: ["hz", "Hz"], CEL: ["tc", "°C"], FAR: ["tf", "°F"], PCT: ["duty", "%"], DBV: ["acv", "dBV"], DBM: ["acv", "dBm"] };
     function parseFluke(line) {
@@ -335,6 +356,12 @@ const CsMeter = (() => {
                     const { value, done } = await reader.read(); if (done) break;
                     for (const c of value) {
                         bytes.push(c);
+                        if (kind === "de5000") {
+                            const n = bytes.length;
+                            if (n >= 17 && c === 0x0a && bytes[n - 2] === 0x0d && bytes[n - 17] === 0x00 && bytes[n - 16] === 0x0d) { got(decodeDe5000(bytes.slice(n - 17))); bytes = []; }
+                            else if (n > 256) bytes = bytes.slice(-17);
+                            continue;
+                        }
                         const end = c === 0x0a || (c === 0x0d && kind === "fluke");
                         if (!end) { if (bytes.length > 256) bytes = []; continue; }
                         if (kind === "ut61eser") { if (bytes.length >= 14) got(decodeEs51922(bytes.slice(bytes.length - 14))); }
@@ -446,7 +473,7 @@ const CsMeter = (() => {
         useSource: async (name, stop, kind, setModeFn) => { await disconnect(true); drv = { name, stop: stop || (async () => { }), kind: kind || "feed", setMode: setModeFn || null }; setState({ state: "on", name, kind: drv.kind }); },
         modeControl, setMode,
         make, utpCommand,
-        decodeOwon6, decodeOwon14, decodeZoyi, decodeUt61ePlus, decodeEs51922, parseFluke, parseText
+        decodeOwon6, decodeOwon14, decodeZoyi, decodeUt61ePlus, decodeEs51922, decodeDe5000, parseFluke, parseText
     };
 })();
 if (typeof module !== "undefined") module.exports = CsMeter;

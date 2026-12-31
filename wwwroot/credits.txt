@@ -43,6 +43,13 @@ Published work the tools are based on
   Xbox 360: free60; DrSchottky/POSTduino
   Pico flash programmer firmware: pico-serprog by stacksmashing
   Oscilloscopes: SCPI commands from the Rigol, Siglent and Keysight programming guides
+  ATORCH meters: github.com/syssi/esphome-atorch-dl24 (docs/protocol-design.md), forum.arduino.cc/t/usb-digital-tester-bt-protocol/943891,
+    sigrok.org/wiki/ATORCH_J7-c
+  RuiDeng UM24C / UM25C / UM34C: sigrok.org/wiki/RDTech_UM_series
+  DER EE DE-5000: eevblog.com/forum/testgear/decoding-der-ee-lcr-meter-de-5000-serial-bitstream/msg560318
+  Smart plugs: Home Assistant REST API (developers.home-assistant.io/docs/api/rest), Shelly API and Bluetooth guide
+    (shelly-api-docs.shelly.cloud, shelly.com), Tasmota commands (tasmota.github.io/docs/Commands)
+  Pinecil / IronOS Bluetooth: ralim.github.io/IronOS/Bluetooth (IronOS is GPL-3.0; knowledge only)
   Dump checks: psdevwiki; free60
 
 MIT licence (applies to the parts marked MIT above; copyright their respective authors)

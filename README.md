@@ -39,6 +39,9 @@ Your repairs stay on your own PC, and it works offline with no account. If you w
 - NOR and NAND dump checker.
 - USB microscope viewer, with measuring and two pictures side by side.
 - USB thermal cameras, with the hottest point marked.
+- Smart plugs (Shelly, Tasmota, Home Assistant) for the power from the wall, with test runs that switch the device off and on and record every start.
+- USB testers: FNIRSI, ATORCH and RuiDeng. LCR / ESR: the DER EE DE-5000.
+- Pinecil V2 soldering iron over Bluetooth: tip temperature, power, and setting the temperature.
 
 **OBS**
 - Connects by itself and adds the overlay to your scene, or to a new one.

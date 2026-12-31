@@ -1417,5 +1417,7 @@
  "Another program is using port {0}, so other apps cannot connect.": "",
  "That connection is no longer there.": "",
  "Remove a connection you no longer use first.": "",
- "Hide": ""
+ "Hide": "",
+ "Soldering iron": "",
+ "A Pinecil's tip temperature and power, and setting it from here.": ""
 }

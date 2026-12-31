@@ -1,5 +1,18 @@
 # Changes
 
+## 1.2.0, 30 December 2026
+
+**Amp meter and power supply**
+- Smart plugs, for the power a device draws from the wall: Shelly and Tasmota plugs on your network (type the plug's address), any plug in your Home Assistant, or a Shelly plug over Bluetooth. Switch the plug off and on from the page.
+- Test run: switches the supply or plug off and on as many times as you like and records what it draws each time, so a console that fails one start in ten shows up. Download the results as CSV.
+- More meters: ATORCH UD18, UD24 and J7-C USB testers, DL24 loads and AC power meters over Bluetooth, and RuiDeng UM24C, UM25C and UM34C USB testers over Bluetooth.
+
+**Multimeter**
+- The DER EE DE-5000 LCR / ESR meter through its IR-USB cable: capacitance, inductance and resistance, with D, Q or ESR and the test frequency.
+
+**New tool**
+- Soldering iron: a Pinecil V2 over Bluetooth. See the tip temperature, power and input voltage live, graph them, and set the temperature from Repair Bench.
+
 ## 1.1.0, 30 December 2026
 
 - Other apps, such as Verkly, can send repairs to Repair Bench and read back the status, diagnosis, readings, photos and reports. Turn it on under Setup, Connections. It is off until you do, and each app has its own code that you can remove. The other app needs to support it: see [Connecting an app](docs/CONNECTING_AN_APP.md).

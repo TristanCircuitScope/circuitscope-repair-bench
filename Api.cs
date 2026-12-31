@@ -14,6 +14,39 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
 
     [HttpGet("ping")] public string Ping() => "repair-bench";
 
+    static readonly HttpClient Lan = new(new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(3), AllowAutoRedirect = false, UseProxy = false }) { Timeout = TimeSpan.FromSeconds(6) };
+    [HttpGet("lan")]
+    public async Task<IActionResult> LanGet(string? u)
+    {
+        if (!Uri.TryCreate(u ?? "", UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttp || uri.UserInfo.Length > 0) return No("Only plain http addresses of devices on your network.");
+        System.Net.IPAddress[] ips;
+        try { ips = System.Net.IPAddress.TryParse(uri.Host.Trim('[', ']'), out var one) ? [one] : await System.Net.Dns.GetHostAddressesAsync(uri.DnsSafeHost); }
+        catch { return No("That address wasn't found on your network.", 502); }
+        var ip = ips.Select(a => a.IsIPv4MappedToIPv6 ? a.MapToIPv4() : a).FirstOrDefault(LanAddress);
+        if (ip == null || ips.Any(a => !LanAddress(a.IsIPv4MappedToIPv6 ? a.MapToIPv4() : a))) return No("Only devices on your own network.", 403);
+        var target = new UriBuilder(uri) { Host = ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 ? "[" + ip + "]" : ip.ToString() }.Uri;
+        try
+        {
+            using var req = new HttpRequestMessage(HttpMethod.Get, target);
+            req.Headers.Host = uri.IsDefaultPort ? uri.Host : uri.Host + ":" + uri.Port;
+            using var r = await Lan.SendAsync(req, HttpCompletionOption.ResponseHeadersRead);
+            if ((int)r.StatusCode == 401) return No("The device wants a password.", 401);
+            if (r.Content.Headers.ContentLength > 256_000) return No("The device sent too much.", 502);
+            var body = await r.Content.ReadAsStringAsync();
+            if (body.Length > 256_000) return No("The device sent too much.", 502);
+            return new ContentResult { Content = body, ContentType = "application/json", StatusCode = r.IsSuccessStatusCode ? 200 : 502 };
+        }
+        catch { return No("No answer from the device.", 502); }
+    }
+    static bool LanAddress(System.Net.IPAddress a)
+    {
+        if (System.Net.IPAddress.IsLoopback(a) || a.Equals(System.Net.IPAddress.Any) || a.Equals(System.Net.IPAddress.IPv6Any)) return false;
+        var b = a.GetAddressBytes();
+        if (a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+            return b[0] == 10 || (b[0] == 172 && b[1] >= 16 && b[1] <= 31) || (b[0] == 192 && b[1] == 168) || (b[0] == 169 && b[1] == 254);
+        return a.IsIPv6LinkLocal || (b[0] & 0xFE) == 0xFC;
+    }
+
     public static JsonObject State(Store store)
     {
         var id = store.ActiveId;

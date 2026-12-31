@@ -1417,5 +1417,7 @@
  "Another program is using port {0}, so other apps cannot connect.": "Outro programa está usando a porta {0}, então outros aplicativos não podem se conectar.",
  "That connection is no longer there.": "Essa conexão não existe mais.",
  "Remove a connection you no longer use first.": "Remova antes uma conexão que você não usa mais.",
- "Hide": "Ocultar"
+ "Hide": "Ocultar",
+ "Soldering iron": "Ferro de soldar",
+ "A Pinecil's tip temperature and power, and setting it from here.": "A temperatura da ponta e a potência de um Pinecil, e ajustá-la aqui."
 }

@@ -19,30 +19,49 @@
     $("pwKindHint").textContent = (P.KINDS[k] || {}).hint || "";
     $("pwScpi").hidden = !(k === "scpi" || k === "usbtmc"); $("pwBaudWrap").hidden = k !== "scpi";
     $("pwMeterOpts").hidden = k !== "meter";
+    $("pwHaOpts").hidden = k !== "plugha"; $("pwLanOpts").hidden = k !== "pluglan";
+  }
+  const HAK = "cs-plug-ha", HAF = ["Url", "Power", "Switch", "Volt", "Curr"];
+  try { const h = JSON.parse(localStorage.getItem(HAK) || "{}"); HAF.forEach(f => { if (h[f]) $("pwHa" + f).value = h[f]; }); if (h.Token) { $("pwHaToken").value = h.Token; $("pwHaKeep").checked = true; } if (h.Lan) $("pwLanHost").value = h.Lan; } catch (e) { }
+  document.querySelectorAll(".pw-origin").forEach(e => e.textContent = location.origin);
+  function keepPlug() {
+    const h = {}; HAF.forEach(f => h[f] = $("pwHa" + f).value.trim()); if ($("pwHaKeep").checked) h.Token = $("pwHaToken").value.trim(); h.Lan = $("pwLanHost").value.trim();
+    try { localStorage.setItem(HAK, JSON.stringify(h)); } catch (e) { }
   }
   $("pwKind").addEventListener("change", kindUi); kindUi();
   $("pwConnect").addEventListener("click", async () => {
     $("pwStatus").textContent = "Connecting…";
-    try { await P.connect($("pwKind").value, { profile: $("pwProf").value, baud: $("pwBaud").value, meterKind: $("pwMeterKind").value, volts: parseFloat($("pwSupplyV").value) || null }); }
+    const k = $("pwKind").value; if (k === "plugha" || k === "pluglan") keepPlug();
+    try { await P.connect(k, { profile: $("pwProf").value, baud: $("pwBaud").value, meterKind: $("pwMeterKind").value, volts: parseFloat($("pwSupplyV").value) || null,
+                               haUrl: $("pwHaUrl").value, haToken: $("pwHaToken").value, haPower: $("pwHaPower").value, haSwitch: $("pwHaSwitch").value, haVolt: $("pwHaVolt").value, haCurr: $("pwHaCurr").value,
+                               lanHost: $("pwLanHost").value }); }
     catch (e) { $("pwStatus").textContent = e.message || String(e); }
   });
   $("pwDisc").addEventListener("click", () => P.disconnect());
   $("pwSupplyV").addEventListener("change", () => { const d = P.device(); if (d && d.setSupply) d.setSupply(parseFloat($("pwSupplyV").value) || null); });
 
   P.onStatus((s) => {
-    const on = s.state === "on", d = P.device(), ctl = on && d && d.caps && d.caps.set;
+    const on = s.state === "on", d = P.device(), ctl = on && d && d.caps && (d.caps.set || d.caps.output);
+    plug = !!(on && d && d.caps && d.caps.plug);
+    document.querySelectorAll("#pwCtl .pw-set").forEach(e => e.hidden = !(on && d && d.caps.set));
+    graph.setUnit(plug ? "W" : "A", "V"); $("pwRunUnit").textContent = plug ? "W" : "A";
+    $("pwGTitle").textContent = plug ? "Power over time" : "Current over time";
+    $("pwGNote").textContent = plug ? "Orange: power from the wall in watts (left scale) · blue: mains voltage (right scale)." : "Orange: current (left scale) · blue: voltage (right scale).";
+    $("pwRun").disabled = !(on && d && d.caps.output) && !run;
     $("pwDot").textContent = on ? "connected" : s.state === "connecting" ? "connecting…" : "off"; $("pwDot").className = "pw-flag" + (on ? " on" : "");
     $("pwDisc").hidden = !on; $("pwConnect").innerHTML = on ? '<i class="fas fa-link"></i> Connect a different one' : '<i class="fas fa-link"></i> Connect';
     $("pwStatus").textContent = on ? "Connected: " + (s.name || "") + (s.message ? " — " + s.message : "") : (s.message || "");
-    $("pwCtl").hidden = !ctl; $("pwSafety").hidden = !ctl; $("pwAutoOnWrap").hidden = !(on && d && d.caps.output);
+    $("pwCtl").hidden = !ctl; $("pwSafety").hidden = !(on && d && d.caps.set); $("pwAutoOnWrap").hidden = !(on && d && d.caps.output);
     $("pwCap").disabled = !on;
     if (!on) { cur = null; render(); }
   });
 
-  let filled = false;
+  let filled = false, plug = false;
+  const main = (r) => plug ? (r.p != null && isFinite(r.p) ? r.p : NaN) : (r.i != null && isFinite(r.i) ? r.i : NaN);
   P.onReading((r) => {
     cur = r; all.push(r); if (all.length > 200000) all.splice(0, 50000);
-    graph.add(r.t, isFinite(r.i) ? r.i : NaN, r.v != null && isFinite(r.v) ? r.v : null);
+    graph.add(r.t, main(r), r.v != null && isFinite(r.v) ? r.v : null);
+    if (run) runSample(r);
     if (!filled && r.vset != null) { $("pwVset").value = r.vset; $("pwIset").value = r.iset; filled = true; }
     if (cap) capture(r);
     render();
@@ -50,7 +69,7 @@
   });
   function render() {
     const r = cur;
-    $("pwI").textContent = r && isFinite(r.i) ? B.fmt(r.i, "A") : "—";
+    $("pwI").textContent = r && r.i != null && isFinite(r.i) ? B.fmt(r.i, "A") : "—";
     $("pwV").textContent = r && r.v != null && isFinite(r.v) ? B.fmt(r.v, "V") : "—";
     $("pwP").textContent = r && r.p != null && isFinite(r.p) ? B.fmt(r.p, "W") : "—";
     const fl = [];
@@ -63,6 +82,10 @@
       if (r.vin != null) fl.push('<span class="pw-flag">Input ' + esc(B.fmt(r.vin, "V")) + "</span>");
       if (r.dp != null) fl.push('<span class="pw-flag">D+ ' + r.dp.toFixed(2) + " V · D− " + r.dn.toFixed(2) + " V</span>");
       if (r.temp != null) fl.push('<span class="pw-flag">' + r.temp.toFixed(1) + " °C</span>");
+      if (r.mah != null) fl.push('<span class="pw-flag">' + r.mah + " mAh" + (r.wh != null ? " · " + r.wh.toFixed(2) + " Wh" : "") + "</span>");
+      if (r.ohm != null && r.ohm > 0) fl.push('<span class="pw-flag">Load ' + r.ohm.toFixed(1) + " Ω</span>");
+      if (r.hz != null && r.hz > 0) fl.push('<span class="pw-flag">' + r.hz.toFixed(1) + " Hz" + (r.pf != null ? " · PF " + r.pf.toFixed(2) : "") + "</span>");
+      if (r.plug) fl.push('<span class="pw-flag">Smart plug · from the wall</span>');
     }
     $("pwFlags").innerHTML = fl.join("");
     const ob = $("pwOut"); if (r && r.on != null) { ob.classList.toggle("on", !!r.on); ob.innerHTML = '<i class="fas fa-power-off"></i> Output ' + (r.on ? "on" : "off"); }
@@ -86,6 +109,40 @@
     const d = P.device(); if (!d || !d.caps.output) return;
     const want = !(cur && cur.on);
     try { await d.output(want); } catch (e) { $("pwStatus").textContent = e.message; }
+  });
+
+  let run = null;
+  function runSample(r) { const c = run && run.cur; if (!c) return; const x = main(r); if (isFinite(x)) { c.n++; c.sum += x; c.peak = Math.max(c.peak, x); c.last = x; } }
+  const sleepRun = (ms) => new Promise(z => { const t0 = Date.now(); const it = setInterval(() => { if (!run || run.stop || Date.now() - t0 >= ms) { clearInterval(it); z(); } }, 100); });
+  function runRows() {
+    const u = run.unit, f = (x) => isFinite(x) ? B.fmt(x, u) : "—";
+    $("pwRunRows").innerHTML = run.done.map((c, k) => `<tr><td>${k + 1}</td><td>${c.ok == null ? "…" : c.ok ? '<span class="pw-flag on">Yes</span>' : '<span class="pw-flag bad">No</span>'}</td><td>${f(c.peak)}</td><td>${f(c.n ? c.sum / c.n : NaN)}</td><td>${f(c.last)}</td><td class="text-muted">${new Date(c.t).toLocaleTimeString()}</td></tr>`).join("");
+    const fin = run.done.filter(c => c.ok != null), bad = fin.filter(c => !c.ok).length;
+    $("pwRunSum").textContent = fin.length ? (bad ? bad + " of " + fin.length + " starts didn't draw power" : "All " + fin.length + " starts drew power") : "";
+    $("pwRunRes").hidden = !run.done.length;
+  }
+  $("pwRun").addEventListener("click", async () => {
+    if (run) { run.stop = true; $("pwRunMsg").textContent = "Stopping after this step…"; return; }
+    const d = P.device(); if (!d || !d.caps.output) return;
+    const n = Math.max(1, Math.min(500, parseInt($("pwRunN").value) || 1)), on = Math.max(2, Math.min(86400, +$("pwRunOn").value || 30)), off = Math.max(1, Math.min(3600, +$("pwRunOff").value || 5));
+    const minSet = parseFloat(String($("pwRunMin").value).replace(",", "."));
+    run = { stop: false, done: [], cur: null, unit: plug ? "W" : "A", min: isFinite(minSet) ? minSet : (plug ? 3 : 0.05), dev: d.name };
+    $("pwRun").innerHTML = '<i class="fas fa-stop"></i> Stop'; $("pwRunRows").innerHTML = "";
+    try {
+      for (let k = 0; k < n && !run.stop; k++) {
+        $("pwRunMsg").textContent = "Start " + (k + 1) + " of " + n + ": off for " + off + " s…";
+        await d.output(false); await sleepRun(off * 1000); if (run.stop) break;
+        run.cur = { t: Date.now(), n: 0, sum: 0, peak: -Infinity, last: NaN, ok: null }; run.done.push(run.cur); runRows();
+        $("pwRunMsg").textContent = "Start " + (k + 1) + " of " + n + ": on for " + on + " s…";
+        await d.output(true); await sleepRun(on * 1000);
+        run.cur.ok = isFinite(run.cur.peak) && run.cur.peak >= run.min; run.cur = null; runRows();
+      }
+      $("pwRunMsg").textContent = run.stop ? "Stopped." : "Finished. The output is left on.";
+    } catch (e) { $("pwRunMsg").textContent = (e && e.message) || "The test run stopped."; }
+    const r0 = run; run = null; $("pwRun").innerHTML = '<i class="fas fa-play"></i> Start the test run';
+    $("pwRunCsv").onclick = () => B.csv("test-run-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".csv",
+      [["start", "time", "started", "peak " + r0.unit, "average " + r0.unit, "last " + r0.unit]].concat(r0.done.map((c, k) => [k + 1, new Date(c.t).toISOString(), c.ok, isFinite(c.peak) ? c.peak : "", c.n ? c.sum / c.n : "", isFinite(c.last) ? c.last : ""])));
+    const d2 = P.device(); $("pwRun").disabled = !(d2 && d2.caps.output);
   });
 
   $("pwCap").addEventListener("click", async () => {
