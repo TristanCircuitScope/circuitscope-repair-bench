@@ -63,6 +63,14 @@ public sealed class Actions(Store store, Live live, Obs obs, Marks marks)
                     store.Timer(id, what == "timer" ? "toggle" : "reset", 0);
                     Push();
                     return null;
+                case "stepnext" or "stepback":
+                    if (store.ActiveId is not long now) return Fail("Open a repair first.");
+                    if (store.StepBeside(now, what == "stepnext" ? 1 : -1) is not { } step) return null;
+                    var before = store.Like(store.RepairRow(now)!.Status);
+                    store.Update(now, new JsonObject { ["status"] = step });
+                    if (store.RepairRow(now) is { } moved && store.Like(moved.Status) != before) marks.Status(moved);
+                    Push();
+                    return null;
                 case "shot" or "shotclean":
                     if (store.ActiveId is not long r) return Fail("Open a repair first, so the picture has somewhere to go.");
                     var (png, _) = await obs.Shot(what == "shot");

@@ -245,7 +245,8 @@ public sealed partial class Store
             var pick = folder;
             for (var i = 2; Directory.Exists(Path.Combine(Root, "Repairs", pick)); i++) pick = folder + " " + i;
             Directory.CreateDirectory(Path.Combine(Root, "Repairs", pick));
-            var status = Statuses.Contains((string?)body["status"]) ? (string)body["status"]! : "booked";
+            var steps = Steps();
+            var status = steps.Any(s => s.Id == (string?)body["status"]) ? (string)body["status"]! : steps.First(s => !s.Off).Id;
             var id = Insert("INSERT INTO repairs(number,status,customer_id,folder,data,created,updated) VALUES($n,$s,$c,$f,$d,$t,$t)",
                 ("$n", number), ("$s", status), ("$c", Customer((long?)body["customerId"]) == null ? null : (long?)body["customerId"]), ("$f", pick), ("$d", d.ToJsonString()), ("$t", Now()));
             WriteRepairFile(id);
@@ -266,14 +267,15 @@ public sealed partial class Store
             var number = body.ContainsKey("number") ? Cut((string?)body["number"], 40) : r.Number;
             if (number == "") return "A repair needs a number.";
             if (NumberTaken(number, id)) return $"{number} is already used by another repair.";
-            var status = Statuses.Contains((string?)body["status"]) ? (string)body["status"]! : r.Status;
-            bool Done(string x) => x is "complete" or "collected" or "unrepairable";
-            if (Done(status) && !Done(r.Status)) { merged["finished"] = Now(); StopTimer(merged); }
-            else if (!Done(status)) merged.Remove("finished");
+            var status = Steps().Any(s => s.Id == (string?)body["status"]) ? (string)body["status"]! : r.Status;
+            var done = Done(Like(status));
+            if (done && !Done(Like(r.Status))) { merged["finished"] = Now(); StopTimer(merged); }
+            else if (!done) merged.Remove("finished");
             var cust = body.ContainsKey("customerId") ? (long?)body["customerId"] : r.CustomerId;
             Run("UPDATE repairs SET number=$n,status=$s,customer_id=$c,data=$d,updated=$t WHERE id=$i",
                 ("$n", number), ("$s", status), ("$c", Customer(cust) == null ? null : cust), ("$d", CleanRepair(merged).ToJsonString()), ("$t", Now()), ("$i", id));
             WriteRepairFile(id);
+            if (status != r.Status) ShowStep(id, status);
             return null;
         }
     }

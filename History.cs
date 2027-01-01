@@ -37,7 +37,7 @@ public sealed partial class Store
                 foreach (var (w, v) in Points(e))
                 {
                     if (w.Trim() == "" || v.Trim() == "") continue;
-                    list.Add(new JsonObject { ["w"] = w.Trim(), ["r"] = v.Trim(), ["id"] = r.Id, ["n"] = r.Number, ["at"] = (string?)e["at"], ["fixed"] = r.Status is "complete" or "collected" });
+                    list.Add(new JsonObject { ["w"] = w.Trim(), ["r"] = v.Trim(), ["id"] = r.Id, ["n"] = r.Number, ["at"] = (string?)e["at"], ["fixed"] = Like(r.Status) is "complete" or "collected" });
                     if (list.Count >= 1500) return list;
                 }
         }

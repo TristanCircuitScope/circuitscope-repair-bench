@@ -1,6 +1,11 @@
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e};
-const STATUS={booked:'Booked in',diagnosing:'Diagnosing',approval:'Waiting for approval',waiting:'Waiting for parts',repairing:'Repairing',testing:'Testing',complete:'Complete',collected:'Collected',unrepairable:'Not repairable'};
+const STATUS0={booked:'Booked in',diagnosing:'Diagnosing',approval:'Waiting for approval',waiting:'Waiting for parts',repairing:'Repairing',testing:'Testing',complete:'Complete',collected:'Collected',unrepairable:'Not repairable'};
+const STATUS={},STEP={};let stepKey='';
+function setSteps(L){const k=JSON.stringify(L||[]);if(k==stepKey)return false;stepKey=k;for(const o of [STATUS,STEP])for(const x in o)delete o[x];for(const s of L?.length?L:Object.keys(STATUS0).map(id=>({id,like:id,name:''}))){STATUS[s.id]=s.name||STATUS0[s.id];STEP[s.id]=s}return true}
+setSteps(window.UIP?.steps);
+const base=s=>STEP[s]?.like||(STATUS0[s]?s:'repairing'),isDone=s=>['complete','collected'].includes(base(s));
+const stepOpts=(now,all)=>Object.keys(STATUS).filter(k=>all||!STEP[k].off||k==now).map(k=>{const o=new Option(STATUS[k],k,false,k==now);if(STEP[k].name)o.translate=false;return o});
 const TOOLS={reading:'Reading',meter:'Meter',power:'Current',controller:'Controller',scope:'Oscilloscope',flash:'Flash',emmc:'eMMC',microscope:'Microscope',thermal:'Thermal',note:'Note',ps5:'PS5',ps4:'PS4',ps3:'PS3',xbox:'Xbox',x360:'Xbox 360',uart:'UART'};
 const when=s=>new Date(s).toLocaleString(window.UILOCALE||[],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const day=s=>new Date(s).toLocaleDateString(window.UILOCALE||[],{day:'numeric',month:'short',year:'numeric'});
@@ -17,10 +22,10 @@ const run=f=>async(...a)=>{const b=a[0]?.currentTarget;if(b?.tagName=='BUTTON')b
 function sure(text,go){const b=el('button',{type:'button',className:'btn btn-sm btn-outline-secondary',textContent:text});let t;b.onclick=run(async()=>{if(b.dataset.ask){clearTimeout(t);delete b.dataset.ask;b.textContent=text;await go();return}b.dataset.ask=1;b.textContent='Sure?';t=setTimeout(()=>{delete b.dataset.ask;b.textContent=text},window.UI?.stay?15000:4000)});return b}
 const field=(label,node,cls)=>{const l=el('label',{className:cls||''},label);node.classList.add(node.tagName=='SELECT'?'form-select':'form-control','form-control-sm');l.append(node);return l};
 const own=(t,p={})=>el('span',{...p,textContent:t,translate:false});
-const badge=s=>el('span',{className:'rb-badge '+s,textContent:STATUS[s]||s});
+const badge=s=>el('span',{className:'rb-badge '+base(s),textContent:STATUS[s]||STATUS0[base(s)],translate:!STEP[s]?.name});
 const later=(f,ms)=>{let t;const g=(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)};g.now=(...a)=>{clearTimeout(t);return f(...a)};return g};
 const Hub={fn:{},on(t,f){(this.fn[t]??=[]).push(f);if(t=='state'&&this.last)f(this.last);if(!this.up)this.open()},
- give(m){if(m.type=='state')this.last=m.data;for(const g of this.fn[m.type]||[])g(m.data)},
+ give(m){if(m.type=='state'){this.last=m.data;if(m.data.steps&&setSteps(m.data.steps))setTimeout(()=>dispatchEvent(new Event('rb-steps')))}for(const g of this.fn[m.type]||[])g(m.data)},
  open(){this.up=true;const w=this.ws=new WebSocket(location.origin.replace('http','ws')+'/api/events');let ok=false;w.onopen=()=>{ok=true;this.bad=0};w.onmessage=e=>this.give(JSON.parse(e.data));w.onclose=()=>{if(!this.up)return;if(!ok)this.bad=(this.bad||0)+1;if(this.bad>1)api('state').then(d=>this.give({type:'state',data:d})).catch(()=>{});setTimeout(()=>this.up&&this.open(),ok?700:3000)}},
  close(){this.up=false;this.ws?.close()}};
 addEventListener('pagehide',()=>Hub.close());addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

@@ -1,5 +1,14 @@
 # Changes
 
+## 1.4.0, 1 January 2027
+
+**Your own repair steps**
+- Add steps to a repair, such as Waiting on donor board, and rename, reorder or hide the ones that are there. Press the list button beside the status on a repair, or Edit steps in the OBS dock, on Stream under the overlay words, or in Setup.
+- Each step can have its own words and badge on the ticket, and can switch the overlay to a view when a repair reaches it.
+- The OBS dock has buttons for the next and previous step, and hotkeys can do the same.
+- Steps you add count as waiting, being worked on, finished and so on, so timers, finished dates, the stream summary and connected apps keep working.
+- Connected apps see the same statuses as before, and can also read the name of the step.
+
 ## 1.3.0, 31 December 2026
 
 **New tool: Board viewer**

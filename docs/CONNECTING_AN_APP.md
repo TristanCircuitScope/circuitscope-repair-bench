@@ -90,7 +90,8 @@ Each connection sees only the repairs it sent.
   "api": 1,
   "name": "BENCH-PC",
   "connection": "Verkly",
-  "statuses": ["booked", "diagnosing", "approval", "waiting", "repairing", "testing", "complete", "collected", "unrepairable"]
+  "statuses": ["booked", "diagnosing", "approval", "waiting", "repairing", "testing", "complete", "collected", "unrepairable"],
+  "steps": [{ "name": "Booked in", "status": "booked" }, { "name": "Waiting on donor board", "status": "waiting" }]
 }
 ```
 
@@ -145,6 +146,7 @@ If the repairer deleted it, you get `410`. To make a new repair in its place, se
   "number": "RB-0031",
   "deleted": false,
   "status": "complete",
+  "step": "Complete",
   "on_bench": false,
   "created": "2026-12-30T09:00:00.0000000Z",
   "updated": "2026-12-30T11:42:10.0000000Z",
@@ -176,6 +178,7 @@ If the repairer deleted it, you get `410`. To make a new repair in its place, se
 ```
 
 - `status` is one of the names listed by `GET /v1`.
+- `step` is the name the repairer gave that step, for showing to people. Repairers can add and rename steps, and each one always maps to one of the statuses. Added in 1.4.0.
 - `seconds` is the time on the bench, and keeps counting while the timer runs.
 - `quote` is `null`, or has `status` (`sent`, `approved` or `declined`), `total`, `by`, `at` and `decided`.
 - `results`, and the photos in `files`, are only those the repairer ticked **In report**. PDF reports are always included.

@@ -80,11 +80,11 @@ function card(S0,id){
  const head=(t,y,end)=>{const w=tx(c,S,'card_head',S.head,()=>{one(c,t,60,y,end-140,56,800);return c.measureText(t).width});c.fillStyle=S.line;c.fillRect(90+w,y-16,end-90-w,3)};
  const done=id=='complete'||all&&!!S.finished,col=done?S.ok:S.accent;
  const badge=()=>{
- head(S.w_status,y+55,770);box(800,y,345,80,40,col);c.textAlign='center';tx(c,S,'card_badge',S.pilltext,()=>one(c,done?S.w_comp:S.w_prog,972,y+57,310,46,800));c.textAlign='left';
+ head(S.w_status,y+55,770);box(800,y,345,80,40,col);c.textAlign='center';tx(c,S,'card_badge',S.pilltext,()=>one(c,S.badge&&done==!!S.badgeDone?S.badge:done?S.w_comp:S.w_prog,972,y+57,310,46,800));c.textAlign='left';
  y+=115;box(55,y,1090,150,28,S.tx_card_statusbox_c||S.dark);c.strokeStyle=col;c.lineWidth=8;c.lineCap='round';c.beginPath();c.arc(140,y+75,42,0,7);c.stroke();c.beginPath();
  if(done){c.moveTo(120,y+76);c.lineTo(136,y+92);c.lineTo(164,y+60)}else{c.moveTo(140,y+52);c.lineTo(140,y+77);c.lineTo(158,y+88)}c.stroke();
  c.fillStyle=S.boxlabel;c.fillRect(222,y+35,3,80);
- tx(c,S,'card_status',S.boxtext,()=>one(c,done?S.w_complete:S.statusText||(id=='update'?S.w_bench:S.w_await),265,y+101,850,76,800));
+ tx(c,S,'card_status',S.boxtext,()=>one(c,done?S.doneText||S.w_complete:S.statusText||(id=='update'?S.w_bench:S.w_await),265,y+101,850,76,800));
  };
  for(const [type,title,lines] of blocks){
   if(type=='status'){badge();y+=195;continue}
@@ -116,7 +116,7 @@ function drawFrame(c,W,H,S0,id,p){
   const bw=bW/bk,done=id=='complete'||S.finished,put=(k,col,t,x,max,s)=>tx(c,B,'bar_'+k,col,()=>one(c,t,x,50+s*HZ*.345,max,s,800));
   c.globalAlpha=B.alpha/100;if(+B.shadow){c.shadowColor=B.shadowcol;c.shadowBlur=B.shadow*.6}const be=B.edge*.43;frame(c,bw,100,26,be,Math.max(3,26-be*.8),B,'dark','card');c.shadowColor='transparent';drawPat(c,B,'card',be,be,bw-2*be,100-2*be,Math.max(3,26-be*.8)*R);c.globalAlpha=B.boxalpha/100;
   const nw=tall?170:210,pw=tall?200:270;B.tx_bar_box_c?rr(c,16,16,nw,68,16,B.tx_bar_box_c):rrf(c,16,16,nw,68,16,B,'dark');rr(c,bw-pw-16,20,pw,60,30,done?B.ok:B.accent);c.globalAlpha=1;
-  c.textAlign='center';put('number',B.boxtext,S.number,16+nw/2,nw-20,44);put('badge',B.pilltext,done?S.w_comp:S.w_prog,bw-16-pw/2,pw-30,36);
+  c.textAlign='center';put('number',B.boxtext,S.number,16+nw/2,nw-20,44);put('badge',B.pilltext,S.badge&&!!done==!!S.badgeDone?S.badge:done?S.w_comp:S.w_prog,bw-16-pw/2,pw-30,36);
   c.textAlign='left';put('text',B.head,S.barText||[S.device,S.issue].filter(x=>x&&x.trim()).join('  |  '),nw+(tall?32:40),Math.max(60,bw-pw-nw-(tall?64:80)),42);c.restore()}
  if(!id||p<=0||S.layer=='bar')return;
  const k=cached(S,id),[v,h]=S.pos=='centre'?['centre','centre']:S.pos.split('-');

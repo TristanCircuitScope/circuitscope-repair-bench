@@ -50,7 +50,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
     public static JsonObject State(Store store)
     {
         var id = store.ActiveId;
-        return new JsonObject { ["build"] = typeof(Store).Module.ModuleVersionId.ToString("N"), ["active"] = id is long i ? store.Repair(i) : null, ["shop"] = store.Setting("shop")?.DeepClone() ?? new JsonObject(), ["overlay"] = store.Setting("overlay")?.DeepClone() ?? new JsonObject(), ["summary"] = Marks.Wanted(store) ? Marks.Summary(store) : null };
+        return new JsonObject { ["build"] = typeof(Store).Module.ModuleVersionId.ToString("N"), ["active"] = id is long i ? store.Repair(i) : null, ["shop"] = store.Setting("shop")?.DeepClone() ?? new JsonObject(), ["overlay"] = store.Setting("overlay")?.DeepClone() ?? new JsonObject(), ["steps"] = store.StepsJson(), ["summary"] = Marks.Wanted(store) ? Marks.Summary(store) : null };
     }
 
     void Push() => live.Send("state", State(store));
@@ -103,7 +103,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
     {
         var was = store.RepairRow(id)?.Status;
         if (store.Update(id, body) is string e) return No(e);
-        if (store.RepairRow(id) is { } r && r.Status != was) marks.Status(r);
+        if (store.RepairRow(id) is { } r && store.Like(r.Status) != store.Like(was ?? "")) marks.Status(r);
         if (store.ActiveId == id) Push();
         return Ok2();
     }
@@ -220,7 +220,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
         var codes = new[] { BuiltIn, LangDir }.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, "*.json")).Select(f => Path.GetFileNameWithoutExtension(f).ToLowerInvariant())
             .Where(c => c != "en" && IsCode(c)).Distinct().Order();
         var langs = new JsonArray([.. codes.Select(c => Language(c) is { } l ? new JsonObject { ["code"] = c, ["name"] = Text(l["_name"]) ?? c } : null).Where(x => x != null)]);
-        return Content("window.UIP=" + new JsonObject { ["prefs"] = store.Setting("ui")?.DeepClone(), ["langs"] = langs }.ToJsonString() + ";", "text/javascript; charset=utf-8");
+        return Content("window.UIP=" + new JsonObject { ["prefs"] = store.Setting("ui")?.DeepClone(), ["langs"] = langs, ["steps"] = store.StepsJson() }.ToJsonString() + ";", "text/javascript; charset=utf-8");
     }
 
     [HttpGet("~/ui/lang/{code}.js")]

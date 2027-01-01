@@ -63,7 +63,7 @@ public sealed class Bot(Store store, Live live, Social social, ObsLink link, Upd
         return null;
     }
 
-    static string Status(string s) => s switch { "booked" => "booked in", "diagnosing" => "being diagnosed", "approval" => "waiting for approval", "waiting" => "waiting for parts", "repairing" => "being repaired", "testing" => "being tested", "complete" => "complete", "collected" => "collected", "unrepairable" => "not repairable", _ => s };
+    string Status(string s) => store.StepOf(s).Name is { Length: > 0 } own ? own : s switch { "booked" => "booked in", "diagnosing" => "being diagnosed", "approval" => "waiting for approval", "waiting" => "waiting for parts", "repairing" => "being repaired", "testing" => "being tested", "complete" => "complete", "collected" => "collected", "unrepairable" => "not repairable", _ => s };
 
     public string Fill(string text, string user)
     {

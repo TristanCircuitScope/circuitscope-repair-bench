@@ -104,7 +104,7 @@ public sealed partial class Store
                 if (here.Count == 0 || here.ToJsonString() == (string?)sent["charges"]) change["charges"] = charges.DeepClone(); else if (here.ToJsonString() != rows) kept.Add("charges");
                 sent["charges"] = rows;
             }
-            if (status != null && status != (string?)sent["status"]) { sent["status"] = status; if (status != row.Status) change["status"] = status; }
+            if (status != null && status != (string?)sent["status"]) { sent["status"] = status; if (status != Like(row.Status)) change["status"] = status; }
             if (who != null)
             {
                 if (Customer(row.CustomerId) is { } person)
@@ -288,7 +288,7 @@ public sealed partial class Connect(Store store, Live live, Marks marks, ILogger
         if (p[0] != "v1") throw new Refused(404, "not_found", "There is nothing at that address.");
         if (p.Length == 1 && how == "GET")
         {
-            await Say(x, 200, new JsonObject { ["app"] = "CircuitScope OBS Repair Bench", ["version"] = Updates.Current.ToString(3), ["api"] = 1, ["name"] = Environment.MachineName, ["connection"] = NameOf(app), ["statuses"] = new JsonArray([.. Store.Statuses.Select(s => JsonValue.Create(s))]) });
+            await Say(x, 200, new JsonObject { ["app"] = "CircuitScope OBS Repair Bench", ["version"] = Updates.Current.ToString(3), ["api"] = 1, ["name"] = Environment.MachineName, ["connection"] = NameOf(app), ["statuses"] = new JsonArray([.. Store.Statuses.Select(s => JsonValue.Create(s))]), ["steps"] = new JsonArray([.. store.Steps().Where(s => !s.Off).Select(s => (JsonNode)new JsonObject { ["name"] = Named(s), ["status"] = s.Like })]) });
             return;
         }
         if (p.Length < 2 || p[1] != "repairs") throw new Refused(404, "not_found", "There is nothing at that address.");
@@ -373,7 +373,7 @@ public sealed partial class Connect(Store store, Live live, Marks marks, ILogger
         var secs = r["timer"] is JsonObject t ? (long?)t["secs"] ?? 0 : 0;
         if ((string?)(r["timer"] as JsonObject)?["since"] is { } start) secs += Math.Max(0, (long)(DateTime.UtcNow - DateTime.Parse(start, null, System.Globalization.DateTimeStyles.RoundtripKind).ToUniversalTime()).TotalSeconds);
         var mine = (l.Sent["files"] as JsonArray ?? []).Select(f => (long)f!).ToHashSet();
-        var o = new JsonObject { ["ref"] = l.Ref, ["number"] = row.Number, ["deleted"] = false, ["status"] = row.Status, ["on_bench"] = store.ActiveId == row.Id, ["created"] = row.Created, ["updated"] = row.Updated, ["finished"] = r["finished"]?.DeepClone(), ["seconds"] = secs };
+        var o = new JsonObject { ["ref"] = l.Ref, ["number"] = row.Number, ["deleted"] = false, ["status"] = store.Like(row.Status), ["step"] = Named(store.StepOf(row.Status)), ["on_bench"] = store.ActiveId == row.Id, ["created"] = row.Created, ["updated"] = row.Updated, ["finished"] = r["finished"]?.DeepClone(), ["seconds"] = secs };
         foreach (var f in new[] { "device", "model", "serial", "issue", "diagnosis", "work", "result", "warranty" }) o[f] = (string?)r[f] ?? "";
         o["parts"] = r["parts"]?.DeepClone() ?? new JsonArray();
         o["charges"] = r["charges"]?.DeepClone() ?? new JsonArray();
@@ -383,6 +383,8 @@ public sealed partial class Connect(Store store, Live live, Marks marks, ILogger
         o["open"] = $"http://localhost:47800/repair/{row.Id}";
         return o;
     }
+
+    static string Named(Step s) => s.Name != "" ? s.Name : s.Like switch { "booked" => "Booked in", "diagnosing" => "Diagnosing", "approval" => "Waiting for approval", "waiting" => "Waiting for parts", "repairing" => "Repairing", "testing" => "Testing", "complete" => "Complete", "collected" => "Collected", _ => "Not repairable" };
 
     static bool Shared(JsonObject f) => (string)f["kind"]! == "report" || (string)f["kind"]! is "photo" or "screenshot" && (bool)f["inReport"]!;
 

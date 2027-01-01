@@ -95,9 +95,10 @@ public sealed class Marks(Store store, Live live, Obs obs)
 
     public void Status(Store.RepairInfo r)
     {
-        if (r.Status is not ("complete" or "unrepairable") || link?.Streaming != true && link?.Recording != true) return;
+        var like = store.Like(r.Status);
+        if (like is not ("complete" or "unrepairable") || link?.Streaming != true && link?.Recording != true) return;
         var d = (JsonObject)JsonNode.Parse(r.Data)!;
-        _ = Quiet($"{(string?)d["device"]}: {(r.Status == "complete" ? "fixed" : "not repairable")}");
+        _ = Quiet($"{(string?)d["device"]}: {(like == "complete" ? "fixed" : "not repairable")}");
     }
 
     ObsLink? link;
@@ -126,7 +127,7 @@ public sealed class Marks(Store store, Live live, Obs obs)
         {
             if (store.RepairRow(id) is not { Deleted: false } r) continue;
             var d = (JsonObject)JsonNode.Parse(r.Data)!;
-            rows.Add(new JsonObject { ["n"] = r.Number, ["d"] = string.Join(' ', new[] { (string?)d["device"], (string?)d["model"] }.Where(x => !string.IsNullOrWhiteSpace(x))), ["s"] = r.Status, ["f"] = (string?)d["issue"] });
+            rows.Add(new JsonObject { ["n"] = r.Number, ["d"] = string.Join(' ', new[] { (string?)d["device"], (string?)d["model"] }.Where(x => !string.IsNullOrWhiteSpace(x))), ["s"] = store.Like(r.Status), ["t"] = store.StepOf(r.Status).Name, ["f"] = (string?)d["issue"] });
             if (d["timer"] is JsonObject tm)
             {
                 secs += (long?)tm["secs"] ?? 0;
