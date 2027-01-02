@@ -1,7 +1,7 @@
 Unicode true
 !include MUI2.nsh
 !define N "CircuitScope OBS Repair Bench"
-!define V "1.4.0"
+!define V "1.5.0"
 !define K "Software\Microsoft\Windows\CurrentVersion\Uninstall\CircuitScopeRepairBench"
 Name "${N}"
 OutFile "..\out\Repair-Bench-Setup-${V}.exe"

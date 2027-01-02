@@ -7,8 +7,8 @@
     <button class="btn btn-outline-secondary push" id="scan"><i class="fas fa-qrcode"></i> Scan a label</button><button class="btn btn-outline-secondary" id="csv"><i class="fas fa-file-export"></i> Export</button>
     <button class="btn btn-primary" id="add"><i class="fas fa-plus"></i> New repair</button>
   </div>
-  <div class="rb-card rb-list"><table class="rb-table"><thead><tr><th>Number</th><th>Device</th><th>Customer</th><th>Fault</th><th>Status</th><th>Results</th><th>Updated</th></tr></thead><tbody id="rows"></tbody></table><div class="rb-empty" id="none" hidden></div></div>
+  <div class="rb-card rb-list"><table class="rb-table"><thead><tr><th>Number</th><th>Device</th><th>Customer</th><th>Fault</th><th>Status</th><th>Due</th><th>Updated</th><th><span class="visually-hidden">Today's queue</span></th></tr></thead><tbody id="rows"></tbody></table><div class="rb-empty" id="none" hidden></div></div>
 </div>
 <dialog class="rb-dlg" id="exp"></dialog>
 <dialog class="rb-dlg" id="dlg"><form id="f"><h2>New repair</h2><div class="rb-form" id="ff"></div><div class="rb-acts" style="justify-content:flex-end;margin-top:1rem"><button type="button" class="btn btn-secondary" id="no">Cancel</button><button class="btn btn-primary">Start repair</button></div></form></dialog>
-@section Scripts { <script src="/lib/qr/jsQR.js?v=@RepairBench.ApiController.Build"></script><script src="/js/readings.js?v=@RepairBench.ApiController.Build"></script><script src="/js/repairs.js?v=@RepairBench.ApiController.Build"></script> }
+@section Scripts { <script src="/lib/qr/jsQR.js?v=@RepairBench.ApiController.Build"></script><script src="/js/readings.js?v=@RepairBench.ApiController.Build"></script><script src="/js/people.js?v=@RepairBench.ApiController.Build"></script><script src="/js/repairs.js?v=@RepairBench.ApiController.Build"></script> }

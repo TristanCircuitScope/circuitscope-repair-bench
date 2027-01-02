@@ -1,185 +1,338 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
+
 namespace XzzPcb;
 
-/// <summary>Turns the loose outline pieces into closed board loops (joins arcs/lines, fills pockets that contain parts).</summary>
 public static class OutlineBuilder
 {
-    private const double Tol = 20000;            // 20 µm in file units
-    private const double Tol2 = Tol * Tol;
+    private const double Tol = 20000.0;
 
-    private static double D2(Pt a, Pt b) => (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y);
-    private static bool Closed(List<Pt> l, int minCount) => l.Count > minCount && D2(l[0], l[^1]) <= Tol2;
+    private const double Tol2 = 400000000.0;
+
+    private static double D2(Pt a, Pt b)
+    {
+        return (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y);
+    }
+
+    private static bool Closed(List<Pt> l, int minCount)
+    {
+        if (l.Count > minCount)
+        {
+            return D2(l[0], l[l.Count - 1]) <= 400000000.0;
+        }
+        return false;
+    }
 
     private static double Area(List<Pt> l)
     {
-        double a = 0;
-        for (int i = 0; i < l.Count - 1; i++) a += l[i].X * l[i + 1].Y - l[i + 1].X * l[i].Y;
-        return Math.Abs(a / 2);
+        double num = 0.0;
+        for (int i = 0; i < l.Count - 1; i++)
+        {
+            num += l[i].X * l[i + 1].Y - l[i + 1].X * l[i].Y;
+        }
+        return Math.Abs(num / 2.0);
     }
 
     private static bool Inside(Pt p, List<Pt> l)
     {
-        bool c = false;
-        for (int i = 0, j = l.Count - 1; i < l.Count; j = i++)
+        bool flag = false;
+        int num = 0;
+        int index = l.Count - 1;
+        while (num < l.Count)
         {
-            var a = l[i]; var b = l[j];
-            if ((a.Y > p.Y) != (b.Y > p.Y) && p.X < (b.X - a.X) * (p.Y - a.Y) / (b.Y - a.Y) + a.X) c = !c;
+            Pt pt = l[num];
+            Pt pt2 = l[index];
+            if (pt.Y > p.Y != pt2.Y > p.Y && p.X < (pt2.X - pt.X) * (p.Y - pt.Y) / (pt2.Y - pt.Y) + pt.X)
+            {
+                flag = !flag;
+            }
+            index = num++;
         }
-        return c;
+        return flag;
     }
 
-    /// <summary>Closed loops of the board outline (no join lines between them).</summary>
     public static List<List<Pt>> BuildLoops(XzzBoard board, bool includeInner = false, bool fillCutouts = true)
     {
-        var pins = new List<Pt>();
-        foreach (var part in board.Parts) foreach (var pin in part.Pins) pins.Add(new Pt(pin.X, pin.Y));
-        return BuildLoops(board.OutlinePieces, includeInner, pins, fillCutouts);
+        List<Pt> list = new List<Pt>();
+        foreach (XzzPart part in board.Parts)
+        {
+            foreach (XzzPin pin in part.Pins)
+            {
+                list.Add(new Pt(pin.X, pin.Y));
+            }
+        }
+        return BuildLoops(board.OutlinePieces, includeInner, list, fillCutouts);
     }
 
     public static List<List<Pt>> BuildLoops(List<List<Pt>> items, bool includeInner, List<Pt> pins, bool fillCutouts)
     {
-        var rest = items.Select(i => i.ToList()).ToList();
-        var loops = new List<List<Pt>>();
-        if (rest.Count == 0) return loops;
-
-        // chain pieces: always continue with the nearest free end; new loop when the gap > 20 µm
-        var cur = rest[0].ToList(); rest.RemoveAt(0);
-        while (rest.Count > 0)
+        List<List<Pt>> list = items.Select((List<Pt> source) => source.ToList()).ToList();
+        List<List<Pt>> loops = new List<List<Pt>>();
+        if (list.Count == 0)
         {
-            var e = cur[^1];
-            int bk = 0, bf = 0; double bd = double.PositiveInfinity;
-            for (int i = 0; i < rest.Count; i++)
-            {
-                var it = rest[i];
-                double d0 = D2(e, it[0]), d1 = D2(e, it[^1]);
-                if (d0 < bd) { bd = d0; bk = i; bf = 0; }
-                if (d1 < bd) { bd = d1; bk = i; bf = 1; }
-            }
-            var piece = rest[bk]; rest.RemoveAt(bk);
-            if (bf == 1) piece.Reverse();
-            if (bd > Tol2) { loops.Add(cur); cur = piece.ToList(); }
-            else cur.AddRange(piece);
+            return loops;
         }
-        loops.Add(cur);
-
-        if (fillCutouts && pins.Count > 0) FillPartCutouts(loops, pins);
-
+        List<Pt> list2 = list[0].ToList();
+        list.RemoveAt(0);
+        while (list.Count > 0)
+        {
+            List<Pt> list3 = list2;
+            Pt a = list3[list3.Count - 1];
+            int index = 0;
+            int num = 0;
+            double num2 = double.PositiveInfinity;
+            for (int num3 = 0; num3 < list.Count; num3++)
+            {
+                List<Pt> list4 = list[num3];
+                double num4 = D2(a, list4[0]);
+                double num5 = D2(a, list4[list4.Count - 1]);
+                if (num4 < num2)
+                {
+                    num2 = num4;
+                    index = num3;
+                    num = 0;
+                }
+                if (num5 < num2)
+                {
+                    num2 = num5;
+                    index = num3;
+                    num = 1;
+                }
+            }
+            List<Pt> list5 = list[index];
+            list.RemoveAt(index);
+            if (num == 1)
+            {
+                list5.Reverse();
+            }
+            if (num2 > 400000000.0)
+            {
+                loops.Add(list2);
+                list2 = list5.ToList();
+            }
+            else
+            {
+                list2.AddRange(list5);
+            }
+        }
+        loops.Add(list2);
+        if (fillCutouts && pins.Count > 0)
+        {
+            FillPartCutouts(loops, pins);
+        }
         if (loops.Count > 1)
         {
-            // drop tiny closed shapes (< 2% of the biggest loop): chip / keep-out boxes, not board edges
-            double big = loops.Max(l => Closed(l, 2) ? Area(l) : 0);
-            var kept = loops.Where(l => !Closed(l, 2) || Area(l) >= 0.02 * big).ToList();
-            if (kept.Count > 0) { loops.Clear(); loops.AddRange(kept); }
+            double big = loops.Max((List<Pt> l2) => (!Closed(l2, 2)) ? 0.0 : Area(l2));
+            List<List<Pt>> list6 = loops.Where((List<Pt> l2) => !Closed(l2, 2) || Area(l2) >= 0.02 * big).ToList();
+            if (list6.Count > 0)
+            {
+                loops.Clear();
+                loops.AddRange(list6);
+            }
         }
-
         if (!includeInner && loops.Count > 1)
         {
-            // drop closed loops that lie inside a larger closed loop (holes / cut-outs)
-            var ar = loops.Select(l => Closed(l, 2) ? Area(l) : 0).ToList();
-            var keep = new List<List<Pt>>();
+            List<double> ar = loops.Select((List<Pt> l2) => (!Closed(l2, 2)) ? 0.0 : Area(l2)).ToList();
+            List<List<Pt>> list7 = new List<List<Pt>>();
             for (int i = 0; i < loops.Count; i++)
             {
-                var l = loops[i];
-                bool hole = Closed(l, 2) && Enumerable.Range(0, loops.Count)
-                    .Any(j => j != i && Closed(loops[j], 2) && ar[j] > ar[i] && Inside(l[0], loops[j]));
-                if (!hole) keep.Add(l);
+                List<Pt> l = loops[i];
+                if (!Closed(l, 2) || !Enumerable.Range(0, loops.Count).Any((int j) => j != i && Closed(loops[j], 2) && ar[j] > ar[i] && Inside(l[0], loops[j])))
+                {
+                    list7.Add(l);
+                }
             }
-            if (keep.Count > 0) { loops.Clear(); loops.AddRange(keep); }
+            if (list7.Count > 0)
+            {
+                loops.Clear();
+                loops.AddRange(list7);
+            }
         }
         return loops;
     }
 
-    /// <summary>Single polyline of the whole outline (loops joined by the shortest link) – what the .brd formats want.</summary>
     public static List<Pt> Join(List<List<Pt>> loopsIn)
     {
-        var loops = loopsIn.Select(l => l.ToList()).ToList();
-        if (loops.Count == 0) return new List<Pt>();
-
-        if (loops.Count > 1 && Closed(loops[0], 2))
+        List<List<Pt>> list = loopsIn.Select((List<Pt> l) => l.ToList()).ToList();
+        if (list.Count == 0)
         {
-            // rotate first loop to start at the point nearest any other loop
-            var l0 = loops[0]; int bi = 0; double bd = double.PositiveInfinity;
-            for (int i = 0; i < l0.Count - 1; i++)
-                for (int j = 1; j < loops.Count; j++)
-                    foreach (var q in loops[j]) { double d = D2(l0[i], q); if (d < bd) { bd = d; bi = i; } }
-            var r = l0.Skip(bi).Take(l0.Count - 1 - bi).ToList();
-            r.AddRange(l0.Take(bi + 1));
-            loops[0] = r;
+            return new List<Pt>();
         }
-
-        var pts = loops[0];
-        for (int k = 1; k < loops.Count; k++)
+        if (list.Count > 1 && Closed(list[0], 2))
         {
-            var lp = loops[k];
-            var e = pts[^1];
-            if (Closed(lp, 2))
+            List<Pt> list2 = list[0];
+            int num = 0;
+            double num2 = double.PositiveInfinity;
+            for (int num3 = 0; num3 < list2.Count - 1; num3++)
             {
-                int bi = 0; double bd = double.PositiveInfinity;
-                for (int i = 0; i < lp.Count - 1; i++) { double d = D2(e, lp[i]); if (d < bd) { bd = d; bi = i; } }
-                var r = lp.Skip(bi).Take(lp.Count - 1 - bi).ToList();
-                r.AddRange(lp.Take(bi + 1));
-                lp = r;
+                for (int num4 = 1; num4 < list.Count; num4++)
+                {
+                    foreach (Pt item in list[num4])
+                    {
+                        double num5 = D2(list2[num3], item);
+                        if (num5 < num2)
+                        {
+                            num2 = num5;
+                            num = num3;
+                        }
+                    }
+                }
             }
-            else if (D2(e, lp[^1]) < D2(e, lp[0])) { lp = lp.ToList(); lp.Reverse(); }
-            pts.AddRange(lp);
+            List<Pt> list3 = list2.Skip(num).Take(list2.Count - 1 - num).ToList();
+            list3.AddRange(list2.Take(num + 1));
+            list[0] = list3;
         }
-        return pts;
+        List<Pt> list4 = list[0];
+        for (int num6 = 1; num6 < list.Count; num6++)
+        {
+            List<Pt> list5 = list[num6];
+            Pt a = list4[list4.Count - 1];
+            if (Closed(list5, 2))
+            {
+                int num7 = 0;
+                double num8 = double.PositiveInfinity;
+                for (int num9 = 0; num9 < list5.Count - 1; num9++)
+                {
+                    double num10 = D2(a, list5[num9]);
+                    if (num10 < num8)
+                    {
+                        num8 = num10;
+                        num7 = num9;
+                    }
+                }
+                List<Pt> list6 = list5.Skip(num7).Take(list5.Count - 1 - num7).ToList();
+                list6.AddRange(list5.Take(num7 + 1));
+                list5 = list6;
+            }
+            else
+            {
+                List<Pt> list7 = list5;
+                if (D2(a, list7[list7.Count - 1]) < D2(a, list5[0]))
+                {
+                    list5 = list5.ToList();
+                    list5.Reverse();
+                }
+            }
+            list4.AddRange(list5);
+        }
+        return list4;
     }
 
-    /// <summary>Fill concave pockets (e.g. a notch) of a board loop when parts sit inside them, so every part ends up on the board.</summary>
     private static void FillPartCutouts(List<List<Pt>> loops, List<Pt> pins)
     {
-        var ar = loops.Select(l => Closed(l, 3) ? Area(l) : 0).ToList();
-        double maxA = ar.Count > 0 ? ar.Max() : 0;
-        if (maxA <= 0) return;
-        var big = ar.Select(a => a >= maxA * 0.05).ToList();
-        var strays = pins.Where(p => !Enumerable.Range(0, loops.Count).Any(i => big[i] && Inside(p, loops[i]))).ToList();
-        if (strays.Count == 0) return;
-
-        for (int li = 0; li < loops.Count; li++)
+        List<double> list = loops.Select((List<Pt> l) => (!Closed(l, 3)) ? 0.0 : Area(l)).ToList();
+        double maxA = ((list.Count > 0) ? list.Max() : 0.0);
+        if (maxA <= 0.0)
         {
-            if (!big[li]) continue;
-            var L = loops[li].Take(loops[li].Count - 1).ToList();
-            int n = L.Count;
-            var idx = Enumerable.Range(0, n).OrderBy(i => L[i].X).ThenBy(i => L[i].Y).ToList();
-            double Cr(int o, int a, int b) => (L[a].X - L[o].X) * (L[b].Y - L[o].Y) - (L[a].Y - L[o].Y) * (L[b].X - L[o].X);
-            var lo = new List<int>(); var up = new List<int>();
-            foreach (var i in idx) { while (lo.Count > 1 && Cr(lo[^2], lo[^1], i) <= 0) lo.RemoveAt(lo.Count - 1); lo.Add(i); }
-            for (int k = idx.Count - 1; k >= 0; k--) { int i = idx[k]; while (up.Count > 1 && Cr(up[^2], up[^1], i) <= 0) up.RemoveAt(up.Count - 1); up.Add(i); }
-            var hull = lo.Concat(up).Distinct().OrderBy(i => i).ToList();
-
-            var drop = new HashSet<int>();
-            for (int h = 0; h < hull.Count; h++)
+            return;
+        }
+        List<bool> big = list.Select((double a) => a >= maxA * 0.05).ToList();
+        List<Pt> list2 = pins.Where((Pt p2) => !Enumerable.Range(0, loops.Count).Any((int i) => big[i] && Inside(p2, loops[i]))).ToList();
+        if (list2.Count == 0)
+        {
+            return;
+        }
+        for (int num = 0; num < loops.Count; num++)
+        {
+            if (!big[num])
             {
-                int a = hull[h], b = hull[(h + 1) % hull.Count];
-                var path = new List<Pt>();
-                for (int i = a; i != b; i = (i + 1) % n) path.Add(L[i]);
-                path.Add(L[b]);
-                if (path.Count <= 2) continue;
-                if (strays.Any(p => Inside(p, path)))
-                    for (int i = (a + 1) % n; i != b; i = (i + 1) % n) drop.Add(i);
+                continue;
             }
-            if (drop.Count > 0)
+            List<Pt> L = loops[num].Take(loops[num].Count - 1).ToList();
+            int count = L.Count;
+            List<int> list3 = (from i in Enumerable.Range(0, count)
+                orderby L[i].X, L[i].Y
+                select i).ToList();
+            List<int> list4 = new List<int>();
+            List<int> list5 = new List<int>();
+            foreach (int item in list3)
             {
-                var F = new List<Pt>();
-                for (int i = 0; i < n; i++) if (!drop.Contains(i)) F.Add(L[i]);
-                F.Add(F[0]);
-                loops[li] = F;
+                while (list4.Count > 1)
+                {
+                    if (!(Cr(list4[list4.Count - 2], list4[list4.Count - 1], item) <= 0.0))
+                    {
+                        break;
+                    }
+                    list4.RemoveAt(list4.Count - 1);
+                }
+                list4.Add(item);
+            }
+            for (int num2 = list3.Count - 1; num2 >= 0; num2--)
+            {
+                int num3 = list3[num2];
+                while (list5.Count > 1)
+                {
+                    if (!(Cr(list5[list5.Count - 2], list5[list5.Count - 1], num3) <= 0.0))
+                    {
+                        break;
+                    }
+                    list5.RemoveAt(list5.Count - 1);
+                }
+                list5.Add(num3);
+            }
+            List<int> list6 = (from i in list4.Concat(list5).Distinct()
+                orderby i
+                select i).ToList();
+            HashSet<int> hashSet = new HashSet<int>();
+            for (int num4 = 0; num4 < list6.Count; num4++)
+            {
+                int num5 = list6[num4];
+                int num6 = list6[(num4 + 1) % list6.Count];
+                List<Pt> path = new List<Pt>();
+                for (int num7 = num5; num7 != num6; num7 = (num7 + 1) % count)
+                {
+                    path.Add(L[num7]);
+                }
+                path.Add(L[num6]);
+                if (path.Count > 2 && list2.Any((Pt p2) => Inside(p2, path)))
+                {
+                    for (int num8 = (num5 + 1) % count; num8 != num6; num8 = (num8 + 1) % count)
+                    {
+                        hashSet.Add(num8);
+                    }
+                }
+            }
+            if (hashSet.Count <= 0)
+            {
+                continue;
+            }
+            List<Pt> list7 = new List<Pt>();
+            for (int num9 = 0; num9 < count; num9++)
+            {
+                if (!hashSet.Contains(num9))
+                {
+                    list7.Add(L[num9]);
+                }
+            }
+            list7.Add(list7[0]);
+            loops[num] = list7;
+            double Cr(int o, int a, int b)
+            {
+                return (L[a].X - L[o].X) * (L[b].Y - L[o].Y) - (L[a].Y - L[o].Y) * (L[b].X - L[o].X);
             }
         }
-
-        // shapes now lying inside a board loop (e.g. the chip's outline) are no longer needed
-        for (int i = loops.Count - 1; i >= 0; i--)
+        for (int num10 = loops.Count - 1; num10 >= 0; num10--)
         {
-            if (big[i]) continue;
-            var l = loops[i];
-            var c = new Pt(l.Average(p => p.X), l.Average(p => p.Y));
-            bool inB = false;
-            for (int j = 0; j < loops.Count; j++) if (big[j] && Inside(c, loops[j])) { inB = true; break; }
-            if (inB) { loops.RemoveAt(i); big.RemoveAt(i); }
+            if (!big[num10])
+            {
+                List<Pt> source = loops[num10];
+                Pt p = new Pt(source.Average((Pt pt) => pt.X), source.Average((Pt pt) => pt.Y));
+                bool flag = false;
+                for (int num11 = 0; num11 < loops.Count; num11++)
+                {
+                    if (big[num11] && Inside(p, loops[num11]))
+                    {
+                        flag = true;
+                        break;
+                    }
+                }
+                if (flag)
+                {
+                    loops.RemoveAt(num10);
+                    big.RemoveAt(num10);
+                }
+            }
         }
     }
 }

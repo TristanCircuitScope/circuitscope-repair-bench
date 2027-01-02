@@ -1,5 +1,42 @@
 # Changes
 
+## 1.5.0, 2 January 2027
+
+**Home**
+- Needs attention lists the repairs that are late, due, ready to collect, or waiting for a part or an answer. Choose which ones show.
+- Today's queue: pick the repairs you plan to do and put them in order. Show the list on your stream, with the one on the bench and the next one marked. Customer names are never shown. It is in the OBS dock too, and `{queue}` works in chat commands.
+
+**Repairs**
+- Promised for: a due date on each repair.
+- Payments: record deposits, payments and refunds. What is still to pay shows on the repair, in the list, on the report and in the spreadsheet.
+- Customers page: every device, repair and payment for a customer in one place. Join duplicates together.
+- Add a customer from the Customers page, without booking in a repair.
+- When you book in a repair, search your customers by name, phone, email or address. You are warned if the name, phone number or email is already in your list, so the same person is not added twice.
+- Fault library: save a fault with its readings, parts, photos and fix. It is suggested when the same model comes in, and one button fills in the repair. Each one shows whether it is shared on CircuitScope, and you can share it from there.
+
+**Repair steps**
+- Each step can change the OBS scene or bench layout, start or pause the timer, take a screenshot, save a clip, mark a chapter or post in chat. You choose what happens and turn it on for the steps you want.
+
+**Backups**
+- Keep extra copies in OneDrive, Google Drive, Dropbox, on a USB drive or on a network drive, with your photos and files. You are told if a copy stops working, and can restore from one on a new PC.
+
+**Easier to use**
+- First-time setup for your shop, tools, OBS, overlay look and backups.
+- Search everything with Ctrl+K: repairs, customers, faults, tools and settings.
+- Simple mode hides the pages and settings you do not use.
+- Be right back now stays on screen when a step would have changed the view.
+
+**Microsoft Store**
+- Repair Bench can be made into a Microsoft Store app. That version is updated by the Store and leaves out reading and writing whole eMMC chips, because Store apps are not allowed to.
+- A privacy policy says what is stored and when the internet is used.
+
+## 1.4.1, 1 January 2027
+
+- Repair steps are now buttons on the Stream page and in the OBS dock. Press one and the ticket on screen changes straight away.
+- If only the bar is showing, picking a step brings up the ticket so viewers can see it. You can turn that off beside the buttons.
+- Moving a repair back from complete now takes the finished ticket off the screen.
+- Each step can have its own hotkey.
+
 ## 1.4.0, 1 January 2027
 
 **Your own repair steps**

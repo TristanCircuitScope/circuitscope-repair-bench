@@ -8,8 +8,21 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace RepairBench;
 
-public sealed class Updates(Store store, Live live) : BackgroundService
+public sealed partial class Updates(Store store, Live live) : BackgroundService
 {
+    [LibraryImport("kernel32.dll")] private static partial int GetCurrentPackageFullName(ref int length, IntPtr name);
+
+    static bool Packaged()
+    {
+        if (Environment.GetEnvironmentVariable("BENCH_STORE") == "1") return true;
+        if (!OperatingSystem.IsWindows()) return false;
+        var n = 0;
+        try { return GetCurrentPackageFullName(ref n, IntPtr.Zero) == 122; }
+        catch (EntryPointNotFoundException) { return false; }
+    }
+
+    public static readonly bool FromStore = Packaged();
+
     static readonly string Pointer = Environment.GetEnvironmentVariable("BENCH_UPDATE_POINTER") ?? "https://circuitscope.co.uk/repair-bench.json";
     static readonly string GitHub = Environment.GetEnvironmentVariable("BENCH_UPDATE_API") ?? "https://api.github.com/";
     readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = 1 << 20 };
@@ -28,7 +41,7 @@ public sealed class Updates(Store store, Live live) : BackgroundService
         var newer = Version.TryParse(Newest, out var v) && Three(v) > Three(Current);
         return new JsonObject
         {
-            ["on"] = On, ["current"] = Current.ToString(3), ["newest"] = newer ? Newest : null, ["checked"] = Checked?.ToString("o"), ["known"] = Repo != null,
+            ["store"] = FromStore, ["on"] = On, ["current"] = Current.ToString(3), ["newest"] = newer ? Newest : null, ["checked"] = Checked?.ToString("o"), ["known"] = Repo != null,
             ["page"] = Repo == null ? null : $"https://github.com/{Repo}/releases/latest", ["problems"] = Repo == null ? "https://circuitscope.co.uk/contact" : $"https://github.com/{Repo}/issues",
         };
     }
@@ -50,6 +63,7 @@ public sealed class Updates(Store store, Live live) : BackgroundService
             var repo = pointer?["repo"]?.ToString() ?? "";
             if (!Regex.IsMatch(repo, "^[A-Za-z0-9-]{1,39}/circuitscope-repair-bench$")) return "There is no update address yet.";
             Repo = repo;
+            if (FromStore) return null;
             var tag = (await Get(GitHub + "repos/" + repo + "/releases/latest"))?["tag_name"]?.ToString().TrimStart('v') ?? "";
             if (!Version.TryParse(tag, out _)) return "The update check did not get an answer. Try again later.";
             Newest = tag;

@@ -77,6 +77,7 @@ public sealed class Bot(Store store, Live live, Social social, ObsLink link, Upd
             "user" => user, "device" => string.Join(' ', new[] { F("device", ""), F("model", "") }.Where(x => x != "")) is { Length: > 0 } dv ? dv : "nothing yet", "number" => F("number", ""), "fault" => F("issue", "not known yet"), "diagnosis" => F("diagnosis", "still looking"),
             "update" => F("update", ""), "work" => F("work", "nothing yet"), "status" => r == null ? "no repair open" : Status((string)r["status"]!), "time" => secs >= 3600 ? $"{secs / 3600} h {secs / 60 % 60} min" : $"{secs / 60} min",
             "shop" => shop?["name"]?.ToString() ?? "", "website" => shop?["web"]?.ToString() ?? "",
+            "queue" => string.Join(", ", store.Queue().OfType<JsonObject>().Where(x => (bool)x["done"]! == false && (long)x["id"]! != store.ActiveId).Take(8).Select((x, i) => $"{i + 1}. {(string?)x["device"]}")) is { Length: > 0 } up ? up : "nothing else today",
             "commands" => string.Join(' ', (Config()["cmds"] as JsonArray ?? []).OfType<JsonObject>().Where(c => (bool?)c["on"] != false && (string?)c["who"] != "mods").Select(c => "!" + ((string)c["name"]!).Split(' ')[0])),
             _ => m.Value,
         }).Trim();

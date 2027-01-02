@@ -3,6 +3,7 @@
 <div class="page-container tq-wrap">
   @await Html.PartialAsync("~/Views/Tools/_ToolBack.cshtml", null!)
   <div class="page-header-row"><div><h1 class="page-title"><i class="fas fa-hard-drive"></i> eMMC backup and write</h1><p class="page-subtitle">Put the chip in a USB eMMC reader, choose it here, then copy the whole chip into the open repair, or write an image back to it.</p></div></div>
+  @if (RepairBench.Updates.FromStore) { <div class="tq-card" role="note"><p style="margin:0">Apps from the Microsoft Store are not allowed to read or write whole disks. Use the version from the CircuitScope website for this tool.</p></div> }
   <div class="tq-card">
     <h2>Reader</h2>
     <div id="disks"></div>

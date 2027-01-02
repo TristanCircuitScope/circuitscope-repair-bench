@@ -6,3 +6,4 @@ out/
 xzz.key
 *.key
 Move the key.cmd
+build/private/

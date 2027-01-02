@@ -4,11 +4,11 @@
   <div class="rb-split" id="split">
     <div class="rb-left">
       <div class="rb-hold"><div class="rb-stage" id="stage"><img id="cam" alt="" hidden><div id="wb"></div><canvas id="cv"></canvas><div id="wl"></div><div id="hl" tabindex="0" role="application" aria-label="Drag the overlay items, or choose one and use the arrow keys"></div></div></div>
-      <div class="rb-card rb-under"><h2 class="visually-hidden">On screen</h2><div class="rb-pick" id="show"></div><div class="rb-bar2" id="bar2"></div></div>
+      <div class="rb-card rb-under"><h2 class="visually-hidden">On screen</h2><div class="rb-pick" id="show"></div><div id="sp"></div><div class="rb-bar2" id="bar2"></div></div>
     </div>
     <div class="rb-grip2" id="grip" role="separator" aria-orientation="vertical" aria-label="Width of the side panel" aria-valuemin="25" aria-valuemax="68" aria-valuenow="38" tabindex="0" title="Drag to change the width. Double-click to reset"></div>
     <div class="rb-side" id="side">
-      <div class="rb-tabs rb-top" id="secs"><button type="button" data-s="look" class="on">Look</button><button type="button" data-s="tools">Tools</button><button type="button" data-s="chat">Chat</button><button type="button" data-s="bot">Commands</button><button type="button" data-s="obs">OBS</button><button type="button" data-s="keys">Hotkeys</button></div>
+      <div class="rb-tabs rb-top" id="secs"><button type="button" data-s="look" class="on">Look</button><button type="button" data-s="tools" data-simple="stream-tools">Tools</button><button type="button" data-s="chat" data-simple="stream-chat">Chat</button><button type="button" data-s="bot" data-simple="stream-bot">Commands</button><button type="button" data-s="obs">OBS</button><button type="button" data-s="keys" data-simple="stream-keys">Hotkeys</button></div>
       <div class="rb-sect" data-sec="look"><div class="rb-what"><select class="form-select form-select-sm" id="what" aria-label="What to change"></select><button type="button" class="btn btn-sm btn-primary" id="more"><i class="fas fa-plus"></i> Add</button></div><p class="rb-dim" id="hint">Click anything in the preview to change it.</p><div id="panel"></div></div>
       <div class="rb-sect" data-sec="tools" hidden id="toolsec"></div>
       <div class="rb-sect" data-sec="obs" hidden><div id="obs"></div><h3 class="rb-sub">When I change scene in OBS</h3><div id="scenes"></div></div>

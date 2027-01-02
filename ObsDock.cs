@@ -60,8 +60,9 @@ public static class ObsDock
         if (now != text)
         {
             if (!File.Exists(path + ".before-repair-bench")) File.Copy(path, path + ".before-repair-bench");
-            File.WriteAllBytes(path + ".rb-new", [.. bom ? Encoding.UTF8.Preamble : [], .. Encoding.UTF8.GetBytes(now)]);
-            File.Move(path + ".rb-new", path, true);
+            byte[] made = [.. bom ? Encoding.UTF8.Preamble : [], .. Encoding.UTF8.GetBytes(now)];
+            if (Updates.FromStore) File.WriteAllBytes(path, made);
+            else { File.WriteAllBytes(path + ".rb-new", made); File.Move(path + ".rb-new", path, true); }
         }
         return Result.Shown;
     }

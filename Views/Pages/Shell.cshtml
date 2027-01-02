@@ -17,18 +17,21 @@
 <link rel="stylesheet" href="/css/bench.css?v=@V">
 <link rel="stylesheet" href="/css/ui.css?v=@V">
 <link rel="stylesheet" href="/css/shell.css?v=@V">
-<script>window.RBLAYOUT=@Html.Raw((store.Setting("layouts")?.ToJsonString() ?? "null").Replace("<", "\u003c"));</script>
+<script>window.RBFIRST=@(store.Setting("welcome") == null && store.Counts() is { Repairs: 0 } && string.IsNullOrWhiteSpace((string?)store.Setting("shop")?["name"]) && Environment.GetEnvironmentVariable("BENCH_NO_WELCOME") != "1" ? "true" : "false");window.RBLAYOUT=@Html.Raw((store.Setting("layouts")?.ToJsonString() ?? "null").Replace("<", "\u003c"));</script>
 <script src="/js/app.js?v=@V"></script>
 </head>
 <body class="sh">
 <a class="ui-skip" href="#view">Skip to the page</a>
 <nav class="sh-side" id="side" aria-label="Main">
   <div class="sh-brand"><button type="button" id="fold" title="Show icons only"><i class="fas fa-bars"></i></button><h1 translate="no">Repair Bench</h1></div>
+  <button type="button" class="sh-find" id="find" title="Search everything (Ctrl+K)"><i class="fas fa-magnifying-glass"></i><span>Search</span><kbd translate="no">Ctrl K</kbd></button>
   <div class="sh-links">
     <a href="/home" title="Home"><i class="fas fa-house"></i><span>Home</span></a>
     <a href="/repairs" title="Repairs"><i class="fas fa-clipboard-list"></i><span>Repairs</span></a>
-    <a href="/stream" title="Stream"><i class="fas fa-tower-broadcast"></i><span>Stream</span></a>
-    <a href="/report" title="Report design"><i class="fas fa-file-lines"></i><span>Report design</span></a>
+    <a href="/customers" title="Customers" data-simple="page-customers"><i class="fas fa-users"></i><span>Customers</span></a>
+    <a href="/faults" title="Fault library" data-simple="page-faults"><i class="fas fa-book-medical"></i><span>Fault library</span></a>
+    <a href="/stream" title="Stream" data-simple="page-stream"><i class="fas fa-tower-broadcast"></i><span>Stream</span></a>
+    <a href="/report" title="Report design" data-simple="page-report"><i class="fas fa-file-lines"></i><span>Report design</span></a>
     <h2>Tools <button type="button" id="pick" title="Choose your tools"><i class="fas fa-pen"></i></button></h2>
     <a href="/tools/meter" title="Multimeter"><i class="fas fa-gauge-high"></i><span>Multimeter</span></a>
     <a href="/tools/power" title="Amp meter and supply"><i class="fas fa-bolt"></i><span>Amp meter and supply</span></a>
@@ -44,12 +47,14 @@
     <a href="/tools/thermal" title="Thermal camera"><i class="fas fa-temperature-half"></i><span>Thermal camera</span></a>
     <a href="/tools/board" title="Board viewer"><i class="fas fa-diagram-project"></i><span>Board viewer</span></a>
     <a href="/tools/iron" title="Soldering iron"><i class="fas fa-fire-flame-curved"></i><span>Soldering iron</span></a>
-    <button type="button" class="sh-more" id="moreTools" title="More tools" hidden><i class="fas fa-ellipsis"></i><span>More tools</span></button>
-    <h2>More</h2>
-    <a href="/circuitscope" title="CircuitScope"><i class="fas fa-globe"></i><span translate="no">CircuitScope</span></a>
+    <button type="button" class="sh-more" id="moreTools" data-simple="more-tools" title="More tools" hidden><i class="fas fa-ellipsis"></i><span>More tools</span></button>
+  </div>
+  <div class="sh-links sh-pin">
+    <a href="/circuitscope" title="CircuitScope" data-simple="page-circuitscope"><i class="fas fa-globe"></i><span translate="no">CircuitScope</span></a>
     <a href="/setup" title="Setup"><i class="fas fa-gear"></i><span>Setup</span></a>
     <a href="/help" title="Help and about"><i class="fas fa-circle-question"></i><span>Help and about</span></a>
   </div>
+  <button type="button" class="sh-fold" id="simpleOff" hidden title="Turn off simple mode"><i class="fas fa-eye"></i><span>Show everything</span></button>
   <button type="button" class="sh-fold" id="fold2"><i class="fas fa-angles-left"></i><span>Show icons only</span></button>
   <div class="sh-sidegrip" id="sideGrip" role="separator" aria-orientation="vertical" aria-label="Width of the menu" aria-valuemin="150" aria-valuemax="380" aria-valuenow="212" tabindex="0" title="Drag to change the width. Double-click to reset"></div>
 </nav>
@@ -59,14 +64,15 @@
   <div class="sh-view" id="view" tabindex="-1"><div id="deskSnap" hidden></div><div class="sh-empty" id="deskEmpty" hidden>Click a page or tool in the menu to open it in a window.</div><div class="sh-wait" id="wait" hidden><span class="spinner-border spinner-border-sm"></span> Opening</div></div>
 </main>
 <footer class="sh-foot" aria-label="Status">
-  <button type="button" id="obsPill"><span class="dot"></span><span id="obsText">OBS</span><b id="obsAir"></b></button>
+  <button type="button" id="obsPill" data-simple="page-stream"><span class="dot"></span><span id="obsText">OBS</span><b id="obsAir"></b></button>
   <div class="rb-now" id="rbNow"></div>
   <button type="button" id="footTime" hidden><i class="fas fa-stopwatch"></i> <span translate="no"></span></button>
-  <button type="button" id="footBrb"><i class="fas fa-mug-hot"></i> <span>Be right back</span></button>
-  <button type="button" id="layBtn" title="Windows, panels and saved layouts" aria-haspopup="dialog"><i class="fas fa-table-columns"></i> <span>Layout</span></button>
+  <button type="button" id="footBrb" data-simple="page-stream"><i class="fas fa-mug-hot"></i> <span>Be right back</span></button>
+  <button type="button" id="layBtn" data-simple="foot-layout" title="Windows, panels and saved layouts" aria-haspopup="dialog"><i class="fas fa-table-columns"></i> <span>Layout</span></button>
   <button type="button" data-ui title="Display and accessibility"><i class="fas fa-universal-access"></i> <span>Display</span></button>
 </footer>
 <script src="/js/shell.js?v=@V"></script>
 <script src="/js/layouts.js?v=@V"></script>
+<script src="/js/search.js?v=@V"></script>
 </body>
 </html>

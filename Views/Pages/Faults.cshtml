@@ -1,0 +1,6 @@
+@{ ViewData["Title"] = "Fault library"; var V = RepairBench.ApiController.Build; }
+<div class="rb-page">
+  <div class="rb-head"><h1>Fault library</h1><input class="form-control" id="q" type="search" placeholder="Search device, fault, fix, part" style="width:min(22rem,100%)"><button class="btn btn-primary push" id="add"><i class="fas fa-plus"></i> Add a fault</button></div>
+  <div class="mp"><div class="rb-card mp-list" id="list"></div><section class="rb-card mp-view" id="view" aria-label="Fault"></section></div>
+</div>
+@section Scripts { <script src="/js/readings.js?v=@V"></script><script src="/js/fault.js?v=@V"></script><script src="/js/faults.js?v=@V"></script> }

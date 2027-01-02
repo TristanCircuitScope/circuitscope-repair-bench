@@ -2,8 +2,10 @@
 <h1 class="visually-hidden">Home</h1>
 <div class="rb-page rb-home">
   <div><section class="rb-card" id="now" aria-label="On the bench"></section>
+  <section class="rb-card" id="queue" aria-label="Today's queue"></section>
   <section class="rb-card" id="tools" aria-label="Tools"></section></div>
-  <div><section class="rb-card" id="air" aria-label="Stream"></section>
+  <div><section class="rb-card" id="need" aria-label="Needs attention" hidden></section>
+  <section class="rb-card" id="air" aria-label="Stream" data-simple="page-stream"></section>
   <section class="rb-card" id="recent" aria-label="Recent repairs"></section></div>
 </div>
 @section Scripts { <script src="/js/home.js?v=@RepairBench.ApiController.Build"></script> }

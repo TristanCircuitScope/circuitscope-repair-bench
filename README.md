@@ -19,7 +19,10 @@ Your repairs stay on your own PC, and it works offline with no account. If you w
 **Repairs**
 - Customers, devices, faults, work, parts, charges, readings, photos and private notes.
 - A database on your PC, and a folder for each repair with its photos, chip backups and reports.
-- Quotes with a record of who approved them, and a timer for each job.
+- Due dates, a list of what needs attention, and a queue for today.
+- Quotes with a record of who approved them, a timer for each job, and deposits and payments.
+- A customer page with every device and repair, and a fault library that suggests fixes you have done before.
+- Your own repair steps, which can change the OBS scene, start the timer or post in chat.
 - Saved repairs that fill in the usual work, parts and charges.
 - QR code labels. Scan one to open the repair.
 - Export to a spreadsheet.
@@ -27,6 +30,7 @@ Your repairs stay on your own PC, and it works offline with no account. If you w
 - Booking-in checks, and checks before a device goes back.
 - Past readings from the same model, and a note when a serial number has been in before or is still under your warranty.
 - The database is copied every day, the last 14 copies are kept, and you can restore one from Setup.
+- Extra copies to OneDrive, Google Drive, Dropbox, a USB drive or a network drive.
 
 **Tools**, with results saved to the open repair
 - Multimeters over Bluetooth, USB or serial, or read through a camera.
@@ -48,6 +52,7 @@ Your repairs stay on your own PC, and it works offline with no account. If you w
 - Connects by itself and adds the overlay to your scene, or to a new one.
 - Repair ticket, status bar and "be right back" overlays, with your colours, fonts, logo and wording.
 - 27 templates and 8 layouts to start from, 17 background patterns, borders and glow.
+- Today's queue on screen, without customer names.
 - Twitch and YouTube chat, subscriber counters, goals and alerts in the same style.
 - Your own chat commands, such as `!website`, and reminders posted while you stream.
 - Viewer polls, clips, YouTube chapters and an end of stream summary.
@@ -71,6 +76,7 @@ Your repairs stay on your own PC, and it works offline with no account. If you w
 ![Chat commands, a poll and an answer on the overlay](docs/screenshots/chat.jpg)
 
 **For everyone**
+- First-time setup, one search for everything (Ctrl+K), and a simple mode that hides what you do not use.
 - Light and dark mode, large text, high contrast, colour-blind friendly colours, dyslexia-friendly lettering, bigger buttons and spoken messages.
 - English, French, German, Spanish, Italian, Portuguese and Polish. The translations are in `wwwroot/lang`, one file for each language, and corrections are welcome.
 

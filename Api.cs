@@ -50,7 +50,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
     public static JsonObject State(Store store)
     {
         var id = store.ActiveId;
-        return new JsonObject { ["build"] = typeof(Store).Module.ModuleVersionId.ToString("N"), ["active"] = id is long i ? store.Repair(i) : null, ["shop"] = store.Setting("shop")?.DeepClone() ?? new JsonObject(), ["overlay"] = store.Setting("overlay")?.DeepClone() ?? new JsonObject(), ["steps"] = store.StepsJson(), ["summary"] = Marks.Wanted(store) ? Marks.Summary(store) : null };
+        return new JsonObject { ["build"] = typeof(Store).Module.ModuleVersionId.ToString("N"), ["active"] = id is long i ? store.Repair(i) : null, ["shop"] = store.Setting("shop")?.DeepClone() ?? new JsonObject(), ["overlay"] = store.Setting("overlay")?.DeepClone() ?? new JsonObject(), ["steps"] = store.StepsJson(), ["queue"] = store.Queue(), ["summary"] = Marks.Wanted(store) ? Marks.Summary(store) : null };
     }
 
     void Push() => live.Send("state", State(store));
@@ -104,7 +104,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
         var was = store.RepairRow(id)?.Status;
         if (store.Update(id, body) is string e) return No(e);
         if (store.RepairRow(id) is { } r && store.Like(r.Status) != store.Like(was ?? "")) marks.Status(r);
-        if (store.ActiveId == id) Push();
+        if (store.ActiveId == id || store.InQueue(id)) Push();
         return Ok2();
     }
 
@@ -176,7 +176,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
 
     public static readonly string Build = File_();
     static string File_() => System.IO.File.GetLastWriteTimeUtc(typeof(ApiController).Assembly.Location is { Length: > 0 } p ? p : Environment.ProcessPath!).Ticks.ToString("x")[^8..];
-    static readonly string[] Keys = ["shop", "overlay", "reports", "looks", "ui", "types", "label", "keys", "scenes", "updates", "benches", "menu", "papers", "layouts", "checklists", "sitehint"];
+    static readonly string[] Keys = ["shop", "overlay", "reports", "looks", "ui", "types", "label", "keys", "scenes", "updates", "benches", "menu", "papers", "layouts", "checklists", "sitehint", "attention", "simple", "welcome"];
     [HttpGet("settings/{key}")] public IActionResult Setting(string key) => !Keys.Contains(key) ? NotFound() : J(key == "benches" ? Benches.List(store) : store.Setting(key));
 
     [HttpPut("settings/{key}")]
@@ -188,7 +188,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
         if (text.Length > 12 << 20) return No("That is too big to save. Use a smaller logo.");
         store.SaveSetting(key, JsonNode.Parse(text));
         if (key is "shop" or "overlay") Push();
-        if (key is "benches" or "menu") live.Send(key, store.Setting(key)?.DeepClone());
+        if (key is "benches" or "menu" or "simple") live.Send(key, store.Setting(key)?.DeepClone());
         if (key == "keys") keys.Reload();
         if (key == "scenes") link.Reload();
         if (key == "ui") live.Send("ui", store.Setting("ui")?.DeepClone());
@@ -220,7 +220,7 @@ public sealed class ApiController(Store store, Obs obs, Emmc emmc, Live live, So
         var codes = new[] { BuiltIn, LangDir }.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, "*.json")).Select(f => Path.GetFileNameWithoutExtension(f).ToLowerInvariant())
             .Where(c => c != "en" && IsCode(c)).Distinct().Order();
         var langs = new JsonArray([.. codes.Select(c => Language(c) is { } l ? new JsonObject { ["code"] = c, ["name"] = Text(l["_name"]) ?? c } : null).Where(x => x != null)]);
-        return Content("window.UIP=" + new JsonObject { ["prefs"] = store.Setting("ui")?.DeepClone(), ["langs"] = langs, ["steps"] = store.StepsJson() }.ToJsonString() + ";", "text/javascript; charset=utf-8");
+        return Content("window.UIP=" + new JsonObject { ["prefs"] = store.Setting("ui")?.DeepClone(), ["langs"] = langs, ["steps"] = store.StepsJson(), ["simple"] = store.Setting("simple")?.DeepClone() }.ToJsonString() + ";", "text/javascript; charset=utf-8");
     }
 
     [HttpGet("~/ui/lang/{code}.js")]

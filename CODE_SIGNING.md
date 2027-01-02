@@ -23,6 +23,8 @@ Changes from anyone else are reviewed before they are added. Everyone with a rol
 
 ## Privacy
 
+The full policy is in [PRIVACY.md](PRIVACY.md).
+
 Repairs, customers, photos and settings stay on your PC unless you choose to share a repair. Repair Bench does not collect usage data, and it works without an account.
 
 It uses the internet only for these:

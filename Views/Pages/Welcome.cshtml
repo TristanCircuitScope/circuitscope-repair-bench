@@ -1,0 +1,3 @@
+@{ ViewData["Title"] = "First-time setup"; var V = RepairBench.ApiController.Build; }
+<div class="rb-page wl-page"><div class="rb-card wl-card"><div id="wl"></div></div></div>
+@section Scripts { @foreach (var s in new[] { "fonts", "banners", "overlay-core", "widgets", "look", "templates", "copies", "welcome" }) { <script src="/js/@(s).js?v=@V"></script> } }

@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Customers"; var V = RepairBench.ApiController.Build; }
+<div class="rb-page">
+  <div class="rb-head"><h1>Customers</h1><input class="form-control" id="q" type="search" placeholder="Search name, phone, email, address" style="width:min(22rem,100%)"><select class="form-select" id="want" style="width:auto" aria-label="Which customers"><option value="">A to Z</option><option value="recent">Newest repair first</option><option value="open">With a repair open</option><option value="owed">With money to pay</option></select><button class="btn btn-primary push" id="add"><i class="fas fa-plus"></i> Add customer</button></div>
+  <div class="mp"><div class="rb-card mp-list" id="list"></div><section class="rb-card mp-view" id="view" aria-label="Customer"></section></div>
+</div>
+<dialog class="rb-dlg" id="dlg"><form id="f"><h2>Add customer</h2><div id="ff"></div><div class="rb-acts" style="justify-content:flex-end;margin-top:1rem"><button type="button" class="btn btn-secondary" id="no">Cancel</button><button class="btn btn-primary">Add customer</button></div></form></dialog>
+@section Scripts { <script src="/js/people.js?v=@V"></script><script src="/js/customers.js?v=@V"></script> }

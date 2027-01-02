@@ -70,6 +70,14 @@ public sealed partial class Store
             ["intake"] = CleanChecks(c["intake"]), ["after"] = CleanChecks(c["after"]), ["list"] = Cut(c["list"]?.ToString(), 60), ["condition"] = Cut(c["condition"]?.ToString(), 2000),
             
         };
+        if (Day(body["due"]) is { Length: > 0 } due) o["due"] = due;
+        if (CleanPayments(body["payments"]) is { Count: > 0 } paid) o["payments"] = paid;
+        if (body["stepAt"] is JsonValue moved) o["stepAt"] = Cut(moved.ToString(), 40);
+        CleanSite(body, o);
+    }
+
+    static void CleanSite(JsonObject body, JsonObject o)
+    {
         if (body["board"] is JsonObject b && Whole(b["id"]) is > 0 and var id) o["board"] = new JsonObject { ["id"] = id, ["name"] = Cut(b["name"]?.ToString(), 200), ["slug"] = Cut(b["slug"]?.ToString(), 200) };
         if (body["shared"] is JsonObject s && Whole(s["log"]) is > 0 and var log) o["shared"] = new JsonObject { ["log"] = log, ["url"] = Cut(s["url"]?.ToString(), 200), ["status"] = Cut(s["status"]?.ToString(), 20), ["at"] = Cut(s["at"]?.ToString(), 40) };
     }

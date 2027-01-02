@@ -1,5 +1,5 @@
 const WHERE=[['both','In chat and on the overlay'],['chat','In chat only'],['overlay','On the overlay only']];
-const FILLS='{device} {fault} {diagnosis} {status} {work} {time} {update} {number} {shop} {website} {user} {commands}';
+const FILLS='{device} {fault} {diagnosis} {status} {work} {time} {update} {number} {shop} {website} {user} {queue} {commands}';
 let BOTCF=null,BOTST=null;
 const botSave=later(run(async()=>{try{const r=await api('bot','PUT',BOTCF);for(const k of ['cmds','reminders'])r[k].forEach((x,i)=>{const l=BOTCF[k].filter(y=>k!='cmds'||y.name.trim());if(l[i])l[i].id=x.id});$('#botSaved').textContent='Saved'}catch(e){$('#botSaved').textContent='Not saved';throw e}}),700);
 async function botBox(){[BOTCF,BOTST]=await Promise.all([api('bot'),api('bot/state')]);drawBot()}

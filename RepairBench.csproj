@@ -5,7 +5,7 @@
     <AssemblyName>RepairBench</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.4.0</Version>
+    <Version>1.5.0</Version>
     <AssemblyTitle>CircuitScope OBS Repair Bench</AssemblyTitle>
     <Description>Repair records, bench tools and OBS overlays</Description>
     <Copyright>CircuitScope, GPL version 3</Copyright>
@@ -15,7 +15,8 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <DebugType>none</DebugType>
-    <DefaultItemExcludes>$(DefaultItemExcludes);out/**</DefaultItemExcludes>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefaultItemExcludes>$(DefaultItemExcludes);out/**;build/**</DefaultItemExcludes>
   </PropertyGroup>
   <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
     <OutputType>WinExe</OutputType>

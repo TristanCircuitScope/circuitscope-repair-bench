@@ -36,6 +36,7 @@ public sealed partial class Store
             CREATE INDEX IF NOT EXISTS ix_files ON files(repair_id);
             CREATE TABLE IF NOT EXISTS links(repair_id INTEGER NOT NULL, app TEXT NOT NULL, ref TEXT NOT NULL, url TEXT, sent TEXT NOT NULL, PRIMARY KEY(app, ref));
             CREATE INDEX IF NOT EXISTS ix_links ON links(repair_id);
+            CREATE TABLE IF NOT EXISTS faults(id INTEGER PRIMARY KEY, repair_id INTEGER, data TEXT NOT NULL, updated TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             """);
     }
@@ -158,6 +159,12 @@ public sealed partial class Store
 
     public JsonArray List(string? q, string? status, bool deleted)
     {
+        var shop = Setting("shop") as JsonObject;
+        var since = Setting("paystart")?.ToString();
+        var likes = Steps().ToDictionary(s => s.Id, s => s.Like);
+        var want = status?.StartsWith('@') == true ? status[1..] : null;
+        if (want != null) status = null;
+        var queue = QueueIds().ToHashSet();
         var rows = Query("SELECT * FROM repairs WHERE deleted=$d ORDER BY id DESC", MapRepair, ("$d", deleted ? 1 : 0));
         var people = Customers().OfType<JsonObject>().ToDictionary(c => (long)c["id"]!);
         var counts = Query("SELECT repair_id, COUNT(*) FROM entries WHERE repair_id IS NOT NULL GROUP BY repair_id", r => (r.GetInt64(0), r.GetInt64(1))).ToDictionary(x => x.Item1, x => x.Item2);
@@ -170,8 +177,13 @@ public sealed partial class Store
             if (!string.IsNullOrEmpty(status) && r.Status != status) continue;
             var hay = string.Join(' ', r.Number, who, (string?)d["device"], (string?)d["model"], (string?)d["serial"], (string?)d["issue"], (string?)d["diagnosis"], (string?)d["work"]);
             if (!words.All(w => hay.Contains(w, StringComparison.OrdinalIgnoreCase))) continue;
+            var like = likes.GetValueOrDefault(r.Status, "repairing");
+            var (total, paid) = Bill(d, shop);
+            var why = Why(r, d, like, total - paid, since);
+            if (want != null && (want == "owed" ? total <= paid || like == "unrepairable" : want == "due" ? Done(like) || (string?)d["due"] is null or "" : why != want)) continue;
             list.Add(new JsonObject
             {
+                ["due"] = (string?)d["due"] ?? "", ["why"] = why, ["owed"] = since != null || want == "owed" ? Math.Max(0, total - paid) : null, ["today"] = queue.Contains(r.Id),
                 ["id"] = r.Id, ["number"] = r.Number, ["status"] = r.Status, ["customer"] = who, ["device"] = (string?)d["device"], ["model"] = (string?)d["model"],
                 ["issue"] = (string?)d["issue"], ["created"] = r.Created, ["updated"] = r.Updated, ["results"] = counts.GetValueOrDefault(r.Id),
             });
@@ -239,6 +251,7 @@ public sealed partial class Store
             var number = Cut((string?)body["number"], 40);
             if (number == "") number = NextNumber();
             if (NumberTaken(number, 0)) return (0, $"{number} is already used by another repair.");
+            body["stepAt"] = Now();
             var d = CleanRepair(body);
             var folder = Safe(number + " " + (string?)d["device"]);
             if (folder == "") folder = "Repair";
@@ -263,11 +276,12 @@ public sealed partial class Store
             var r = RepairRow(id);
             if (r == null) return "That repair no longer exists.";
             var merged = (JsonObject)JsonNode.Parse(r.Data)!;
-            foreach (var kv in body) if (kv.Key is not ("timer" or "finished")) merged[kv.Key] = kv.Value?.DeepClone();
+            foreach (var kv in body) if (kv.Key is not ("timer" or "finished" or "stepAt")) merged[kv.Key] = kv.Value?.DeepClone();
             var number = body.ContainsKey("number") ? Cut((string?)body["number"], 40) : r.Number;
             if (number == "") return "A repair needs a number.";
             if (NumberTaken(number, id)) return $"{number} is already used by another repair.";
             var status = Steps().Any(s => s.Id == (string?)body["status"]) ? (string)body["status"]! : r.Status;
+            if (status != r.Status) merged["stepAt"] = Now();
             var done = Done(Like(status));
             if (done && !Done(Like(r.Status))) { merged["finished"] = Now(); StopTimer(merged); }
             else if (!done) merged.Remove("finished");
@@ -275,7 +289,8 @@ public sealed partial class Store
             Run("UPDATE repairs SET number=$n,status=$s,customer_id=$c,data=$d,updated=$t WHERE id=$i",
                 ("$n", number), ("$s", status), ("$c", Customer(cust) == null ? null : cust), ("$d", CleanRepair(merged).ToJsonString()), ("$t", Now()), ("$i", id));
             WriteRepairFile(id);
-            if (status != r.Status) ShowStep(id, status);
+            if ((merged["payments"] as JsonArray)?.Count > 0 && Setting("paystart") == null) SaveSetting("paystart", Now());
+            if (status != r.Status) { ShowStep(id, status); Moved?.Invoke(id, r.Status, status); }
             return null;
         }
     }
@@ -321,6 +336,8 @@ public sealed partial class Store
             foreach (var f in new[] { "name", "phone", "email" }) o[f] = (string?)c?[f] ?? "";
             foreach (var f in new[] { "device", "model", "serial", "issue", "work" }) o[f] = (string?)d[f] ?? "";
             o["charges"] = d["charges"]?.DeepClone() ?? new JsonArray();
+            o["payments"] = d["payments"]?.DeepClone() ?? new JsonArray();
+            o["due"] = (string?)d["due"] ?? "";
             o["quote"] = (string?)d["quote"]?["status"] ?? "";
             return (JsonNode)o;
         })]);
@@ -336,6 +353,8 @@ public sealed partial class Store
             var d = (JsonObject)JsonNode.Parse(r.Data)!;
             foreach (var f in TextFields) foreach (var line in ((string?)d[f] ?? "").Split('\n')) yield return line.Trim();
         }
+        foreach (var f in Faults()) foreach (var line in FaultFields.SelectMany(k => ((string?)f[k] ?? "").Split('\n'))) yield return line.Trim();
+        foreach (var p in (Setting("copies")?["list"] as JsonArray ?? []).OfType<JsonObject>()) yield return (string?)p["path"] ?? "";
         foreach (var f in Query("SELECT name FROM files", r => r.GetString(0))) yield return f;
         if (Setting("shop") is JsonObject s) foreach (var f in new[] { "name", "phone", "email", "web", "address", "taxno" }) foreach (var line in (s[f]?.ToString() ?? "").Split('\n')) yield return line.Trim();
     }
@@ -368,10 +387,13 @@ public sealed partial class Store
         return (JsonNode)new JsonObject { ["name"] = f.Name, ["at"] = f.LastWriteTimeUtc.ToString("o"), ["size"] = f.Length, ["repairs"] = p?.Repairs, ["last"] = p?.Last };
     })]);
 
-    public string? AddBackup(string temp)
+    public string? AddBackup(string temp) => AddBackup(temp, out _);
+
+    public string? AddBackup(string temp, out string name)
     {
+        name = $"bench {DateTime.Now:yyyy-MM-dd HHmmss} added.db";
         if (Peek(temp) == null) return "That file is not a Repair Bench database, or it is damaged.";
-        File.Copy(temp, Path.Combine(BackupDir, $"bench {DateTime.Now:yyyy-MM-dd HHmmss} added.db"));
+        File.Copy(temp, Path.Combine(BackupDir, name), true);
         return null;
     }
 
@@ -383,9 +405,11 @@ public sealed partial class Store
             if (name != Path.GetFileName(name) || !name.EndsWith(".db", StringComparison.OrdinalIgnoreCase) || !File.Exists(path)) return "That backup is no longer there.";
             if (Peek(path) == null) return "That backup is damaged, so nothing was changed.";
             BackupTo(Path.Combine(BackupDir, $"bench {DateTime.Now:yyyy-MM-dd HHmmss} before restore.db"));
+            var copies = Setting("copies");
             using (var from = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString()))
             using (var to = Open()) { from.Open(); from.BackupDatabase(to); }
             Schema();
+            if (copies != null) SaveSetting("copies", copies);
             return null;
         }
     }
@@ -535,6 +559,8 @@ public sealed partial class Store
         Run("VACUUM INTO $p", ("$p", path));
         return path;
     }
+
+    public string Mark() => Query("SELECT (SELECT COUNT(*)||'-'||COALESCE(MAX(updated),'') FROM repairs)||'/'||(SELECT COUNT(*) FROM customers)||'/'||(SELECT COUNT(*) FROM files)||'/'||(SELECT COUNT(*)||'-'||COALESCE(MAX(updated),'') FROM faults)||'/'||(SELECT COALESCE(SUM(LENGTH(value)),0) FROM settings WHERE key NOT IN ('copies','queue'))", r => r.GetString(0))[0];
 
     void DailyBackup()
     {

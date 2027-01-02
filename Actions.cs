@@ -37,6 +37,16 @@ public sealed class Actions(Store store, Live live, Obs obs, Marks marks)
         return true;
     }
 
+    static bool Flip(JsonObject overlay, string type, Func<JsonObject> made)
+    {
+        if (overlay["widgets"] is not JsonArray list) overlay["widgets"] = list = [];
+        var mine = list.OfType<JsonObject>().Where(w => (string?)w["type"] == type).ToList();
+        if (mine.Count == 0) { list.Add(made()); return true; }
+        var on = !mine.Any(w => (bool?)w["on"] == true);
+        foreach (var w in mine) w["on"] = on;
+        return on;
+    }
+
     void Say(string text, bool bad = false) => live.Send("say", new JsonObject { ["text"] = text, ["bad"] = bad });
 
     public async Task<string?> Do(string what)
@@ -44,6 +54,7 @@ public sealed class Actions(Store store, Live live, Obs obs, Marks marks)
         try
         {
             if (what.StartsWith("show") && Banners.Contains(what[4..].TrimStart('-'))) { Show(what[4..].TrimStart('-')); return null; }
+            if (what.StartsWith("step-")) return store.ActiveId is long open ? Step(open, what[5..]) : Fail("Open a repair first.");
             if (what.StartsWith("bench-")) return Bench(what[6..]) ? null : Fail("That bench layout no longer exists.");
             switch (what)
             {
@@ -63,14 +74,20 @@ public sealed class Actions(Store store, Live live, Obs obs, Marks marks)
                     store.Timer(id, what == "timer" ? "toggle" : "reset", 0);
                     Push();
                     return null;
-                case "stepnext" or "stepback":
-                    if (store.ActiveId is not long now) return Fail("Open a repair first.");
-                    if (store.StepBeside(now, what == "stepnext" ? 1 : -1) is not { } step) return null;
-                    var before = store.Like(store.RepairRow(now)!.Status);
-                    store.Update(now, new JsonObject { ["status"] = step });
-                    if (store.RepairRow(now) is { } moved && store.Like(moved.Status) != before) marks.Status(moved);
+                case "queue":
+                    var up = false;
+                    Overlay(o => up = Flip(o, "queue", () => new JsonObject { ["id"] = "queue", ["type"] = "queue", ["on"] = true, ["title"] = "TODAY'S REPAIRS", ["size"] = 100, ["fault"] = true, ["done"] = true, ["lines"] = 6, ["wide"] = new JsonArray(1340, 60, 520, 480), ["tall"] = new JsonArray(40, 300, 1000, 460), ["own"] = new JsonObject { ["on"] = false, ["v"] = 2 } }));
+                    Say(up ? "Today's queue shown" : "Today's queue hidden");
+                    return null;
+                case "queuenext":
+                    if (store.QueueNext() is not long next) return Fail("There is nothing left in today's queue.");
+                    store.SaveSetting("active", next);
+                    marks.Opened(next);
                     Push();
                     return null;
+                case "stepnext" or "stepback":
+                    if (store.ActiveId is not long now) return Fail("Open a repair first.");
+                    return store.StepBeside(now, what == "stepnext" ? 1 : -1) is { } beside ? Step(now, beside) : null;
                 case "shot" or "shotclean":
                     if (store.ActiveId is not long r) return Fail("Open a repair first, so the picture has somewhere to go.");
                     var (png, _) = await obs.Shot(what == "shot");
@@ -84,6 +101,15 @@ public sealed class Actions(Store store, Live live, Obs obs, Marks marks)
         catch (Exception e) when (e is ObsError or IOException) { return Fail(e.Message); }
 
         string Fail(string text) { Say(text, true); return text; }
+
+        string? Step(long id, string step)
+        {
+            var before = store.Like(store.RepairRow(id)!.Status);
+            if (store.PickStep(id, step) is { } bad) return Fail(bad);
+            if (store.RepairRow(id) is { } moved && store.Like(moved.Status) != before) marks.Status(moved);
+            Push();
+            return null;
+        }
     }
 }
 

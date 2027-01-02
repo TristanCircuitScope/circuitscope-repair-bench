@@ -18,7 +18,7 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
     static readonly BoardPick[] X3 = [new(6, "Xbox 360")];
     static BoardPick? Pick(int id) => Ps5.Concat(Ps4).Concat(Ps3).Concat(Xb).Concat(X3).FirstOrDefault(b => b.Id == id);
 
-    public static readonly string[] Pages = ["home", "repairs", "tools/scope", "tools/meter", "tools/power", "tools/usb", "tools/plug", "tools/uart", "tools/uart/ps5", "tools/uart/ps4", "tools/uart/ps3", "tools/uart/xbox", "tools/uart/x360", "tools/controller", "tools/flash", "tools/nor-checker", "tools/microscope", "tools/thermal", "tools/iron", "tools/board", "tools/emmc", "stream", "report", "setup", "help", "circuitscope", "tools"];
+    public static readonly string[] Pages = ["home", "repairs", "customers", "faults", "tools/scope", "tools/meter", "tools/power", "tools/usb", "tools/plug", "tools/uart", "tools/uart/ps5", "tools/uart/ps4", "tools/uart/ps3", "tools/uart/xbox", "tools/uart/x360", "tools/controller", "tools/flash", "tools/nor-checker", "tools/microscope", "tools/thermal", "tools/iron", "tools/board", "tools/emmc", "stream", "report", "setup", "help", "circuitscope", "tools"];
 
     static readonly bool Bare = Environment.GetEnvironmentVariable("BENCH_BARE") == "1";
     IActionResult Page(string view) => Bare || Request.Headers["Sec-Fetch-Dest"].ToString() is "iframe" or "frame" ? View(view) : View("~/Views/Pages/Shell.cshtml");
@@ -55,6 +55,9 @@ public sealed class ToolsController(Store store, Live live, IWebHostEnvironment 
 
     [HttpGet("/"), HttpGet("home")] public IActionResult Home() => Page("~/Views/Pages/Home.cshtml");
     [HttpGet("repairs")] public IActionResult Repairs() => Page("~/Views/Pages/Repairs.cshtml");
+    [HttpGet("customers")] public IActionResult Customers() => Page("~/Views/Pages/Customers.cshtml");
+    [HttpGet("faults")] public IActionResult Faults() => Page("~/Views/Pages/Faults.cshtml");
+    [HttpGet("welcome")] public IActionResult Welcome() => Page("~/Views/Pages/Welcome.cshtml");
     [HttpGet("help")] public IActionResult Help() => Page("~/Views/Pages/Help.cshtml");
     [HttpGet("repair/{id:long}")] public IActionResult Repair(long id) { ViewBag.Id = id; return Page("~/Views/Pages/Repair.cshtml"); }
     [HttpGet("tools")] public IActionResult All() => Page("~/Views/Pages/Tools.cshtml");

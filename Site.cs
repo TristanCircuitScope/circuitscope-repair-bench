@@ -92,16 +92,20 @@ public sealed class Site(Store store)
 
     public async Task<JsonObject> Share(JsonObject b)
     {
+        var fault = (long?)b["faultId"] ?? 0;
         var id = (long?)b["repair"] ?? 0;
-        var r = store.Repair(id) ?? throw new InvalidOperationException("That repair does not exist.");
+        var r = fault > 0 ? store.Fault(fault) ?? throw new InvalidOperationException("That fault is no longer in the library.") : store.Repair(id) ?? throw new InvalidOperationException("That repair does not exist.");
         if (r["board"]?["id"] is null) throw new InvalidOperationException("Choose the board first.");
         var board = (long)r["board"]!["id"]!;
         var photos = new JsonArray();
-        var mine = ((JsonArray)r["files"]!).OfType<JsonObject>().Where(f => (string?)f["kind"] is "photo" or "screenshot").ToDictionary(f => (long)f["id"]!);
+        var pics = fault > 0 ? ((JsonArray)r["pictures"]!).Select(p => (string?)p?["file"] ?? "").ToHashSet() : [];
+        var mine = (r["files"] as JsonArray ?? []).OfType<JsonObject>().Where(f => (string?)f["kind"] is "photo" or "screenshot").ToDictionary(f => (long)f["id"]!);
         foreach (var p in (b["photos"] as JsonArray ?? []).OfType<JsonObject>().Take(20))
         {
-            var file = (long?)p["id"] ?? 0;
-            if (!mine.ContainsKey(file) || store.FilePath(file) is not { } path) continue;
+            string? path;
+            if (fault > 0) path = p["file"]?.ToString() is { } n && pics.Contains(n) && Store.PictureName().IsMatch(n) ? Path.Combine(store.FaultDir, n) : null;
+            else path = p["id"] is JsonValue v && v.TryGetValue<long>(out var file) && mine.ContainsKey(file) ? store.FilePath(file) : null;
+            if (path == null || !File.Exists(path)) continue;
             using var form = new MultipartFormDataContent();
             var part = new ByteArrayContent(await File.ReadAllBytesAsync(path));
             part.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
@@ -111,26 +115,32 @@ public sealed class Site(Store store)
         }
         var body = new JsonObject { ["log"] = (long?)r["shared"]?["log"], ["board"] = board, ["device"] = b["device"]?.ToString(), ["title"] = b["title"]?.ToString(), ["fault"] = b["fault"]?.ToString(), ["summary"] = b["summary"]?.ToString(), ["outcome"] = b["outcome"]?.ToString(), ["photos"] = photos, ["parts"] = b["parts"]?.DeepClone(), ["readings"] = b["lines"]?.DeepClone() };
         var done = await Send(HttpMethod.Post, "repairs", body);
-        store.Update(id, new JsonObject { ["shared"] = new JsonObject { ["log"] = (long?)done["log"], ["url"] = Home + (string?)done["url"], ["status"] = "pending", ["at"] = DateTime.UtcNow.ToString("o") } });
+        Keep(fault, id, new JsonObject { ["log"] = (long?)done["log"], ["url"] = Home + (string?)done["url"], ["status"] = "pending", ["at"] = DateTime.UtcNow.ToString("o") });
         JsonObject? reads = null;
         if (b["readings"] is JsonArray { Count: > 0 } list) reads = await Send(HttpMethod.Post, $"boards/{board}/readings", new JsonObject { ["note"] = "After a repair, from Repair Bench", ["readings"] = list.DeepClone() });
         return new JsonObject { ["ok"] = true, ["url"] = Home + (string?)done["url"], ["readings"] = reads };
     }
 
-    public async Task<JsonObject> Status(long id)
+    void Keep(long fault, long repair, JsonObject? shared)
     {
-        var r = store.Repair(id);
+        if (fault > 0) store.FaultLink(fault, shared);
+        else store.Update(repair, new JsonObject { ["shared"] = shared });
+    }
+
+    public async Task<JsonObject> Status(long id, long fault = 0)
+    {
+        var r = fault > 0 ? store.Fault(fault) : store.Repair(id);
         if (r?["shared"]?["log"] is null) return new JsonObject { ["shared"] = false };
         var s = await Send(HttpMethod.Get, $"repairs/{(long)r["shared"]!["log"]!}", null);
         var status = (bool?)s["shared"] == true ? (string?)s["status"] ?? "" : "removed";
-        if (status != (string?)r["shared"]!["status"]) { var sh = (JsonObject)r["shared"]!.DeepClone(); sh["status"] = status; store.Update(id, new JsonObject { ["shared"] = sh }); }
+        if (status != (string?)r["shared"]!["status"]) { var sh = (JsonObject)r["shared"]!.DeepClone(); sh["status"] = status; Keep(fault, id, sh); }
         return new JsonObject { ["shared"] = true, ["status"] = status, ["url"] = (string?)r["shared"]!["url"] };
     }
 
-    public async Task TakeDown(long id)
+    public async Task TakeDown(long id, long fault = 0)
     {
-        if (store.Repair(id)?["shared"]?["log"] is { } log) await Send(HttpMethod.Post, $"repairs/{(long)log}/remove", new JsonObject());
-        store.Update(id, new JsonObject { ["shared"] = null });
+        if ((fault > 0 ? store.Fault(fault) : store.Repair(id))?["shared"]?["log"] is { } log) await Send(HttpMethod.Post, $"repairs/{(long)log}/remove", new JsonObject());
+        Keep(fault, id, null);
     }
 }
 
@@ -148,6 +158,9 @@ public sealed class SiteController(Site site, ObsLink link) : ControllerBase
     [HttpPost("share")] public async Task<IActionResult> Share([FromBody] JsonObject b) => J(await site.Share(b));
     [HttpGet("shared/{id:long}")] public async Task<IActionResult> Status(long id) => J(await site.Status(id));
     [HttpDelete("shared/{id:long}")] public async Task<IActionResult> TakeDown(long id) { await site.TakeDown(id); return J(new JsonObject { ["ok"] = true }); }
+
+    [HttpGet("fault/{id:long}")] public async Task<IActionResult> FaultStatus(long id) => J(await site.Status(0, id));
+    [HttpDelete("fault/{id:long}")] public async Task<IActionResult> FaultDown(long id) { await site.TakeDown(0, id); return J(new JsonObject { ["ok"] = true }); }
 
     [HttpPut("/api/obs/dock")] public IActionResult Dock([FromBody] JsonObject b) { link.SetDock((bool?)b["on"] != false, (bool?)b["again"] == true); return J(new JsonObject { ["ok"] = true }); }
 }

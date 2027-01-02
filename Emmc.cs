@@ -54,8 +54,11 @@ public sealed class Emmc(Store store)
         return r.ReadToEnd();
     }
 
+    const string NotHere = "Apps from the Microsoft Store are not allowed to read or write whole disks. Use the version from the CircuitScope website for this tool.";
+
     public string? Start(int number, long repair, string label, bool verify)
     {
+        if (Updates.FromStore) return NotHere;
         if (_job is { Done: false }) return "A backup is already running.";
         var disk = Disks().FirstOrDefault(d => d.Number == number);
         if (disk == null) return "That reader is no longer connected.";
@@ -78,6 +81,7 @@ public sealed class Emmc(Store store)
 
     public string? StartWrite(int number, long repair, string source, bool noBackup)
     {
+        if (Updates.FromStore) return NotHere;
         if (_job is { Done: false }) return "The reader is already busy.";
         var disk = Disks().FirstOrDefault(d => d.Number == number);
         if (disk == null) return "That reader is no longer connected.";
